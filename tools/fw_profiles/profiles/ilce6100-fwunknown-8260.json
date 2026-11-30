@@ -1,0 +1,1572 @@
+{
+ "schema": "fw-camera-profile/1",
+ "id": "ilce6100-fwunknown-8260",
+ "identity": {
+  "build": "8.2.6.0",
+  "build_how": "newest 'Sony CE Linux' version in the .comment of im.elf and the libraries",
+  "system_version": "38115_03.2021040601",
+  "body": "ILCE-6100",
+  "firmware": null,
+  "body_how": "from the folder name (not found in the files)",
+  "firmware_how": null,
+  "platform": "ARM 32-bit",
+  "doubts": [],
+  "id": "ilce6100-fwunknown-8260",
+  "soc_hint": []
+ },
+ "files": {
+  "CautionConfig.so": {
+   "size": 12078652,
+   "sha256": "a0ed06e720cc77a11b498bb5bf59db27cc5f943cb99bcdf083225e2eb5fde166"
+  },
+  "im.elf": {
+   "size": 21820,
+   "sha256": "ab7eed01e7ac204f555298bdfd13c0ffa89b34d1f1cd399bd74ad734ede8d93e"
+  },
+  "libInfraFsys.so": {
+   "size": 411504,
+   "sha256": "0cc7cd1f4cce3cbcc4359b3be9781bfb361f8cf828ec53cb703bee4a943e77c9"
+  },
+  "libObj.so": {
+   "size": 20864228,
+   "sha256": "a9e2c016a214fc45ac9d7caacaedb3ac2d1bd5afa273121a4163ac7896f90e1b"
+  },
+  "libmpr.so": {
+   "size": 12665872,
+   "sha256": "2a6ed00d3b0413025aeb0f96943b0a4411131057f62cb27b14f8f1fb6c0fee5e"
+  },
+  "libtestcmd.so": {
+   "size": 10080,
+   "sha256": "66b30d8637f96dedb714c832084aa86681de71a7ce554a78232a9b92655e222a"
+  },
+  "viewUnified2.so": {
+   "size": 11535076,
+   "sha256": "7bb0f245c8ccdff8a7d4a6f473357b50cbdeed12d081bde805edffd339c28bce"
+  }
+ },
+ "learned_from": [
+  "ilce6400-fw200-8257",
+  "ilce6400a-fw101-8276"
+ ],
+ "sites": {
+  "MTF.HOOK_REL": {
+   "found_by": [
+    "signature"
+   ],
+   "candidates": [],
+   "value": "0x005f1d48",
+   "confidence": "medium",
+   "needs_human": false,
+   "why": "found by signature only",
+   "lib": "libObj.so",
+   "methods": {
+    "signature": {
+     "result": "unique",
+     "value": "0x005f1d48",
+     "len": 16,
+     "kept": 13
+    }
+   },
+   "access": "code",
+   "thumb": false,
+   "patch": {
+    "len": 12,
+    "fnv1a32": "0xdccc7076",
+    "same_as": [
+     "ilce6400-fw200-8257",
+     "ilce6400a-fw101-8276"
+    ]
+   }
+  },
+  "MTF.HOOK_PRS": {
+   "found_by": [
+    "signature"
+   ],
+   "candidates": [],
+   "value": "0x005f1e54",
+   "confidence": "medium",
+   "needs_human": false,
+   "why": "found by signature only",
+   "lib": "libObj.so",
+   "methods": {
+    "signature": {
+     "result": "unique",
+     "value": "0x005f1e54",
+     "len": 16,
+     "kept": 13
+    }
+   },
+   "access": "code",
+   "thumb": false,
+   "patch": {
+    "len": 12,
+    "fnv1a32": "0xe9eab1fd",
+    "same_as": [
+     "ilce6400-fw200-8257",
+     "ilce6400a-fw101-8276"
+    ]
+   }
+  },
+  "MTF.SYS_GET_INST": {
+   "found_by": [
+    "name",
+    "signature"
+   ],
+   "candidates": [],
+   "value": "0x005f0d31",
+   "confidence": "high",
+   "needs_human": false,
+   "why": "name and signature agree",
+   "lib": "libObj.so",
+   "methods": {
+    "name": {
+     "result": "found",
+     "symbol": "_ZN2ux6wgtsys12WidgetSystem15sys_getInstanceEv",
+     "value": "0x005f0d30",
+     "access": "code",
+     "paths": {
+      "plt-arm": "0x000ff27c",
+      "plt-veneer": "0x000ff278",
+      "code": "0x005f0d30"
+     },
+     "thumb": true
+    },
+    "signature": {
+     "result": "unique",
+     "value": "0x005f0d30",
+     "len": 32,
+     "kept": 22
+    }
+   },
+   "access": "code",
+   "thumb": true
+  },
+  "MTF.GET_POS": {
+   "found_by": [
+    "name",
+    "signature"
+   ],
+   "candidates": [],
+   "value": "0x005f1019",
+   "confidence": "high",
+   "needs_human": false,
+   "why": "name and signature agree",
+   "lib": "libObj.so",
+   "methods": {
+    "name": {
+     "result": "found",
+     "symbol": "_ZNK2ux6wgtsys12WidgetSystem24getMousePosInFramebufferEhRsS2_",
+     "value": "0x005f1018",
+     "access": "code",
+     "paths": {
+      "code": "0x005f1018"
+     },
+     "thumb": true
+    },
+    "signature": {
+     "result": "unique",
+     "value": "0x005f1018",
+     "len": 16,
+     "kept": 14
+    }
+   },
+   "access": "code",
+   "thumb": true
+  },
+  "MTF.WGT_LOOKUP": {
+   "found_by": [
+    "name",
+    "signature",
+    "string"
+   ],
+   "candidates": [],
+   "value": "0x005ca7df",
+   "confidence": "high",
+   "needs_human": false,
+   "why": "name and signature and string agree",
+   "lib": "libObj.so",
+   "methods": {
+    "name": {
+     "result": "found",
+     "symbol": "_ZN2ux6wgtlay14WidgetLayouter9getWidgetEjjjRNS0_9ErrorCodeE",
+     "value": "0x005ca7de",
+     "access": "code",
+     "paths": {
+      "plt-arm": "0x00100794",
+      "code": "0x005ca7de"
+     },
+     "thumb": true
+    },
+    "signature": {
+     "result": "unique",
+     "value": "0x005ca7de",
+     "len": 48,
+     "kept": 40
+    },
+    "string": {
+     "result": "unique",
+     "value": "0x005ca7de",
+     "anchor": "1 unique string(s), FNV-1a 0x0e9f9413"
+    }
+   },
+   "access": "code",
+   "thumb": true
+  },
+  "MTF.WGT_IS_HIT": {
+   "found_by": [
+    "name",
+    "signature"
+   ],
+   "candidates": [],
+   "value": "0x005ed081",
+   "confidence": "high",
+   "needs_human": false,
+   "why": "name and signature agree",
+   "lib": "libObj.so",
+   "methods": {
+    "name": {
+     "result": "found",
+     "symbol": "_ZN2ux6wgtsys6Widget5isHitERKNS_4core7Vector2E",
+     "value": "0x005ed080",
+     "access": "code",
+     "paths": {
+      "code": "0x005ed080"
+     },
+     "thumb": true
+    },
+    "signature": {
+     "result": "unique",
+     "value": "0x005ed080",
+     "len": 16,
+     "kept": 16
+    }
+   },
+   "access": "code",
+   "thumb": true
+  },
+  "MTF.WGT_INH_MODE": {
+   "found_by": [],
+   "candidates": [
+    "0x005ed91c",
+    "0x00606814"
+   ],
+   "value": null,
+   "confidence": "doubtful",
+   "needs_human": true,
+   "why": "the two existing ports call different functions here; a person must choose",
+   "lib": "libObj.so",
+   "caveat": "ports_disagree",
+   "methods": {
+    "name": {
+     "result": "refused",
+     "why": "the known bodies' ports use different functions here"
+    },
+    "signature": {
+     "result": "ambiguous",
+     "candidates": [
+      "0x005ed91c",
+      "0x00606814"
+     ],
+     "count": 2,
+     "len": 96,
+     "kept": 6
+    }
+   }
+  },
+  "MTF.VIEW_MGR_SLOT": {
+   "found_by": [
+    "name"
+   ],
+   "candidates": [],
+   "value": "0x01425dac",
+   "confidence": "medium",
+   "needs_human": false,
+   "why": "found by name only",
+   "lib": "libObj.so",
+   "methods": {
+    "name": {
+     "result": "found",
+     "symbol": "pViewManager",
+     "value": "0x01425dac",
+     "access": "object",
+     "paths": {
+      "got": "0x0136fbf0",
+      "object": "0x01425dac"
+     },
+     "thumb": false
+    }
+   },
+   "access": "object",
+   "thumb": false
+  },
+  "MTF.EVMGR_SLOT": {
+   "found_by": [
+    "name"
+   ],
+   "candidates": [],
+   "value": "0x01425c70",
+   "confidence": "medium",
+   "needs_human": false,
+   "why": "found by name only",
+   "lib": "libObj.so",
+   "methods": {
+    "name": {
+     "result": "found",
+     "symbol": "g_pEvtMgr",
+     "value": "0x01425c70",
+     "access": "object",
+     "paths": {
+      "got": "0x01371f44",
+      "object": "0x01425c70"
+     },
+     "thumb": false
+    }
+   },
+   "access": "object",
+   "thumb": false
+  },
+  "MTF.OP_NEW": {
+   "found_by": [
+    "name"
+   ],
+   "candidates": [],
+   "value": "0x000fd974",
+   "confidence": "medium",
+   "needs_human": false,
+   "why": "found by name only",
+   "lib": "libObj.so",
+   "methods": {
+    "name": {
+     "result": "found",
+     "symbol": "_Znwj",
+     "value": "0x000fd974",
+     "access": "plt-arm",
+     "paths": {
+      "plt-arm": "0x000fd974",
+      "plt-veneer": "0x000fd970"
+     }
+    }
+   },
+   "access": "plt-arm",
+   "thumb": false
+  },
+  "MTF.EV_CTOR": {
+   "found_by": [
+    "name",
+    "signature"
+   ],
+   "candidates": [],
+   "value": "0x00840f7d",
+   "confidence": "high",
+   "needs_human": false,
+   "why": "name and signature agree",
+   "lib": "libObj.so",
+   "methods": {
+    "name": {
+     "result": "found",
+     "symbol": "_ZN5EventC1Emhh",
+     "value": "0x00840f7c",
+     "access": "code",
+     "paths": {
+      "plt-arm": "0x000fce20",
+      "code": "0x00840f7c"
+     },
+     "thumb": true
+    },
+    "signature": {
+     "result": "unique",
+     "value": "0x00840f7c",
+     "len": 16,
+     "kept": 14
+    }
+   },
+   "access": "code",
+   "thumb": true
+  },
+  "MTF.EVMGR_PUSH": {
+   "found_by": [
+    "name",
+    "signature",
+    "string"
+   ],
+   "candidates": [],
+   "value": "0x00842529",
+   "confidence": "high",
+   "needs_human": false,
+   "why": "name and signature and string agree",
+   "lib": "libObj.so",
+   "methods": {
+    "name": {
+     "result": "found",
+     "symbol": "_ZN12EventManager4pushEP5Eventb",
+     "value": "0x00842528",
+     "access": "code",
+     "paths": {
+      "plt-arm": "0x00100d60",
+      "plt-veneer": "0x00100d5c",
+      "code": "0x00842528"
+     },
+     "thumb": true
+    },
+    "signature": {
+     "result": "unique",
+     "value": "0x00842528",
+     "len": 16,
+     "kept": 16
+    },
+    "string": {
+     "result": "unique",
+     "value": "0x00842528",
+     "anchor": "1 unique string(s), FNV-1a 0x9d53ca51"
+    }
+   },
+   "access": "code",
+   "thumb": true
+  },
+  "MTF.VT_MENU_TAB": {
+   "found_by": [
+    "string"
+   ],
+   "candidates": [],
+   "value": "0x0093a1d8",
+   "confidence": "medium",
+   "needs_human": false,
+   "why": "found by string only",
+   "lib": "viewUnified2.so",
+   "methods": {
+    "string": {
+     "result": "unique",
+     "value": "0x0093a1d8",
+     "anchor": "RTTI 15PAS_MenuListTab"
+    }
+   },
+   "access": "object",
+   "thumb": false
+  },
+  "MTF.VT_VIEW_SETTING": {
+   "found_by": [
+    "string"
+   ],
+   "candidates": [],
+   "value": "0x008e3278",
+   "confidence": "medium",
+   "needs_human": false,
+   "why": "found by string only",
+   "lib": "viewUnified2.so",
+   "methods": {
+    "string": {
+     "result": "unique",
+     "value": "0x008e3278",
+     "anchor": "RTTI 15ViewSettingMenu"
+    }
+   },
+   "access": "object",
+   "thumb": false
+  },
+  "MTF.MENU_BINDING": {
+   "found_by": [
+    "signature"
+   ],
+   "candidates": [],
+   "value": "0x005ac9e9",
+   "confidence": "medium",
+   "needs_human": false,
+   "why": "found by signature only",
+   "lib": "viewUnified2.so",
+   "methods": {
+    "signature": {
+     "result": "unique",
+     "value": "0x005ac9e8",
+     "len": 16,
+     "kept": 16
+    }
+   },
+   "access": "code",
+   "thumb": true
+  },
+  "MTF.MENU_MAIN_STATE": {
+   "found_by": [
+    "signature",
+    "neighbours"
+   ],
+   "candidates": [
+    "0x005abaec",
+    "0x005b61da"
+   ],
+   "value": "0x005abaed",
+   "confidence": "medium",
+   "needs_human": false,
+   "why": "2 signature candidates; this one sits where the known bodies put it relative to MTF.POPUP_UP, MTF.POPUP_DOWN, MTF.MENU_BINDING",
+   "lib": "viewUnified2.so",
+   "methods": {
+    "signature": {
+     "result": "ambiguous",
+     "candidates": [
+      "0x005abaec",
+      "0x005b61da"
+     ],
+     "count": 2,
+     "len": 96,
+     "kept": 94
+    }
+   },
+   "picked_by_neighbours": true,
+   "access": "code",
+   "thumb": true
+  },
+  "MTF.MENU_ENTER_SEL": {
+   "found_by": [
+    "signature"
+   ],
+   "candidates": [],
+   "value": "0x005ad5fd",
+   "confidence": "medium",
+   "needs_human": false,
+   "why": "found by signature only",
+   "lib": "viewUnified2.so",
+   "methods": {
+    "signature": {
+     "result": "unique",
+     "value": "0x005ad5fc",
+     "len": 16,
+     "kept": 16
+    }
+   },
+   "access": "code",
+   "thumb": true
+  },
+  "MTF.POPUP_OPEN": {
+   "found_by": [
+    "signature",
+    "neighbours"
+   ],
+   "candidates": [
+    "0x005a6810",
+    "0x005b1118"
+   ],
+   "value": "0x005b1119",
+   "confidence": "medium",
+   "needs_human": false,
+   "why": "2 signature candidates; this one sits where the known bodies put it relative to MLV2.MENU_REFRESH, MTF.MENU_ENTER_SEL, MLV2.HOOK_OPEN_ITEM",
+   "lib": "viewUnified2.so",
+   "methods": {
+    "signature": {
+     "result": "ambiguous",
+     "candidates": [
+      "0x005a6810",
+      "0x005b1118"
+     ],
+     "count": 2,
+     "len": 96,
+     "kept": 91
+    }
+   },
+   "picked_by_neighbours": true,
+   "access": "code",
+   "thumb": true
+  },
+  "MTF.POPUP_CANCEL": {
+   "found_by": [
+    "signature"
+   ],
+   "candidates": [],
+   "value": "0x005ace05",
+   "confidence": "medium",
+   "needs_human": false,
+   "why": "found by signature only",
+   "lib": "viewUnified2.so",
+   "methods": {
+    "signature": {
+     "result": "unique",
+     "value": "0x005ace04",
+     "len": 16,
+     "kept": 14
+    }
+   },
+   "access": "code",
+   "thumb": true
+  },
+  "MTF.POPUP_UP": {
+   "found_by": [
+    "signature"
+   ],
+   "candidates": [],
+   "value": "0x005ac905",
+   "confidence": "medium",
+   "needs_human": false,
+   "why": "found by signature only",
+   "lib": "viewUnified2.so",
+   "methods": {
+    "signature": {
+     "result": "unique",
+     "value": "0x005ac904",
+     "len": 16,
+     "kept": 16
+    }
+   },
+   "access": "code",
+   "thumb": true
+  },
+  "MTF.POPUP_DOWN": {
+   "found_by": [
+    "signature"
+   ],
+   "candidates": [],
+   "value": "0x005ac92f",
+   "confidence": "medium",
+   "needs_human": false,
+   "why": "found by signature only",
+   "lib": "viewUnified2.so",
+   "methods": {
+    "signature": {
+     "result": "unique",
+     "value": "0x005ac92e",
+     "len": 16,
+     "kept": 14
+    }
+   },
+   "access": "code",
+   "thumb": true
+  },
+  "MTF.POPUP_SET_ROW": {
+   "found_by": [
+    "signature",
+    "neighbours"
+   ],
+   "candidates": [
+    "0x00560b28",
+    "0x005a83fc",
+    "0x005b24c8"
+   ],
+   "value": "0x005b24c9",
+   "confidence": "medium",
+   "needs_human": false,
+   "why": "3 signature candidates; this one sits where the known bodies put it relative to MLV2.MENU_REFRESH, MTF.MENU_ENTER_SEL, MLV2.HOOK_OPEN_ITEM",
+   "lib": "viewUnified2.so",
+   "methods": {
+    "signature": {
+     "result": "ambiguous",
+     "candidates": [
+      "0x00560b28",
+      "0x005a83fc",
+      "0x005b24c8"
+     ],
+     "count": 3,
+     "len": 96,
+     "kept": 49
+    }
+   },
+   "picked_by_neighbours": true,
+   "access": "code",
+   "thumb": true
+  },
+  "MTF.POPUP_CONFIRM": {
+   "found_by": [
+    "signature",
+    "neighbours"
+   ],
+   "candidates": [
+    "0x0055f5f2",
+    "0x005b1942"
+   ],
+   "value": "0x005b1943",
+   "confidence": "medium",
+   "needs_human": false,
+   "why": "2 signature candidates; this one sits where the known bodies put it relative to MLV2.MENU_REFRESH, MTF.MENU_ENTER_SEL, MLV2.HOOK_OPEN_ITEM",
+   "lib": "viewUnified2.so",
+   "methods": {
+    "signature": {
+     "result": "ambiguous",
+     "candidates": [
+      "0x0055f5f2",
+      "0x005b1942"
+     ],
+     "count": 2,
+     "len": 96,
+     "kept": 56
+    }
+   },
+   "picked_by_neighbours": true,
+   "access": "code",
+   "thumb": true
+  },
+  "MTF.POPUP_APPLY": {
+   "found_by": [
+    "signature",
+    "string"
+   ],
+   "candidates": [],
+   "value": "0x0021364d",
+   "confidence": "high",
+   "needs_human": false,
+   "why": "signature and string agree",
+   "lib": "viewUnified2.so",
+   "methods": {
+    "signature": {
+     "result": "unique",
+     "value": "0x0021364c",
+     "len": 16,
+     "kept": 16
+    },
+    "string": {
+     "result": "unique",
+     "value": "0x0021364c",
+     "anchor": "3 unique string(s), FNV-1a 0xc3830490, 0x9e6d5a22, 0xd08d024d"
+    }
+   },
+   "access": "code",
+   "thumb": true
+  },
+  "MTF.VT_SETTING_NODE": {
+   "found_by": [
+    "name"
+   ],
+   "candidates": [],
+   "value": "0x00abb400",
+   "confidence": "medium",
+   "needs_human": false,
+   "why": "found by name only",
+   "lib": "CautionConfig.so",
+   "methods": {
+    "name": {
+     "result": "found",
+     "symbol": "_ZTV18CmnViewSettingNode",
+     "value": "0x00abb400",
+     "access": "object",
+     "paths": {
+      "object": "0x00abb400"
+     },
+     "thumb": false
+    }
+   },
+   "access": "object",
+   "thumb": false
+  },
+  "MTF.NODE_SEL_INDEX": {
+   "found_by": [
+    "name",
+    "signature"
+   ],
+   "candidates": [],
+   "value": "0x007c8013",
+   "confidence": "high",
+   "needs_human": false,
+   "why": "name and signature agree",
+   "lib": "CautionConfig.so",
+   "methods": {
+    "name": {
+     "result": "found",
+     "symbol": "_ZN18CmnViewSettingNode20getIndexSelectedItemERi",
+     "value": "0x007c8012",
+     "access": "code",
+     "paths": {
+      "code": "0x007c8012"
+     },
+     "thumb": true
+    },
+    "signature": {
+     "result": "unique",
+     "value": "0x007c8012",
+     "len": 16,
+     "kept": 15
+    }
+   },
+   "access": "code",
+   "thumb": true
+  },
+  "MTF.NODE_IDX_CHILD": {
+   "found_by": [],
+   "candidates": [
+    "0x007c7fb6",
+    "0x007c7fc2"
+   ],
+   "value": null,
+   "confidence": "doubtful",
+   "needs_human": true,
+   "why": "the two existing ports call different functions here; a person must choose",
+   "lib": "CautionConfig.so",
+   "caveat": "ports_disagree",
+   "methods": {
+    "name": {
+     "result": "refused",
+     "why": "the known bodies' ports use different functions here"
+    },
+    "signature": {
+     "result": "ambiguous",
+     "candidates": [
+      "0x007c7fb6",
+      "0x007c7fc2"
+     ],
+     "count": 2,
+     "len": 96,
+     "kept": 16
+    }
+   }
+  },
+  "MTF.NODE_SET_SEL_IDX": {
+   "found_by": [
+    "name",
+    "signature"
+   ],
+   "candidates": [],
+   "value": "0x007c84d7",
+   "confidence": "high",
+   "needs_human": false,
+   "why": "name and signature agree",
+   "lib": "CautionConfig.so",
+   "methods": {
+    "name": {
+     "result": "found",
+     "symbol": "_ZN18CmnViewSettingNode22setItemSelectedByIndexEi",
+     "value": "0x007c84d6",
+     "access": "code",
+     "paths": {
+      "code": "0x007c84d6"
+     },
+     "thumb": true
+    },
+    "signature": {
+     "result": "unique",
+     "value": "0x007c84d6",
+     "len": 24,
+     "kept": 22
+    }
+   },
+   "access": "code",
+   "thumb": true
+  },
+  "MLV2.HOOK_SET_ROOT": {
+   "found_by": [
+    "signature"
+   ],
+   "candidates": [],
+   "value": "0x005acc0c",
+   "confidence": "medium",
+   "needs_human": false,
+   "why": "found by signature only",
+   "lib": "viewUnified2.so",
+   "methods": {
+    "signature": {
+     "result": "unique",
+     "value": "0x005acc0c",
+     "len": 16,
+     "kept": 14
+    }
+   },
+   "access": "code",
+   "thumb": false,
+   "patch": {
+    "len": 16,
+    "fnv1a32": "0xc724967b",
+    "same_as": [
+     "ilce6400-fw200-8257",
+     "ilce6400a-fw101-8276"
+    ]
+   }
+  },
+  "MLV2.HOOK_REFRESH": {
+   "found_by": [
+    "signature"
+   ],
+   "candidates": [],
+   "value": "0x005ad038",
+   "confidence": "medium",
+   "needs_human": false,
+   "why": "found by signature only",
+   "lib": "viewUnified2.so",
+   "methods": {
+    "signature": {
+     "result": "unique",
+     "value": "0x005ad038",
+     "len": 16,
+     "kept": 16
+    }
+   },
+   "access": "code",
+   "thumb": false,
+   "patch": {
+    "len": 16,
+    "fnv1a32": "0x513b62c3",
+    "same_as": [
+     "ilce6400-fw200-8257",
+     "ilce6400a-fw101-8276"
+    ]
+   }
+  },
+  "MLV2.HOOK_OPEN_ITEM": {
+   "found_by": [
+    "signature"
+   ],
+   "candidates": [],
+   "value": "0x005ad5fc",
+   "confidence": "medium",
+   "needs_human": false,
+   "why": "found by signature only",
+   "lib": "viewUnified2.so",
+   "methods": {
+    "signature": {
+     "result": "unique",
+     "value": "0x005ad5fc",
+     "len": 16,
+     "kept": 16
+    }
+   },
+   "access": "code",
+   "thumb": false,
+   "patch": {
+    "len": 12,
+    "fnv1a32": "0x804dc10f",
+    "same_as": [
+     "ilce6400-fw200-8257",
+     "ilce6400a-fw101-8276"
+    ]
+   }
+  },
+  "MLV2.SET_TEXT": {
+   "found_by": [
+    "name"
+   ],
+   "candidates": [],
+   "value": "0x00150030",
+   "confidence": "medium",
+   "needs_human": false,
+   "why": "found by name only",
+   "lib": "viewUnified2.so",
+   "methods": {
+    "name": {
+     "result": "found",
+     "symbol": "_ZN9GEN_Label13setTextDirectEPKc",
+     "value": "0x00150030",
+     "access": "plt-veneer",
+     "paths": {
+      "plt-arm": "0x00150034",
+      "plt-veneer": "0x00150030"
+     }
+    }
+   },
+   "access": "plt-veneer",
+   "thumb": false
+  },
+  "MLV2.SET_MODE": {
+   "found_by": [
+    "name"
+   ],
+   "candidates": [],
+   "value": "0x001563c8",
+   "confidence": "medium",
+   "needs_human": false,
+   "why": "found by name only",
+   "lib": "viewUnified2.so",
+   "methods": {
+    "name": {
+     "result": "found",
+     "symbol": "_ZN2ux6wgtsys6Widget7setModeENS1_10WidgetModeE",
+     "value": "0x001563c8",
+     "access": "plt-veneer",
+     "paths": {
+      "plt-arm": "0x001563cc",
+      "plt-veneer": "0x001563c8"
+     }
+    }
+   },
+   "access": "plt-veneer",
+   "thumb": false
+  },
+  "MLV2.MENU_REFRESH": {
+   "found_by": [
+    "signature"
+   ],
+   "candidates": [],
+   "value": "0x005ad6c8",
+   "confidence": "medium",
+   "needs_human": false,
+   "why": "found by signature only",
+   "lib": "viewUnified2.so",
+   "methods": {
+    "signature": {
+     "result": "unique",
+     "value": "0x005ad6c8",
+     "len": 16,
+     "kept": 16
+    }
+   },
+   "access": "code",
+   "thumb": false
+  },
+  "MLV2.RECT_TBL1_SLOT6": {
+   "found_by": [
+    "signature"
+   ],
+   "candidates": [],
+   "value": "0x00803984",
+   "confidence": "medium",
+   "needs_human": false,
+   "why": "found by signature only",
+   "lib": "viewUnified2.so",
+   "methods": {
+    "signature": {
+     "result": "unique",
+     "value": "0x00803984",
+     "len": 32,
+     "kept": 32
+    }
+   },
+   "access": "table",
+   "thumb": false,
+   "patch": {
+    "len": 8,
+    "fnv1a32": "0x9be17165",
+    "same_as": [
+     "ilce6400-fw200-8257",
+     "ilce6400a-fw101-8276"
+    ]
+   }
+  },
+  "MLV2.RECT_TBL2_SLOT6": {
+   "found_by": [
+    "signature"
+   ],
+   "candidates": [],
+   "value": "0x00803a04",
+   "confidence": "medium",
+   "needs_human": false,
+   "why": "found by signature only",
+   "lib": "viewUnified2.so",
+   "methods": {
+    "signature": {
+     "result": "unique",
+     "value": "0x00803a04",
+     "len": 16,
+     "kept": 16
+    }
+   },
+   "access": "table",
+   "thumb": false,
+   "patch": {
+    "len": 8,
+    "fnv1a32": "0x9be17165",
+    "same_as": [
+     "ilce6400-fw200-8257",
+     "ilce6400a-fw101-8276"
+    ]
+   }
+  },
+  "MTL.MTL_HOOK": {
+   "found_by": [
+    "signature"
+   ],
+   "candidates": [],
+   "value": "0x0079d4b6",
+   "confidence": "medium",
+   "needs_human": false,
+   "why": "found by signature only",
+   "lib": "libObj.so",
+   "methods": {
+    "signature": {
+     "result": "unique",
+     "value": "0x0079d4b6",
+     "len": 24,
+     "kept": 15
+    }
+   },
+   "access": "code",
+   "thumb": false,
+   "patch": {
+    "len": 12,
+    "fnv1a32": "0x8aeca487",
+    "same_as": [
+     "ilce6400-fw200-8257",
+     "ilce6400a-fw101-8276"
+    ]
+   }
+  },
+  "WiFiSync.CON_PUT": {
+   "found_by": [
+    "name",
+    "signature",
+    "string"
+   ],
+   "candidates": [],
+   "value": "0x00869d24",
+   "confidence": "high",
+   "needs_human": false,
+   "why": "name and signature and string agree",
+   "lib": "libmpr.so",
+   "methods": {
+    "name": {
+     "result": "found",
+     "symbol": "_ZNK10MprMonCtrl16ConPutWriteStillEPN5MprIf13Cb_WriteStillE",
+     "value": "0x00869d24",
+     "access": "code",
+     "paths": {
+      "code": "0x00869d24"
+     },
+     "thumb": true
+    },
+    "signature": {
+     "result": "unique",
+     "value": "0x00869d24",
+     "len": 16,
+     "kept": 13
+    },
+    "string": {
+     "result": "unique",
+     "value": "0x00869d24",
+     "anchor": "4 unique string(s), FNV-1a 0x9030a73a, 0x3074ef7f, 0xc6c2010d, 0x7ecea3c8"
+    }
+   },
+   "access": "code",
+   "thumb": false,
+   "patch": {
+    "len": 12,
+    "fnv1a32": "0x955cb16f",
+    "same_as": [
+     "ilce6400-fw200-8257",
+     "ilce6400a-fw101-8276"
+    ]
+   }
+  },
+  "WiFiSync.FSYS_OPEN": {
+   "found_by": [
+    "name",
+    "signature",
+    "string"
+   ],
+   "candidates": [],
+   "value": "0x0001bf84",
+   "confidence": "high",
+   "needs_human": false,
+   "why": "name and signature and string agree",
+   "lib": "libInfraFsys.so",
+   "methods": {
+    "name": {
+     "result": "found",
+     "symbol": "Fsys_Open",
+     "value": "0x0001bf84",
+     "access": "code",
+     "paths": {
+      "plt-arm": "0x000109b4",
+      "code": "0x0001bf84"
+     },
+     "thumb": true
+    },
+    "signature": {
+     "result": "unique",
+     "value": "0x0001bf84",
+     "len": 16,
+     "kept": 13
+    },
+    "string": {
+     "result": "unique",
+     "value": "0x0001bf84",
+     "anchor": "4 unique string(s), FNV-1a 0x0252499e, 0x3ace5d76, 0x19b38551, 0x3d0405a3"
+    }
+   },
+   "access": "code",
+   "thumb": false
+  },
+  "WiFiSync.FSYS_READ": {
+   "found_by": [
+    "name",
+    "signature",
+    "string"
+   ],
+   "candidates": [],
+   "value": "0x00018588",
+   "confidence": "high",
+   "needs_human": false,
+   "why": "name and signature and string agree",
+   "lib": "libInfraFsys.so",
+   "methods": {
+    "name": {
+     "result": "found",
+     "symbol": "Fsys_Read",
+     "value": "0x00018588",
+     "access": "code",
+     "paths": {
+      "plt-arm": "0x000116d8",
+      "code": "0x00018588"
+     },
+     "thumb": true
+    },
+    "signature": {
+     "result": "unique",
+     "value": "0x00018588",
+     "len": 16,
+     "kept": 15
+    },
+    "string": {
+     "result": "unique",
+     "value": "0x00018588",
+     "anchor": "4 unique string(s), FNV-1a 0x1140b059, 0xeac341f2, 0xc73c4cc9, 0x930d1f89"
+    }
+   },
+   "access": "code",
+   "thumb": false
+  },
+  "WiFiSync.FSYS_CLOSE": {
+   "found_by": [
+    "name",
+    "signature",
+    "string"
+   ],
+   "candidates": [],
+   "value": "0x00018388",
+   "confidence": "high",
+   "needs_human": false,
+   "why": "name and signature and string agree",
+   "lib": "libInfraFsys.so",
+   "methods": {
+    "name": {
+     "result": "found",
+     "symbol": "Fsys_Close",
+     "value": "0x00018388",
+     "access": "code",
+     "paths": {
+      "plt-arm": "0x00011490",
+      "code": "0x00018388"
+     },
+     "thumb": true
+    },
+    "signature": {
+     "result": "unique",
+     "value": "0x00018388",
+     "len": 16,
+     "kept": 15
+    },
+    "string": {
+     "result": "unique",
+     "value": "0x00018388",
+     "anchor": "2 unique string(s), FNV-1a 0x95bc44c1, 0x400a1ff1"
+    }
+   },
+   "access": "code",
+   "thumb": false
+  },
+  "WiFiSync.FSYS_STAT": {
+   "found_by": [
+    "name",
+    "signature",
+    "string"
+   ],
+   "candidates": [],
+   "value": "0x0001a544",
+   "confidence": "high",
+   "needs_human": false,
+   "why": "name and signature and string agree",
+   "lib": "libInfraFsys.so",
+   "methods": {
+    "name": {
+     "result": "found",
+     "symbol": "Fsys_Stat",
+     "value": "0x0001a544",
+     "access": "code",
+     "paths": {
+      "code": "0x0001a544"
+     },
+     "thumb": true
+    },
+    "signature": {
+     "result": "unique",
+     "value": "0x0001a544",
+     "len": 48,
+     "kept": 37
+    },
+    "string": {
+     "result": "unique",
+     "value": "0x0001a544",
+     "anchor": "4 unique string(s), FNV-1a 0x76e62600, 0xf3259fa5, 0xc64bf4f4, 0xcd420ea1"
+    }
+   },
+   "access": "code",
+   "thumb": false
+  },
+  "WiFiSync.FSYS_FINDFIRST": {
+   "found_by": [
+    "name",
+    "signature",
+    "string"
+   ],
+   "candidates": [],
+   "value": "0x00019478",
+   "confidence": "high",
+   "needs_human": false,
+   "why": "name and signature and string agree",
+   "lib": "libInfraFsys.so",
+   "methods": {
+    "name": {
+     "result": "found",
+     "symbol": "Fsys_FindFirst",
+     "value": "0x00019478",
+     "access": "code",
+     "paths": {
+      "plt-arm": "0x00011408",
+      "code": "0x00019478"
+     },
+     "thumb": true
+    },
+    "signature": {
+     "result": "unique",
+     "value": "0x00019478",
+     "len": 16,
+     "kept": 15
+    },
+    "string": {
+     "result": "unique",
+     "value": "0x00019478",
+     "anchor": "2 unique string(s), FNV-1a 0x0b89fd4b, 0x19b52706"
+    }
+   },
+   "access": "code",
+   "thumb": false
+  },
+  "WiFiSync.FSYS_FINDNEXT": {
+   "found_by": [
+    "name",
+    "signature",
+    "string"
+   ],
+   "candidates": [],
+   "value": "0x00019634",
+   "confidence": "high",
+   "needs_human": false,
+   "why": "name and signature and string agree",
+   "lib": "libInfraFsys.so",
+   "methods": {
+    "name": {
+     "result": "found",
+     "symbol": "Fsys_FindNext",
+     "value": "0x00019634",
+     "access": "code",
+     "paths": {
+      "plt-arm": "0x0001020c",
+      "code": "0x00019634"
+     },
+     "thumb": true
+    },
+    "signature": {
+     "result": "unique",
+     "value": "0x00019634",
+     "len": 16,
+     "kept": 14
+    },
+    "string": {
+     "result": "unique",
+     "value": "0x00019634",
+     "anchor": "2 unique string(s), FNV-1a 0xc793c39d, 0x4f3efd99"
+    }
+   },
+   "access": "code",
+   "thumb": false
+  },
+  "MLV2.SHIM_CAVE": {
+   "found_by": [
+    "cave"
+   ],
+   "candidates": [],
+   "value": "0x00002800",
+   "confidence": "medium",
+   "needs_human": false,
+   "why": "found by cave only",
+   "lib": "libtestcmd.so",
+   "methods": {
+    "cave": {
+     "result": "unique",
+     "value": "0x00002800"
+    }
+   },
+   "access": "cave",
+   "thumb": false
+  }
+ },
+ "wifisync": {
+  "items": [
+   {
+    "name": "libmpr.so identity",
+    "status": "ok",
+    "why": "length and FNV-1a of the first 4096 bytes",
+    "define_len": "LIBMPR_LEN",
+    "size": 12665872,
+    "define_fnv": "LIBMPR_FNV4096",
+    "fnv4096": "0x409f7b77"
+   },
+   {
+    "name": "libInfraFsys.so identity",
+    "status": "ok",
+    "why": "length and FNV-1a of the first 4096 bytes",
+    "define_len": "LIBFSYS_LEN",
+    "size": 411504,
+    "define_fnv": "LIBFSYS_FNV4096",
+    "fnv4096": "0xe1c5b626"
+   },
+   {
+    "name": "ConPutWriteStill hooked bytes",
+    "status": "ok",
+    "why": "the 12 bytes build_wsl.sh replaces are the expected ones",
+    "fnv1a32": "0x955cb16f"
+   },
+   {
+    "name": "ConPutWriteStill literal word (+0x10C)",
+    "status": "ok",
+    "why": "the word the replayed 'ldr r1, [pc, #...]' reads",
+    "value": "0x00b1b624"
+   },
+   {
+    "name": "Fsys identity bytes",
+    "status": "ok",
+    "why": "the six Fsys entries start with the bytes wifisync_mod.c checks"
+   },
+   {
+    "name": "suspend hook (im.elf)",
+    "status": "ok",
+    "why": "one function writes /sys/power/state through open/close PLT stubs; existing hook profile ilce6400-fw200-8257 fits",
+    "existing_profile": "ilce6400-fw200-8257",
+    "ranges": {
+     "suspend_fn": {
+      "addr": "0x000093d8",
+      "len": 92,
+      "fnv1a32": "0x30bc56df"
+     },
+     "path": {
+      "addr": "0x0000bf5e",
+      "len": 17,
+      "fnv1a32": "0xed5e4459"
+     },
+     "open_plt": {
+      "addr": "0x00008e6c",
+      "len": 12,
+      "fnv1a32": "0x379a950d"
+     },
+     "close_plt": {
+      "addr": "0x00009024",
+      "len": 12,
+      "fnv1a32": "0xfcd32f4e"
+     }
+    },
+    "got": {
+     "open": "0x00014c20",
+     "close": "0x00014cac"
+    },
+    "log_id": 2877222145
+   },
+   {
+    "name": "program wpa_supplicant",
+    "status": "ok",
+    "why": "found at /usr/bin/wpa_supplicant"
+   },
+   {
+    "name": "program wl",
+    "status": "ok",
+    "why": "found at /usr/bin/wl"
+   },
+   {
+    "name": "program dhcpd",
+    "status": "ok",
+    "why": "found at /usr/sbin/dhcpd"
+   },
+   {
+    "name": "program wpa_cli",
+    "status": "ok",
+    "why": "found at /usr/bin/wpa_cli"
+   },
+   {
+    "name": "Wi-Fi files",
+    "status": "ok",
+    "why": "9 of 9 files of wifisync_ap.sh present"
+   },
+   {
+    "name": "program tee",
+    "status": "info",
+    "why": "tee is absent, as on the known bodies; the AP script of branch fix/wifisync-ap-no-wpa-cli-no-tee tunes the network buffers without it"
+   },
+   {
+    "name": "Wi-Fi power pin (WL_REG_ON)",
+    "status": "camera",
+    "why": "read on this body (Backup IDs 0x00F905ED/0x00F905EE, unit configuration); never copied from another body"
+   },
+   {
+    "name": "reference bases (libmpr, libInfraFsys)",
+    "status": "camera",
+    "why": "one read-only /proc/<im.elf>/maps capture of this body"
+   }
+  ]
+ },
+ "mods": {
+  "menu_touch": {
+   "label": "Menu Touch",
+   "sites": 29,
+   "sites_automatic": 27,
+   "blocking": [
+    {
+     "site": "MTF.WGT_INH_MODE",
+     "why": "the two existing ports call different functions here; a person must choose"
+    },
+    {
+     "site": "MTF.NODE_IDX_CHILD",
+     "why": "the two existing ports call different functions here; a person must choose"
+    }
+   ],
+   "manual": [],
+   "camera": [],
+   "requires": [],
+   "not_applicable": null,
+   "automatic": false,
+   "status": "human"
+  },
+  "mod_loader": {
+   "label": "Mod Loader v2",
+   "sites": 13,
+   "sites_automatic": 13,
+   "blocking": [],
+   "manual": [],
+   "camera": [],
+   "requires": [],
+   "not_applicable": null,
+   "automatic": true,
+   "status": "automatic"
+  },
+  "mods_tab_icon": {
+   "label": "Mods tab icon",
+   "sites": 1,
+   "sites_automatic": 1,
+   "blocking": [],
+   "manual": [],
+   "camera": [],
+   "requires": [
+    "mod_loader"
+   ],
+   "not_applicable": null,
+   "automatic": true,
+   "status": "automatic"
+  },
+  "wifisync": {
+   "label": "WiFiSync",
+   "sites": 7,
+   "sites_automatic": 7,
+   "blocking": [],
+   "manual": [],
+   "camera": [
+    {
+     "item": "Wi-Fi power pin (WL_REG_ON)",
+     "why": "read on this body (Backup IDs 0x00F905ED/0x00F905EE, unit configuration); never copied from another body"
+    },
+    {
+     "item": "reference bases (libmpr, libInfraFsys)",
+     "why": "one read-only /proc/<im.elf>/maps capture of this body"
+    }
+   ],
+   "requires": [],
+   "not_applicable": null,
+   "automatic": true,
+   "status": "automatic"
+  }
+ },
+ "summary": {
+  "study39": 39,
+  "study39_automatic": 37,
+  "study39_high": 11,
+  "study39_doubtful": 2,
+  "all_sites": 45,
+  "all_automatic": 43
+ }
+}

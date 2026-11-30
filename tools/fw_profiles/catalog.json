@@ -1,0 +1,2150 @@
+{
+ "schema": "fw-profiles-catalog/1",
+ "about": [
+  "The hook sites camera mods need, per known body, and where each pinned value comes from.",
+  "Offsets are relative to the library file (its first PT_LOAD at 0); a value with bit 0 set is a Thumb entry, as the mod uses it.",
+  "Holds names, offsets, lengths and hashes only: never firmware bytes. Signatures are learned at run time into the private cache.",
+  "The 39 sites marked study39 are the ones of the ILCE-6400A port study summarised in docs/plans/wifisync-multi-body-profiles.md (Menu Touch, Mod Loader v2, Mods tab icon, WiFiSync)."
+ ],
+ "known_bodies": {
+  "ilce6400-fw200-8257": {
+   "body": "ILCE-6400",
+   "firmware": "2.00",
+   "build": "8.2.5.7",
+   "system_version": "38111_03.2019052701",
+   "fdat_model": "0x81030011",
+   "layout": "tools/native_camera/mlv2/reference_layout_ilce6400.txt",
+   "hook_profile": "mods/wifisync/camera_profiles/ilce6400-fw200-8257.json",
+   "origin": "Sony public updater Update_ILCE6400V200 (FDAT model 0x81030011, version 2.00)"
+  },
+  "ilce6400a-fw101-8276": {
+   "body": "ILCE-6400A",
+   "firmware": "1.01",
+   "build": "8.2.7.6",
+   "system_version": "38117_03.2026041003",
+   "fdat_model": null,
+   "layout": "tools/native_camera/mlv2/reference_layout_ilce6400a.txt",
+   "hook_profile": "mods/wifisync/camera_profiles/ilce6400a-fw101-8276.json",
+   "origin": "flash dump; the body name and firmware version are not in /usr or the root file system, they come from the label given at ingest"
+  },
+  "ilce6400-fw200-8260": {
+   "body": "ILCE-6400",
+   "firmware": "2.00",
+   "build": "8.2.6.0",
+   "system_version": "38111_06.2021081003",
+   "fdat_model": null,
+   "layout": "tools/native_camera/mlv2/reference_layout_ilce6400.txt",
+   "hook_profile": "mods/wifisync/camera_profiles/ilce6400-fw200-8260.json",
+   "learn": false,
+   "origin": "flash dump of a camera; checked against the mods' default ILCE-6400 targets, never learned from"
+  }
+ },
+ "files": {
+  "usr": [
+   "bin/im.elf",
+   "lib/libObj.so",
+   "lib/viewUnified2.so",
+   "lib/CautionConfig.so",
+   "lib/libmpr.so",
+   "lib/libInfraFsys.so",
+   "lib/libtestcmd.so",
+   "lib/libWlanResource.so"
+  ],
+  "usr_presence": [
+   "bin/wl",
+   "bin/wpa_supplicant",
+   "bin/wpa_cli",
+   "sbin/wpa_cli",
+   "sbin/wpa_supplicant",
+   "sbin/wl",
+   "bin/dhcpd",
+   "sbin/dhcpd",
+   "lib/dhcpd"
+  ],
+  "root": [
+   "version.txt"
+  ],
+  "root_presence": [
+   "bin/wpa_cli",
+   "sbin/wpa_cli",
+   "bin/tee",
+   "bin/busybox"
+  ]
+ },
+ "mods": {
+  "menu_touch": {
+   "label": "Menu Touch"
+  },
+  "mod_loader": {
+   "label": "Mod Loader v2"
+  },
+  "mods_tab_icon": {
+   "label": "Mods tab icon",
+   "requires": [
+    "mod_loader"
+   ]
+  },
+  "wifisync": {
+   "label": "WiFiSync"
+  }
+ },
+ "sites": [
+  {
+   "id": "MTF.HOOK_REL",
+   "group": "MTF",
+   "study39": true,
+   "lib": "libObj.so",
+   "kind": "code",
+   "pins": {
+    "ilce6400-fw200-8257": "0x005f1dc0",
+    "ilce6400a-fw101-8276": "0x005d8e98",
+    "ilce6400-fw200-8260": "0x005f1d48"
+   },
+   "patch_len": 12,
+   "used_by": [
+    "menu_touch"
+   ],
+   "pin_sources": {
+    "ilce6400-fw200-8257": {
+     "file": "mods/menu_touch_full/build_mtf_v2_wsl.sh",
+     "shell_var": "HOOK_REL",
+     "target": "ilce_6400_8257",
+     "minus_layout_base": true
+    },
+    "ilce6400a-fw101-8276": {
+     "file": "mods/menu_touch_full/build_mtf_v2_wsl.sh",
+     "shell_var": "HOOK_REL",
+     "target": "ilce_6400a",
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/build_mtf_v2_wsl.sh",
+     "shell_var": "HOOK_REL",
+     "target": "ilce_6400",
+     "minus_layout_base": true
+    }
+   }
+  },
+  {
+   "id": "MTF.HOOK_PRS",
+   "group": "MTF",
+   "study39": true,
+   "lib": "libObj.so",
+   "kind": "code",
+   "pins": {
+    "ilce6400-fw200-8257": "0x005f1ecc",
+    "ilce6400a-fw101-8276": "0x005d8fa4",
+    "ilce6400-fw200-8260": "0x005f1e54"
+   },
+   "patch_len": 12,
+   "used_by": [
+    "menu_touch"
+   ],
+   "pin_sources": {
+    "ilce6400-fw200-8257": {
+     "file": "mods/menu_touch_full/build_mtf_v2_wsl.sh",
+     "shell_var": "HOOK_PRS",
+     "target": "ilce_6400_8257",
+     "minus_layout_base": true
+    },
+    "ilce6400a-fw101-8276": {
+     "file": "mods/menu_touch_full/build_mtf_v2_wsl.sh",
+     "shell_var": "HOOK_PRS",
+     "target": "ilce_6400a",
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/build_mtf_v2_wsl.sh",
+     "shell_var": "HOOK_PRS",
+     "target": "ilce_6400",
+     "minus_layout_base": true
+    }
+   }
+  },
+  {
+   "id": "MTF.SYS_GET_INST",
+   "group": "MTF",
+   "study39": true,
+   "lib": "libObj.so",
+   "kind": "code",
+   "pins": {
+    "ilce6400-fw200-8257": "0x005f0da9",
+    "ilce6400a-fw101-8276": "0x005d7e7d",
+    "ilce6400-fw200-8260": "0x005f0d31"
+   },
+   "used_by": [
+    "menu_touch"
+   ],
+   "pin_sources": {
+    "ilce6400-fw200-8257": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_SYS_GET_INST",
+     "defines": [
+      "TARGET_ILCE6400_8257"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400a-fw101-8276": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_SYS_GET_INST",
+     "defines": [
+      "TARGET_ILCE6400A"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_SYS_GET_INST",
+     "defines": [],
+     "minus_layout_base": true
+    }
+   }
+  },
+  {
+   "id": "MTF.GET_POS",
+   "group": "MTF",
+   "study39": true,
+   "lib": "libObj.so",
+   "kind": "code",
+   "pins": {
+    "ilce6400-fw200-8257": "0x005f1091",
+    "ilce6400a-fw101-8276": "0x005d8165",
+    "ilce6400-fw200-8260": "0x005f1019"
+   },
+   "used_by": [
+    "menu_touch"
+   ],
+   "pin_sources": {
+    "ilce6400-fw200-8257": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_GET_POS",
+     "defines": [
+      "TARGET_ILCE6400_8257"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400a-fw101-8276": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_GET_POS",
+     "defines": [
+      "TARGET_ILCE6400A"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_GET_POS",
+     "defines": [],
+     "minus_layout_base": true
+    }
+   }
+  },
+  {
+   "id": "MTF.WGT_LOOKUP",
+   "group": "MTF",
+   "study39": true,
+   "lib": "libObj.so",
+   "kind": "code",
+   "pins": {
+    "ilce6400-fw200-8257": "0x005ca857",
+    "ilce6400a-fw101-8276": "0x005b2e1b",
+    "ilce6400-fw200-8260": "0x005ca7df"
+   },
+   "used_by": [
+    "menu_touch"
+   ],
+   "pin_sources": {
+    "ilce6400-fw200-8257": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_WGT_LOOKUP",
+     "defines": [
+      "TARGET_ILCE6400_8257"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400a-fw101-8276": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_WGT_LOOKUP",
+     "defines": [
+      "TARGET_ILCE6400A"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_WGT_LOOKUP",
+     "defines": [],
+     "minus_layout_base": true
+    }
+   }
+  },
+  {
+   "id": "MTF.WGT_IS_HIT",
+   "group": "MTF",
+   "study39": true,
+   "lib": "libObj.so",
+   "kind": "code",
+   "pins": {
+    "ilce6400-fw200-8257": "0x005ed0f9",
+    "ilce6400a-fw101-8276": "0x005d41cd",
+    "ilce6400-fw200-8260": "0x005ed081"
+   },
+   "used_by": [
+    "menu_touch"
+   ],
+   "pin_sources": {
+    "ilce6400-fw200-8257": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_WGT_IS_HIT",
+     "defines": [
+      "TARGET_ILCE6400_8257"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400a-fw101-8276": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_WGT_IS_HIT",
+     "defines": [
+      "TARGET_ILCE6400A"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_WGT_IS_HIT",
+     "defines": [],
+     "minus_layout_base": true
+    }
+   }
+  },
+  {
+   "id": "MTF.WGT_INH_MODE",
+   "group": "MTF",
+   "study39": true,
+   "lib": "libObj.so",
+   "kind": "code",
+   "pins": {
+    "ilce6400-fw200-8257": "0x0060688d",
+    "ilce6400a-fw101-8276": "0x005d4a69",
+    "ilce6400-fw200-8260": "0x00606815"
+   },
+   "used_by": [
+    "menu_touch"
+   ],
+   "pin_sources": {
+    "ilce6400-fw200-8257": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_WGT_INH_MODE",
+     "defines": [
+      "TARGET_ILCE6400_8257"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400a-fw101-8276": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_WGT_INH_MODE",
+     "defines": [
+      "TARGET_ILCE6400A"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_WGT_INH_MODE",
+     "defines": [],
+     "minus_layout_base": true
+    }
+   },
+   "caveat": "ports_disagree"
+  },
+  {
+   "id": "MTF.VIEW_MGR_SLOT",
+   "group": "MTF",
+   "study39": true,
+   "lib": "libObj.so",
+   "kind": "data",
+   "pins": {
+    "ilce6400-fw200-8257": "0x01424eac",
+    "ilce6400a-fw101-8276": "0x01405a98",
+    "ilce6400-fw200-8260": "0x014257ec"
+   },
+   "used_by": [
+    "menu_touch"
+   ],
+   "pin_sources": {
+    "ilce6400-fw200-8257": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_VIEW_MGR_SLOT",
+     "defines": [
+      "TARGET_ILCE6400_8257"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400a-fw101-8276": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_VIEW_MGR_SLOT",
+     "defines": [
+      "TARGET_ILCE6400A"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_VIEW_MGR_SLOT",
+     "defines": [],
+     "minus_layout_base": true
+    }
+   }
+  },
+  {
+   "id": "MTF.EVMGR_SLOT",
+   "group": "MTF",
+   "study39": true,
+   "lib": "libObj.so",
+   "kind": "data",
+   "pins": {
+    "ilce6400-fw200-8257": "0x01424d70",
+    "ilce6400a-fw101-8276": "0x01357874",
+    "ilce6400-fw200-8260": "0x01371984"
+   },
+   "used_by": [
+    "menu_touch",
+    "mod_loader"
+   ],
+   "pin_sources": {
+    "ilce6400-fw200-8257": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_EVMGR_SLOT",
+     "defines": [
+      "TARGET_ILCE6400_8257"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400a-fw101-8276": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_EVMGR_SLOT",
+     "defines": [
+      "TARGET_ILCE6400A"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_EVMGR_SLOT",
+     "defines": [],
+     "minus_layout_base": true
+    }
+   }
+  },
+  {
+   "id": "MTF.OP_NEW",
+   "group": "MTF",
+   "study39": true,
+   "lib": "libObj.so",
+   "kind": "import",
+   "pins": {
+    "ilce6400-fw200-8257": "0x000fd974",
+    "ilce6400a-fw101-8276": "0x000fb48c",
+    "ilce6400-fw200-8260": "0x000fd974"
+   },
+   "used_by": [
+    "menu_touch",
+    "mod_loader"
+   ],
+   "pin_sources": {
+    "ilce6400-fw200-8257": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_OP_NEW",
+     "defines": [
+      "TARGET_ILCE6400_8257"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400a-fw101-8276": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_OP_NEW",
+     "defines": [
+      "TARGET_ILCE6400A"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_OP_NEW",
+     "defines": [],
+     "minus_layout_base": true
+    }
+   }
+  },
+  {
+   "id": "MTF.EV_CTOR",
+   "group": "MTF",
+   "study39": true,
+   "lib": "libObj.so",
+   "kind": "code",
+   "pins": {
+    "ilce6400-fw200-8257": "0x00840fed",
+    "ilce6400a-fw101-8276": "0x000fa938",
+    "ilce6400-fw200-8260": "0x000fce20"
+   },
+   "used_by": [
+    "menu_touch",
+    "mod_loader"
+   ],
+   "pin_sources": {
+    "ilce6400-fw200-8257": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_EV_CTOR",
+     "defines": [
+      "TARGET_ILCE6400_8257"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400a-fw101-8276": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_EV_CTOR",
+     "defines": [
+      "TARGET_ILCE6400A"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_EV_CTOR",
+     "defines": [],
+     "minus_layout_base": true
+    }
+   }
+  },
+  {
+   "id": "MTF.EVMGR_PUSH",
+   "group": "MTF",
+   "study39": true,
+   "lib": "libObj.so",
+   "kind": "code",
+   "pins": {
+    "ilce6400-fw200-8257": "0x00842599",
+    "ilce6400a-fw101-8276": "0x00836c49",
+    "ilce6400-fw200-8260": "0x00100d5d"
+   },
+   "used_by": [
+    "menu_touch",
+    "mod_loader"
+   ],
+   "pin_sources": {
+    "ilce6400-fw200-8257": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_EVMGR_PUSH",
+     "defines": [
+      "TARGET_ILCE6400_8257"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400a-fw101-8276": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_EVMGR_PUSH",
+     "defines": [
+      "TARGET_ILCE6400A"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_EVMGR_PUSH",
+     "defines": [],
+     "minus_layout_base": true
+    }
+   }
+  },
+  {
+   "id": "MTF.VT_MENU_TAB",
+   "group": "MTF",
+   "study39": true,
+   "lib": "viewUnified2.so",
+   "kind": "vtable",
+   "pins": {
+    "ilce6400-fw200-8257": "0x009391d0",
+    "ilce6400a-fw101-8276": "0x0093a5b8",
+    "ilce6400-fw200-8260": "0x009391d0"
+   },
+   "used_by": [
+    "menu_touch"
+   ],
+   "pin_sources": {
+    "ilce6400-fw200-8257": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_VT_MENU_TAB",
+     "defines": [
+      "TARGET_ILCE6400_8257"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400a-fw101-8276": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_VT_MENU_TAB",
+     "defines": [
+      "TARGET_ILCE6400A"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_VT_MENU_TAB",
+     "defines": [],
+     "minus_layout_base": true
+    }
+   }
+  },
+  {
+   "id": "MTF.VT_VIEW_SETTING",
+   "group": "MTF",
+   "study39": true,
+   "lib": "viewUnified2.so",
+   "kind": "vtable",
+   "pins": {
+    "ilce6400-fw200-8257": "0x008e2270",
+    "ilce6400a-fw101-8276": "0x008e3860",
+    "ilce6400-fw200-8260": "0x008e2270"
+   },
+   "used_by": [
+    "menu_touch"
+   ],
+   "pin_sources": {
+    "ilce6400-fw200-8257": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_VT_VIEW_SETTING",
+     "defines": [
+      "TARGET_ILCE6400_8257"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400a-fw101-8276": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_VT_VIEW_SETTING",
+     "defines": [
+      "TARGET_ILCE6400A"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_VT_VIEW_SETTING",
+     "defines": [],
+     "minus_layout_base": true
+    }
+   }
+  },
+  {
+   "id": "MTF.MENU_BINDING",
+   "group": "MTF",
+   "study39": true,
+   "lib": "viewUnified2.so",
+   "kind": "code",
+   "pins": {
+    "ilce6400-fw200-8257": "0x005ab431",
+    "ilce6400a-fw101-8276": "0x005af681",
+    "ilce6400-fw200-8260": "0x005ab431"
+   },
+   "used_by": [
+    "menu_touch"
+   ],
+   "pin_sources": {
+    "ilce6400-fw200-8257": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_MENU_BINDING",
+     "defines": [
+      "TARGET_ILCE6400_8257"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400a-fw101-8276": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_MENU_BINDING",
+     "defines": [
+      "TARGET_ILCE6400A"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_MENU_BINDING",
+     "defines": [],
+     "minus_layout_base": true
+    }
+   }
+  },
+  {
+   "id": "MTF.MENU_MAIN_STATE",
+   "group": "MTF",
+   "study39": true,
+   "lib": "viewUnified2.so",
+   "kind": "code",
+   "pins": {
+    "ilce6400-fw200-8257": "0x005aa535",
+    "ilce6400a-fw101-8276": "0x005ae785",
+    "ilce6400-fw200-8260": "0x005aa535"
+   },
+   "used_by": [
+    "menu_touch"
+   ],
+   "pin_sources": {
+    "ilce6400-fw200-8257": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_MENU_MAIN_STATE",
+     "defines": [
+      "TARGET_ILCE6400_8257"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400a-fw101-8276": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_MENU_MAIN_STATE",
+     "defines": [
+      "TARGET_ILCE6400A"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_MENU_MAIN_STATE",
+     "defines": [],
+     "minus_layout_base": true
+    }
+   }
+  },
+  {
+   "id": "MTF.MENU_ENTER_SEL",
+   "group": "MTF",
+   "study39": true,
+   "lib": "viewUnified2.so",
+   "kind": "code",
+   "pins": {
+    "ilce6400-fw200-8257": "0x005ac045",
+    "ilce6400a-fw101-8276": "0x005b0295",
+    "ilce6400-fw200-8260": "0x005ac045"
+   },
+   "used_by": [
+    "menu_touch"
+   ],
+   "pin_sources": {
+    "ilce6400-fw200-8257": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_MENU_ENTER_SEL",
+     "defines": [
+      "TARGET_ILCE6400_8257"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400a-fw101-8276": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_MENU_ENTER_SEL",
+     "defines": [
+      "TARGET_ILCE6400A"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_MENU_ENTER_SEL",
+     "defines": [],
+     "minus_layout_base": true
+    }
+   }
+  },
+  {
+   "id": "MTF.POPUP_OPEN",
+   "group": "MTF",
+   "study39": true,
+   "lib": "viewUnified2.so",
+   "kind": "code",
+   "pins": {
+    "ilce6400-fw200-8257": "0x005afb61",
+    "ilce6400a-fw101-8276": "0x005b3db1",
+    "ilce6400-fw200-8260": "0x005afb61"
+   },
+   "used_by": [
+    "menu_touch"
+   ],
+   "pin_sources": {
+    "ilce6400-fw200-8257": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_POPUP_OPEN",
+     "defines": [
+      "TARGET_ILCE6400_8257"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400a-fw101-8276": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_POPUP_OPEN",
+     "defines": [
+      "TARGET_ILCE6400A"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_POPUP_OPEN",
+     "defines": [],
+     "minus_layout_base": true
+    }
+   }
+  },
+  {
+   "id": "MTF.POPUP_CANCEL",
+   "group": "MTF",
+   "study39": true,
+   "lib": "viewUnified2.so",
+   "kind": "code",
+   "pins": {
+    "ilce6400-fw200-8257": "0x005ab84d",
+    "ilce6400a-fw101-8276": "0x005afa9d",
+    "ilce6400-fw200-8260": "0x005ab84d"
+   },
+   "used_by": [
+    "menu_touch"
+   ],
+   "pin_sources": {
+    "ilce6400-fw200-8257": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_POPUP_CANCEL",
+     "defines": [
+      "TARGET_ILCE6400_8257"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400a-fw101-8276": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_POPUP_CANCEL",
+     "defines": [
+      "TARGET_ILCE6400A"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_POPUP_CANCEL",
+     "defines": [],
+     "minus_layout_base": true
+    }
+   }
+  },
+  {
+   "id": "MTF.POPUP_UP",
+   "group": "MTF",
+   "study39": true,
+   "lib": "viewUnified2.so",
+   "kind": "code",
+   "pins": {
+    "ilce6400-fw200-8257": "0x005ab34d",
+    "ilce6400a-fw101-8276": "0x005af59d",
+    "ilce6400-fw200-8260": "0x005ab34d"
+   },
+   "used_by": [
+    "menu_touch"
+   ],
+   "pin_sources": {
+    "ilce6400-fw200-8257": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_POPUP_UP",
+     "defines": [
+      "TARGET_ILCE6400_8257"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400a-fw101-8276": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_POPUP_UP",
+     "defines": [
+      "TARGET_ILCE6400A"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_POPUP_UP",
+     "defines": [],
+     "minus_layout_base": true
+    }
+   }
+  },
+  {
+   "id": "MTF.POPUP_DOWN",
+   "group": "MTF",
+   "study39": true,
+   "lib": "viewUnified2.so",
+   "kind": "code",
+   "pins": {
+    "ilce6400-fw200-8257": "0x005ab377",
+    "ilce6400a-fw101-8276": "0x005af5c7",
+    "ilce6400-fw200-8260": "0x005ab377"
+   },
+   "used_by": [
+    "menu_touch"
+   ],
+   "pin_sources": {
+    "ilce6400-fw200-8257": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_POPUP_DOWN",
+     "defines": [
+      "TARGET_ILCE6400_8257"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400a-fw101-8276": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_POPUP_DOWN",
+     "defines": [
+      "TARGET_ILCE6400A"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_POPUP_DOWN",
+     "defines": [],
+     "minus_layout_base": true
+    }
+   }
+  },
+  {
+   "id": "MTF.POPUP_SET_ROW",
+   "group": "MTF",
+   "study39": true,
+   "lib": "viewUnified2.so",
+   "kind": "code",
+   "pins": {
+    "ilce6400-fw200-8257": "0x005b0f11",
+    "ilce6400a-fw101-8276": "0x005b5161",
+    "ilce6400-fw200-8260": "0x005b0f11"
+   },
+   "used_by": [
+    "menu_touch"
+   ],
+   "pin_sources": {
+    "ilce6400-fw200-8257": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_POPUP_SET_ROW",
+     "defines": [
+      "TARGET_ILCE6400_8257"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400a-fw101-8276": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_POPUP_SET_ROW",
+     "defines": [
+      "TARGET_ILCE6400A"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_POPUP_SET_ROW",
+     "defines": [],
+     "minus_layout_base": true
+    }
+   }
+  },
+  {
+   "id": "MTF.POPUP_CONFIRM",
+   "group": "MTF",
+   "study39": true,
+   "lib": "viewUnified2.so",
+   "kind": "code",
+   "pins": {
+    "ilce6400-fw200-8257": "0x005b038b",
+    "ilce6400a-fw101-8276": "0x005b45db",
+    "ilce6400-fw200-8260": "0x005b038b"
+   },
+   "used_by": [
+    "menu_touch"
+   ],
+   "pin_sources": {
+    "ilce6400-fw200-8257": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_POPUP_CONFIRM",
+     "defines": [
+      "TARGET_ILCE6400_8257"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400a-fw101-8276": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_POPUP_CONFIRM",
+     "defines": [
+      "TARGET_ILCE6400A"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_POPUP_CONFIRM",
+     "defines": [],
+     "minus_layout_base": true
+    }
+   }
+  },
+  {
+   "id": "MTF.POPUP_APPLY",
+   "group": "MTF",
+   "study39": true,
+   "lib": "viewUnified2.so",
+   "kind": "code",
+   "pins": {
+    "ilce6400-fw200-8257": "0x00212ca5",
+    "ilce6400a-fw101-8276": "0x002156ad",
+    "ilce6400-fw200-8260": "0x00212ca5"
+   },
+   "used_by": [
+    "menu_touch"
+   ],
+   "pin_sources": {
+    "ilce6400-fw200-8257": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_POPUP_APPLY",
+     "defines": [
+      "TARGET_ILCE6400_8257"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400a-fw101-8276": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_POPUP_APPLY",
+     "defines": [
+      "TARGET_ILCE6400A"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_POPUP_APPLY",
+     "defines": [],
+     "minus_layout_base": true
+    }
+   }
+  },
+  {
+   "id": "MTF.VT_SETTING_NODE",
+   "group": "MTF",
+   "study39": true,
+   "lib": "CautionConfig.so",
+   "kind": "vtable",
+   "pins": {
+    "ilce6400-fw200-8257": "0x00ab9400",
+    "ilce6400a-fw101-8276": "0x00ab9428",
+    "ilce6400-fw200-8260": "0x00ab93e8"
+   },
+   "used_by": [
+    "menu_touch"
+   ],
+   "pin_sources": {
+    "ilce6400-fw200-8257": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_VT_SETTING_NODE",
+     "defines": [
+      "TARGET_ILCE6400_8257"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400a-fw101-8276": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_VT_SETTING_NODE",
+     "defines": [
+      "TARGET_ILCE6400A"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_VT_SETTING_NODE",
+     "defines": [],
+     "minus_layout_base": true
+    }
+   }
+  },
+  {
+   "id": "MTF.NODE_SEL_INDEX",
+   "group": "MTF",
+   "study39": true,
+   "lib": "CautionConfig.so",
+   "kind": "code",
+   "pins": {
+    "ilce6400-fw200-8257": "0x007c6c17",
+    "ilce6400a-fw101-8276": "0x007c6c03",
+    "ilce6400-fw200-8260": "0x007c6c17"
+   },
+   "used_by": [
+    "menu_touch"
+   ],
+   "pin_sources": {
+    "ilce6400-fw200-8257": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_NODE_SEL_INDEX",
+     "defines": [
+      "TARGET_ILCE6400_8257"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400a-fw101-8276": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_NODE_SEL_INDEX",
+     "defines": [
+      "TARGET_ILCE6400A"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_NODE_SEL_INDEX",
+     "defines": [],
+     "minus_layout_base": true
+    }
+   }
+  },
+  {
+   "id": "MTF.NODE_IDX_CHILD",
+   "group": "MTF",
+   "study39": true,
+   "lib": "CautionConfig.so",
+   "kind": "code",
+   "pins": {
+    "ilce6400-fw200-8257": "0x007c6bc7",
+    "ilce6400a-fw101-8276": "0x007c6ba7",
+    "ilce6400-fw200-8260": "0x007c6bc7"
+   },
+   "used_by": [
+    "menu_touch"
+   ],
+   "pin_sources": {
+    "ilce6400-fw200-8257": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_NODE_IDX_CHILD",
+     "defines": [
+      "TARGET_ILCE6400_8257"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400a-fw101-8276": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_NODE_IDX_CHILD",
+     "defines": [
+      "TARGET_ILCE6400A"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_NODE_IDX_CHILD",
+     "defines": [],
+     "minus_layout_base": true
+    }
+   },
+   "caveat": "ports_disagree"
+  },
+  {
+   "id": "MTF.NODE_SET_SEL_IDX",
+   "group": "MTF",
+   "study39": true,
+   "lib": "CautionConfig.so",
+   "kind": "code",
+   "pins": {
+    "ilce6400-fw200-8257": "0x007c70db",
+    "ilce6400a-fw101-8276": "0x007c70c7",
+    "ilce6400-fw200-8260": "0x007c70db"
+   },
+   "used_by": [
+    "menu_touch"
+   ],
+   "pin_sources": {
+    "ilce6400-fw200-8257": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_NODE_SET_SEL_IDX",
+     "defines": [
+      "TARGET_ILCE6400_8257"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400a-fw101-8276": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_NODE_SET_SEL_IDX",
+     "defines": [
+      "TARGET_ILCE6400A"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_NODE_SET_SEL_IDX",
+     "defines": [],
+     "minus_layout_base": true
+    }
+   }
+  },
+  {
+   "id": "MLV2.HOOK_SET_ROOT",
+   "group": "MLV2",
+   "study39": true,
+   "lib": "viewUnified2.so",
+   "kind": "code",
+   "pins": {
+    "ilce6400-fw200-8257": "0x005ab654",
+    "ilce6400a-fw101-8276": "0x005af8a4",
+    "ilce6400-fw200-8260": "0x005ab654"
+   },
+   "patch_len": 16,
+   "used_by": [
+    "mod_loader"
+   ],
+   "pin_sources": {
+    "ilce6400-fw200-8257": {
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "HOOK_SET_ROOT",
+     "defines": [],
+     "minus_macro": "REF_VIEW_BASE"
+    },
+    "ilce6400a-fw101-8276": {
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "HOOK_SET_ROOT",
+     "defines": [
+      "MLV2_TARGET_ILCE6400A"
+     ],
+     "minus_macro": "REF_VIEW_BASE"
+    },
+    "ilce6400-fw200-8260": {
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "HOOK_SET_ROOT",
+     "defines": [],
+     "minus_macro": "REF_VIEW_BASE"
+    }
+   }
+  },
+  {
+   "id": "MLV2.HOOK_REFRESH",
+   "group": "MLV2",
+   "study39": true,
+   "lib": "viewUnified2.so",
+   "kind": "code",
+   "pins": {
+    "ilce6400-fw200-8257": "0x005aba80",
+    "ilce6400a-fw101-8276": "0x005afcd0",
+    "ilce6400-fw200-8260": "0x005aba80"
+   },
+   "patch_len": 16,
+   "used_by": [
+    "mod_loader"
+   ],
+   "pin_sources": {
+    "ilce6400-fw200-8257": {
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "HOOK_REFRESH",
+     "defines": [],
+     "minus_macro": "REF_VIEW_BASE"
+    },
+    "ilce6400a-fw101-8276": {
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "HOOK_REFRESH",
+     "defines": [
+      "MLV2_TARGET_ILCE6400A"
+     ],
+     "minus_macro": "REF_VIEW_BASE"
+    },
+    "ilce6400-fw200-8260": {
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "HOOK_REFRESH",
+     "defines": [],
+     "minus_macro": "REF_VIEW_BASE"
+    }
+   }
+  },
+  {
+   "id": "MLV2.HOOK_OPEN_ITEM",
+   "group": "MLV2",
+   "study39": true,
+   "lib": "viewUnified2.so",
+   "kind": "code",
+   "pins": {
+    "ilce6400-fw200-8257": "0x005ac044",
+    "ilce6400a-fw101-8276": "0x005b0294",
+    "ilce6400-fw200-8260": "0x005ac044"
+   },
+   "patch_len": 12,
+   "used_by": [
+    "mod_loader"
+   ],
+   "pin_sources": {
+    "ilce6400-fw200-8257": {
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "HOOK_OPEN_ITEM",
+     "defines": [],
+     "minus_macro": "REF_VIEW_BASE"
+    },
+    "ilce6400a-fw101-8276": {
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "HOOK_OPEN_ITEM",
+     "defines": [
+      "MLV2_TARGET_ILCE6400A"
+     ],
+     "minus_macro": "REF_VIEW_BASE"
+    },
+    "ilce6400-fw200-8260": {
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "HOOK_OPEN_ITEM",
+     "defines": [],
+     "minus_macro": "REF_VIEW_BASE"
+    }
+   }
+  },
+  {
+   "id": "MLV2.SET_TEXT",
+   "group": "MLV2",
+   "study39": true,
+   "lib": "viewUnified2.so",
+   "kind": "import",
+   "pins": {
+    "ilce6400-fw200-8257": "0x0014f6d0",
+    "ilce6400a-fw101-8276": "0x0014f8dc",
+    "ilce6400-fw200-8260": "0x0014f6d0"
+   },
+   "used_by": [
+    "mod_loader"
+   ],
+   "pin_sources": {
+    "ilce6400-fw200-8257": {
+     "file": "tools/native_camera/mlv2/mlv2.h",
+     "macro": "MLV2_SET_TEXT_OFF",
+     "defines": []
+    },
+    "ilce6400a-fw101-8276": {
+     "file": "tools/native_camera/mlv2/mlv2.h",
+     "macro": "MLV2_SET_TEXT_OFF",
+     "defines": [
+      "MLV2_TARGET_ILCE6400A"
+     ]
+    },
+    "ilce6400-fw200-8260": {
+     "file": "tools/native_camera/mlv2/mlv2.h",
+     "macro": "MLV2_SET_TEXT_OFF",
+     "defines": []
+    }
+   }
+  },
+  {
+   "id": "MLV2.SET_MODE",
+   "group": "MLV2",
+   "study39": true,
+   "lib": "viewUnified2.so",
+   "kind": "import",
+   "pins": {
+    "ilce6400-fw200-8257": "0x00155a68",
+    "ilce6400a-fw101-8276": "0x00155c9c",
+    "ilce6400-fw200-8260": "0x00155a68"
+   },
+   "used_by": [
+    "mod_loader"
+   ],
+   "pin_sources": {
+    "ilce6400-fw200-8257": {
+     "file": "tools/native_camera/mlv2/mlv2.h",
+     "macro": "MLV2_SET_MODE_OFF",
+     "defines": []
+    },
+    "ilce6400a-fw101-8276": {
+     "file": "tools/native_camera/mlv2/mlv2.h",
+     "macro": "MLV2_SET_MODE_OFF",
+     "defines": [
+      "MLV2_TARGET_ILCE6400A"
+     ]
+    },
+    "ilce6400-fw200-8260": {
+     "file": "tools/native_camera/mlv2/mlv2.h",
+     "macro": "MLV2_SET_MODE_OFF",
+     "defines": []
+    }
+   }
+  },
+  {
+   "id": "MLV2.MENU_REFRESH",
+   "group": "MLV2",
+   "study39": true,
+   "lib": "viewUnified2.so",
+   "kind": "code",
+   "pins": {
+    "ilce6400-fw200-8257": "0x005ac110",
+    "ilce6400a-fw101-8276": "0x005b0360",
+    "ilce6400-fw200-8260": "0x005ac110"
+   },
+   "used_by": [
+    "menu_touch",
+    "mod_loader"
+   ],
+   "pin_sources": {
+    "ilce6400-fw200-8257": {
+     "file": "tools/native_camera/mlv2/mlv2.h",
+     "macro": "MLV2_MENU_REFRESH_OFF",
+     "defines": []
+    },
+    "ilce6400a-fw101-8276": {
+     "file": "tools/native_camera/mlv2/mlv2.h",
+     "macro": "MLV2_MENU_REFRESH_OFF",
+     "defines": [
+      "MLV2_TARGET_ILCE6400A"
+     ]
+    },
+    "ilce6400-fw200-8260": {
+     "file": "tools/native_camera/mlv2/mlv2.h",
+     "macro": "MLV2_MENU_REFRESH_OFF",
+     "defines": []
+    }
+   },
+   "pin_sources_extra": [
+    {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_MENU_REFRESH",
+     "defines": [
+      "TARGET_ILCE6400_8257"
+     ],
+     "minus_layout_base": true,
+     "body": "ilce6400-fw200-8257",
+     "thumb_entry": true
+    },
+    {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_MENU_REFRESH",
+     "defines": [
+      "TARGET_ILCE6400A"
+     ],
+     "minus_layout_base": true,
+     "body": "ilce6400a-fw101-8276",
+     "thumb_entry": true
+    }
+   ],
+   "note": "Menu Touch calls it as MT_MENU_REFRESH, this address + 1 (Thumb)"
+  },
+  {
+   "id": "MLV2.RECT_TBL1_SLOT6",
+   "group": "MLV2",
+   "study39": true,
+   "lib": "viewUnified2.so",
+   "kind": "table",
+   "pins": {
+    "ilce6400-fw200-8257": "0x00802a64",
+    "ilce6400a-fw101-8276": "0x0080340c",
+    "ilce6400-fw200-8260": "0x00802a04"
+   },
+   "patch_len": 8,
+   "used_by": [
+    "mod_loader"
+   ],
+   "pin_sources": {
+    "ilce6400-fw200-8257": {
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "RECT_TBL1_SLOT6_FW200",
+     "defines": [],
+     "minus_macro": "REF_VIEW_BASE"
+    },
+    "ilce6400a-fw101-8276": {
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "RECT_TBL1_SLOT6",
+     "defines": [
+      "MLV2_TARGET_ILCE6400A"
+     ],
+     "minus_macro": "REF_VIEW_BASE"
+    },
+    "ilce6400-fw200-8260": {
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "RECT_TBL1_SLOT6",
+     "defines": [],
+     "minus_macro": "REF_VIEW_BASE"
+    }
+   }
+  },
+  {
+   "id": "MLV2.RECT_TBL2_SLOT6",
+   "group": "MLV2",
+   "study39": true,
+   "lib": "viewUnified2.so",
+   "kind": "table",
+   "pins": {
+    "ilce6400-fw200-8257": "0x00802ae4",
+    "ilce6400a-fw101-8276": "0x0080348c",
+    "ilce6400-fw200-8260": "0x00802a84"
+   },
+   "patch_len": 8,
+   "used_by": [
+    "mod_loader"
+   ],
+   "pin_sources": {
+    "ilce6400-fw200-8257": {
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "RECT_TBL2_SLOT6_FW200",
+     "defines": [],
+     "minus_macro": "REF_VIEW_BASE"
+    },
+    "ilce6400a-fw101-8276": {
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "RECT_TBL2_SLOT6",
+     "defines": [
+      "MLV2_TARGET_ILCE6400A"
+     ],
+     "minus_macro": "REF_VIEW_BASE"
+    },
+    "ilce6400-fw200-8260": {
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "RECT_TBL2_SLOT6",
+     "defines": [],
+     "minus_macro": "REF_VIEW_BASE"
+    }
+   }
+  },
+  {
+   "id": "MTL.MTL_HOOK",
+   "group": "MTL",
+   "study39": true,
+   "lib": "libObj.so",
+   "kind": "code",
+   "pins": {
+    "ilce6400-fw200-8257": "0x0079d526",
+    "ilce6400a-fw101-8276": "0x007e662e",
+    "ilce6400-fw200-8260": "0x0079d4b6"
+   },
+   "patch_len": 12,
+   "used_by": [
+    "mods_tab_icon"
+   ],
+   "pin_sources": {
+    "ilce6400-fw200-8257": {
+     "file": "tools/native_camera/mods_tab_look_layout.h",
+     "macro": "MTL_HOOK_ADDR_FW200",
+     "defines": [],
+     "minus_layout_base": true
+    },
+    "ilce6400a-fw101-8276": {
+     "file": "tools/native_camera/mods_tab_look_layout.h",
+     "macro": "MTL_HOOK_ADDR",
+     "defines": [
+      "TARGET_ILCE6400A"
+     ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "tools/native_camera/mods_tab_look_layout.h",
+     "macro": "MTL_HOOK_ADDR",
+     "defines": [],
+     "minus_layout_base": true
+    }
+   }
+  },
+  {
+   "id": "WiFiSync.CON_PUT",
+   "group": "WiFiSync",
+   "study39": true,
+   "lib": "libmpr.so",
+   "kind": "code",
+   "pins": {
+    "ilce6400-fw200-8257": "0x008791a4",
+    "ilce6400a-fw101-8276": "0x00869f18",
+    "ilce6400-fw200-8260": "0x00869d24"
+   },
+   "patch_len": 12,
+   "used_by": [
+    "wifisync"
+   ],
+   "pin_sources": {
+    "ilce6400-fw200-8257": {
+     "file": "mods/wifisync/wifisync_mod.c",
+     "macro": "MPR_CON_PUT_WS_OFF",
+     "defines": [
+      "TARGET_ILCE6400_8257"
+     ],
+     "or": {
+      "file": "mods/wifisync/camera_profiles/ilce6400-fw200-8257.json",
+      "json": [
+       "sites",
+       "WiFiSync.CON_PUT",
+       "value"
+      ]
+     }
+    },
+    "ilce6400a-fw101-8276": {
+     "study": "study: the ILCE-6400A port study, docs/plans/wifisync-multi-body-profiles.md (6400A WiFiSync values)"
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/wifisync/wifisync_mod.c",
+     "macro": "MPR_CON_PUT_WS_OFF",
+     "defines": [],
+     "or": {
+      "file": "mods/wifisync/camera_profiles/ilce6400-fw200-8260.json",
+      "json": [
+       "sites",
+       "WiFiSync.CON_PUT",
+       "value"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "WiFiSync.FSYS_OPEN",
+   "group": "WiFiSync",
+   "study39": true,
+   "lib": "libInfraFsys.so",
+   "kind": "code",
+   "pins": {
+    "ilce6400-fw200-8257": "0x0001bf84",
+    "ilce6400a-fw101-8276": "0x0001bfe4",
+    "ilce6400-fw200-8260": "0x0001bf84"
+   },
+   "used_by": [
+    "wifisync"
+   ],
+   "pin_sources": {
+    "ilce6400-fw200-8257": {
+     "file": "mods/wifisync/wifisync_mod.c",
+     "macro": "FSY_OPEN_OFF",
+     "defines": [
+      "TARGET_ILCE6400_8257"
+     ],
+     "or": {
+      "file": "mods/wifisync/camera_profiles/ilce6400-fw200-8257.json",
+      "json": [
+       "sites",
+       "WiFiSync.FSYS_OPEN",
+       "value"
+      ]
+     }
+    },
+    "ilce6400a-fw101-8276": {
+     "study": "study: the ILCE-6400A port study, docs/plans/wifisync-multi-body-profiles.md (6400A WiFiSync values)"
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/wifisync/wifisync_mod.c",
+     "macro": "FSY_OPEN_OFF",
+     "defines": [],
+     "or": {
+      "file": "mods/wifisync/camera_profiles/ilce6400-fw200-8260.json",
+      "json": [
+       "sites",
+       "WiFiSync.FSYS_OPEN",
+       "value"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "WiFiSync.FSYS_READ",
+   "group": "WiFiSync",
+   "study39": false,
+   "lib": "libInfraFsys.so",
+   "kind": "code",
+   "pins": {
+    "ilce6400-fw200-8257": "0x00018588",
+    "ilce6400a-fw101-8276": "0x000185e8",
+    "ilce6400-fw200-8260": "0x00018588"
+   },
+   "used_by": [
+    "wifisync"
+   ],
+   "pin_sources": {
+    "ilce6400-fw200-8257": {
+     "file": "mods/wifisync/wifisync_mod.c",
+     "macro": "FSY_READ_OFF",
+     "defines": [
+      "TARGET_ILCE6400_8257"
+     ],
+     "or": {
+      "file": "mods/wifisync/camera_profiles/ilce6400-fw200-8257.json",
+      "json": [
+       "sites",
+       "WiFiSync.FSYS_READ",
+       "value"
+      ]
+     }
+    },
+    "ilce6400a-fw101-8276": {
+     "study": "study: the ILCE-6400A port study, docs/plans/wifisync-multi-body-profiles.md (6400A WiFiSync values)"
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/wifisync/wifisync_mod.c",
+     "macro": "FSY_READ_OFF",
+     "defines": [],
+     "or": {
+      "file": "mods/wifisync/camera_profiles/ilce6400-fw200-8260.json",
+      "json": [
+       "sites",
+       "WiFiSync.FSYS_READ",
+       "value"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "WiFiSync.FSYS_CLOSE",
+   "group": "WiFiSync",
+   "study39": false,
+   "lib": "libInfraFsys.so",
+   "kind": "code",
+   "pins": {
+    "ilce6400-fw200-8257": "0x00018388",
+    "ilce6400a-fw101-8276": "0x000183e8",
+    "ilce6400-fw200-8260": "0x00018388"
+   },
+   "used_by": [
+    "wifisync"
+   ],
+   "pin_sources": {
+    "ilce6400-fw200-8257": {
+     "file": "mods/wifisync/wifisync_mod.c",
+     "macro": "FSY_CLOSE_OFF",
+     "defines": [
+      "TARGET_ILCE6400_8257"
+     ],
+     "or": {
+      "file": "mods/wifisync/camera_profiles/ilce6400-fw200-8257.json",
+      "json": [
+       "sites",
+       "WiFiSync.FSYS_CLOSE",
+       "value"
+      ]
+     }
+    },
+    "ilce6400a-fw101-8276": {
+     "study": "study: the ILCE-6400A port study, docs/plans/wifisync-multi-body-profiles.md (6400A WiFiSync values)"
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/wifisync/wifisync_mod.c",
+     "macro": "FSY_CLOSE_OFF",
+     "defines": [],
+     "or": {
+      "file": "mods/wifisync/camera_profiles/ilce6400-fw200-8260.json",
+      "json": [
+       "sites",
+       "WiFiSync.FSYS_CLOSE",
+       "value"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "WiFiSync.FSYS_STAT",
+   "group": "WiFiSync",
+   "study39": false,
+   "lib": "libInfraFsys.so",
+   "kind": "code",
+   "pins": {
+    "ilce6400-fw200-8257": "0x0001a544",
+    "ilce6400a-fw101-8276": "0x0001a5a4",
+    "ilce6400-fw200-8260": "0x0001a544"
+   },
+   "used_by": [
+    "wifisync"
+   ],
+   "pin_sources": {
+    "ilce6400-fw200-8257": {
+     "file": "mods/wifisync/wifisync_mod.c",
+     "macro": "FSY_STAT_OFF",
+     "defines": [
+      "TARGET_ILCE6400_8257"
+     ],
+     "or": {
+      "file": "mods/wifisync/camera_profiles/ilce6400-fw200-8257.json",
+      "json": [
+       "sites",
+       "WiFiSync.FSYS_STAT",
+       "value"
+      ]
+     }
+    },
+    "ilce6400a-fw101-8276": {
+     "study": "study: the ILCE-6400A port study, docs/plans/wifisync-multi-body-profiles.md (6400A WiFiSync values)"
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/wifisync/wifisync_mod.c",
+     "macro": "FSY_STAT_OFF",
+     "defines": [],
+     "or": {
+      "file": "mods/wifisync/camera_profiles/ilce6400-fw200-8260.json",
+      "json": [
+       "sites",
+       "WiFiSync.FSYS_STAT",
+       "value"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "WiFiSync.FSYS_FINDFIRST",
+   "group": "WiFiSync",
+   "study39": false,
+   "lib": "libInfraFsys.so",
+   "kind": "code",
+   "pins": {
+    "ilce6400-fw200-8257": "0x00019478",
+    "ilce6400a-fw101-8276": "0x000194d8",
+    "ilce6400-fw200-8260": "0x00019478"
+   },
+   "used_by": [
+    "wifisync"
+   ],
+   "pin_sources": {
+    "ilce6400-fw200-8257": {
+     "file": "mods/wifisync/wifisync_mod.c",
+     "macro": "FSY_FINDFIRST_OFF",
+     "defines": [
+      "TARGET_ILCE6400_8257"
+     ],
+     "or": {
+      "file": "mods/wifisync/camera_profiles/ilce6400-fw200-8257.json",
+      "json": [
+       "sites",
+       "WiFiSync.FSYS_FINDFIRST",
+       "value"
+      ]
+     }
+    },
+    "ilce6400a-fw101-8276": {
+     "study": "study: the ILCE-6400A port study, docs/plans/wifisync-multi-body-profiles.md (6400A WiFiSync values)"
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/wifisync/wifisync_mod.c",
+     "macro": "FSY_FINDFIRST_OFF",
+     "defines": [],
+     "or": {
+      "file": "mods/wifisync/camera_profiles/ilce6400-fw200-8260.json",
+      "json": [
+       "sites",
+       "WiFiSync.FSYS_FINDFIRST",
+       "value"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "WiFiSync.FSYS_FINDNEXT",
+   "group": "WiFiSync",
+   "study39": false,
+   "lib": "libInfraFsys.so",
+   "kind": "code",
+   "pins": {
+    "ilce6400-fw200-8257": "0x00019634",
+    "ilce6400a-fw101-8276": "0x00019694",
+    "ilce6400-fw200-8260": "0x00019634"
+   },
+   "used_by": [
+    "wifisync"
+   ],
+   "pin_sources": {
+    "ilce6400-fw200-8257": {
+     "file": "mods/wifisync/wifisync_mod.c",
+     "macro": "FSY_FINDNEXT_OFF",
+     "defines": [
+      "TARGET_ILCE6400_8257"
+     ],
+     "or": {
+      "file": "mods/wifisync/camera_profiles/ilce6400-fw200-8257.json",
+      "json": [
+       "sites",
+       "WiFiSync.FSYS_FINDNEXT",
+       "value"
+      ]
+     }
+    },
+    "ilce6400a-fw101-8276": {
+     "study": "study: the ILCE-6400A port study, docs/plans/wifisync-multi-body-profiles.md (6400A WiFiSync values)"
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/wifisync/wifisync_mod.c",
+     "macro": "FSY_FINDNEXT_OFF",
+     "defines": [],
+     "or": {
+      "file": "mods/wifisync/camera_profiles/ilce6400-fw200-8260.json",
+      "json": [
+       "sites",
+       "WiFiSync.FSYS_FINDNEXT",
+       "value"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "MLV2.SHIM_CAVE",
+   "group": "MLV2",
+   "study39": false,
+   "lib": "libtestcmd.so",
+   "kind": "cave",
+   "cave_len": 2048,
+   "pins": {
+    "ilce6400-fw200-8257": "0x00002800",
+    "ilce6400a-fw101-8276": "0x00002800",
+    "ilce6400-fw200-8260": "0x00002800"
+   },
+   "used_by": [
+    "mod_loader"
+   ],
+   "pin_sources": {
+    "ilce6400-fw200-8257": {
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "SHIM_ADDR",
+     "defines": [],
+     "minus_macro": "REF_TESTCMD_BASE"
+    },
+    "ilce6400a-fw101-8276": {
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "SHIM_ADDR",
+     "defines": [
+      "MLV2_TARGET_ILCE6400A"
+     ],
+     "minus_macro": "REF_TESTCMD_BASE"
+    },
+    "ilce6400-fw200-8260": {
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "SHIM_ADDR",
+     "defines": [],
+     "minus_macro": "REF_TESTCMD_BASE"
+    }
+   }
+  }
+ ],
+ "repo_targets": [
+  {
+   "name": "MLV2_TARGET_A6100",
+   "body": "ILCE-6100",
+   "lib": "viewUnified2.so",
+   "identity": {
+    "file": "tools/native_camera/mlv2/a6100_layout.py",
+    "constant": "VIEWUNIFIED2_SHA256"
+   },
+   "pins": [
+    {
+     "site": "MLV2.HOOK_SET_ROOT",
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "HOOK_SET_ROOT",
+     "defines": [
+      "MLV2_TARGET_A6100"
+     ],
+     "minus_macro": "REF_VIEW_BASE"
+    },
+    {
+     "site": "MLV2.HOOK_REFRESH",
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "HOOK_REFRESH",
+     "defines": [
+      "MLV2_TARGET_A6100"
+     ],
+     "minus_macro": "REF_VIEW_BASE"
+    },
+    {
+     "site": "MLV2.HOOK_OPEN_ITEM",
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "HOOK_OPEN_ITEM",
+     "defines": [
+      "MLV2_TARGET_A6100"
+     ],
+     "minus_macro": "REF_VIEW_BASE"
+    },
+    {
+     "site": "MLV2.RECT_TBL1_SLOT6",
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "RECT_TBL1_SLOT6",
+     "defines": [
+      "MLV2_TARGET_A6100"
+     ],
+     "minus_macro": "REF_VIEW_BASE"
+    },
+    {
+     "site": "MLV2.RECT_TBL2_SLOT6",
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "RECT_TBL2_SLOT6",
+     "defines": [
+      "MLV2_TARGET_A6100"
+     ],
+     "minus_macro": "REF_VIEW_BASE"
+    },
+    {
+     "site": "MLV2.SHIM_CAVE",
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "SHIM_ADDR",
+     "defines": [
+      "MLV2_TARGET_A6100"
+     ],
+     "minus_macro": "REF_TESTCMD_BASE"
+    },
+    {
+     "site": "MLV2.SET_TEXT",
+     "file": "tools/native_camera/mlv2/mlv2.h",
+     "macro": "MLV2_SET_TEXT_OFF",
+     "defines": [
+      "MLV2_TARGET_A6100"
+     ]
+    },
+    {
+     "site": "MLV2.SET_MODE",
+     "file": "tools/native_camera/mlv2/mlv2.h",
+     "macro": "MLV2_SET_MODE_OFF",
+     "defines": [
+      "MLV2_TARGET_A6100"
+     ]
+    },
+    {
+     "site": "MTF.OP_NEW",
+     "file": "tools/native_camera/mlv2/core.c",
+     "macro": "REF_OP_NEW",
+     "defines": [
+      "MLV2_TARGET_A6100"
+     ],
+     "minus_macro": "REF_LIBOBJ_BASE"
+    },
+    {
+     "site": "MTF.EV_CTOR",
+     "file": "tools/native_camera/mlv2/core.c",
+     "macro": "REF_EV_CTOR",
+     "defines": [
+      "MLV2_TARGET_A6100"
+     ],
+     "minus_macro": "REF_LIBOBJ_BASE"
+    },
+    {
+     "site": "MTF.EVMGR_PUSH",
+     "file": "tools/native_camera/mlv2/core.c",
+     "macro": "REF_EVMGR_PUSH",
+     "defines": [
+      "MLV2_TARGET_A6100"
+     ],
+     "minus_macro": "REF_LIBOBJ_BASE"
+    },
+    {
+     "site": "MTF.EVMGR_SLOT",
+     "file": "tools/native_camera/mlv2/core.c",
+     "macro": "REF_EVMGR_DIRECT",
+     "defines": [
+      "MLV2_TARGET_A6100"
+     ],
+     "minus_macro": "REF_LIBOBJ_BASE"
+    }
+   ]
+  },
+  {
+   "name": "MLV2_TARGET_A7C",
+   "body": "ILCE-7C",
+   "lib": "viewUnified2.so",
+   "identity": {
+    "file": "tools/native_camera/mlv2/a7c_layout.py",
+    "constant": "VIEWUNIFIED2_SHA256"
+   },
+   "pins": [
+    {
+     "site": "MLV2.HOOK_SET_ROOT",
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "HOOK_SET_ROOT",
+     "defines": [
+      "MLV2_TARGET_A7C"
+     ],
+     "minus_macro": "REF_VIEW_BASE"
+    },
+    {
+     "site": "MLV2.HOOK_REFRESH",
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "HOOK_REFRESH",
+     "defines": [
+      "MLV2_TARGET_A7C"
+     ],
+     "minus_macro": "REF_VIEW_BASE"
+    },
+    {
+     "site": "MLV2.HOOK_OPEN_ITEM",
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "HOOK_OPEN_ITEM",
+     "defines": [
+      "MLV2_TARGET_A7C"
+     ],
+     "minus_macro": "REF_VIEW_BASE"
+    },
+    {
+     "site": "MLV2.RECT_TBL1_SLOT6",
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "RECT_TBL1_SLOT6",
+     "defines": [
+      "MLV2_TARGET_A7C"
+     ],
+     "minus_macro": "REF_VIEW_BASE"
+    },
+    {
+     "site": "MLV2.RECT_TBL2_SLOT6",
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "RECT_TBL2_SLOT6",
+     "defines": [
+      "MLV2_TARGET_A7C"
+     ],
+     "minus_macro": "REF_VIEW_BASE"
+    },
+    {
+     "site": "MLV2.SHIM_CAVE",
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "SHIM_ADDR",
+     "defines": [
+      "MLV2_TARGET_A7C"
+     ],
+     "minus_macro": "REF_TESTCMD_BASE"
+    },
+    {
+     "site": "MLV2.SET_TEXT",
+     "file": "tools/native_camera/mlv2/mlv2.h",
+     "macro": "MLV2_SET_TEXT_OFF",
+     "defines": [
+      "MLV2_TARGET_A7C"
+     ]
+    },
+    {
+     "site": "MLV2.SET_MODE",
+     "file": "tools/native_camera/mlv2/mlv2.h",
+     "macro": "MLV2_SET_MODE_OFF",
+     "defines": [
+      "MLV2_TARGET_A7C"
+     ]
+    },
+    {
+     "site": "MTF.OP_NEW",
+     "file": "tools/native_camera/mlv2/core.c",
+     "macro": "REF_OP_NEW",
+     "defines": [
+      "MLV2_TARGET_A7C"
+     ],
+     "minus_macro": "REF_LIBOBJ_BASE"
+    },
+    {
+     "site": "MTF.EV_CTOR",
+     "file": "tools/native_camera/mlv2/core.c",
+     "macro": "REF_EV_CTOR",
+     "defines": [
+      "MLV2_TARGET_A7C"
+     ],
+     "minus_macro": "REF_LIBOBJ_BASE"
+    },
+    {
+     "site": "MTF.EVMGR_PUSH",
+     "file": "tools/native_camera/mlv2/core.c",
+     "macro": "REF_EVMGR_PUSH",
+     "defines": [
+      "MLV2_TARGET_A7C"
+     ],
+     "minus_macro": "REF_LIBOBJ_BASE"
+    },
+    {
+     "site": "MTF.EVMGR_SLOT",
+     "file": "tools/native_camera/mlv2/core.c",
+     "macro": "REF_EVMGR_DIRECT",
+     "defines": [
+      "MLV2_TARGET_A7C"
+     ],
+     "minus_macro": "REF_LIBOBJ_BASE"
+    }
+   ]
+  }
+ ]
+}
