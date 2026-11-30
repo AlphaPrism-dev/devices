@@ -4,12 +4,15 @@ the mods need, and describe what was done in /out/manifest.json.
 Runs inside ``docker run --rm --network none`` with the input mounted read-only. Standard
 library only (Python 3.12), plus ``debugfs -c`` (read-only ext2) and, for Sony updaters,
 fwtool.py (ma1co, pinned commit) baked into the image by ``python -m tools.fw_profiles setup``.
-Nothing in the input is executed. Partitions that may hold personal data (nflasha2 /setting,
-nflasha3 /system) are never opened, and from a zip only the needed members are extracted.
+Nothing in the input is executed. Of a flash dump, only the /usr partition (nflasha15) and the
+root file system (nflasha7) are ever read: the settings, backup, network and log partitions
+hold the owner's private data and are never opened. From a zip only the needed members are
+extracted.
 
-Formats: an unpacked updater tree (firmware.tar_unpacked/...), a flash dump set (nflashaN.bin),
-a single /usr ext2 image, a zip of any of these, a Windows updater .exe, a .dat (UFU) or .fdat
-container, a firmware.tar, or a folder of already extracted files (im.elf, lib*.so).
+Formats: an unpacked updater tree (firmware.tar_unpacked/...), a flash dump set
+(nflashaN.bin, .img or .raw, possibly in a sub-folder), a full-flash image with Sony's SDM
+partition table, a single /usr ext2 image, a zip of any of these, a Windows updater .exe, a
+.dat (UFU) or .fdat container, a firmware.tar, or a folder of already extracted files.
 """
 from __future__ import annotations
 
@@ -26,9 +29,13 @@ import zipfile
 from pathlib import Path
 
 UFU_MAGIC = b"\x89UFU\r\n\x1a\n"
+SDM_MAGIC = b"82461.00"                    # Sony SDM partition table (magic, version) at offset 0
 EXT2_MAGIC_OFF = 0x438
-PRIVATE_PARTITIONS = {"nflasha2.bin", "nflasha3.bin"}       # /setting and /system: never read
-USR_PARTITION, ROOT_PARTITION = "nflasha15", "nflasha7"
+USR_PARTITION, ROOT_PARTITION = "nflasha15", "nflasha7"      # the only partitions ever read
+USR_NUMBER, ROOT_NUMBER = 15, 7
+DUMP_NAME = re.compile(r"nflasha([0-9]+)\.(bin|img|raw)", re.I)
+FS_MAGICS = ((0, b"hsqs", "squashfs"), (0, b"\x45\x3d\xcd\x28", "cramfs"), (0, b"UBI#", "UBI"),
+             (0x400, b"\x10\x20\xf5\xf2", "F2FS"), (0, b"\x7fELF", "an ELF file"))
 TREE = Path("firmware.tar_unpacked/0700_part_image/dev")
 FWTOOL = Path(os.environ.get("FWTOOL_DIR", "/opt/fwtool"))
 
@@ -135,26 +142,105 @@ class Source:
         return m
 
 
+def fs_kind(path: Path, offset: int = 0) -> str:
+    """'ext2', or what else the partition at ``offset`` holds (header bytes only)."""
+    with open(path, "rb") as f:
+        f.seek(offset)
+        b = f.read(0x440)
+    if b[EXT2_MAGIC_OFF:EXT2_MAGIC_OFF + 2] == b"\x53\xef":
+        return "ext2"
+    for off, magic, name in FS_MAGICS:
+        if b[off:off + len(magic)] == magic:
+            return name
+    return "an unknown format" if b.strip(b"\0\xff") else "empty"
+
+
+def dump_parts(folder: Path) -> dict[int, Path]:
+    """Partition number -> file, for nflashaN.bin/.img/.raw in a folder (no other name)."""
+    out = {}
+    for p in folder.iterdir():
+        m = DUMP_NAME.fullmatch(p.name)
+        if m and p.is_file():
+            out[int(m.group(1))] = p
+    return out
+
+
 def dump_set(folder: Path, steps: list) -> Source:
-    """A folder of nflashaN.bin partition images."""
-    parts = {p.name: p for p in folder.iterdir() if re.fullmatch(r"nflasha[0-9A-Fa-f]+\.bin", p.name)}
-    usr = parts.get(USR_PARTITION + ".bin")
-    root = parts.get(ROOT_PARTITION + ".bin")
-    if usr is None or not (is_ext2(usr) and ext2_has(usr, "/lib/libObj.so")):
-        usr = None
-        for name in sorted(parts):
-            if name in PRIVATE_PARTITIONS or name == ROOT_PARTITION + ".bin":
-                continue
-            if is_ext2(parts[name]) and ext2_has(parts[name], "/lib/libObj.so"):
-                usr = parts[name]
-                break
+    """A folder of partition images: only nflasha15 (/usr) and nflasha7 (root) are read."""
+    parts = dump_parts(folder)
+    usr, root = parts.get(USR_NUMBER), parts.get(ROOT_NUMBER)
     if usr is None:
-        raise Unsupported("no ext2 partition holding /lib/libObj.so (the /usr partition) in this dump")
+        raise Unsupported("this dump has no nflasha15 (/usr) partition")
+    kind = fs_kind(usr)
+    if kind != "ext2":
+        raise Unsupported(f"its nflasha15 (/usr) is {kind}, not ext2: not the Linux /usr of the bodies "
+                          "these mods target")
+    if not ext2_has(usr, "/lib/libObj.so") and not ext2_has(usr, "/bin/im.elf"):
+        raise Unsupported("its nflasha15 is ext2 but holds neither /lib/libObj.so nor /bin/im.elf")
     if root is not None and not (is_ext2(root) and ext2_has(root, "/version.txt")):
         root = None
     log(steps, f"dump set: /usr from {usr.name}, root from {root.name if root else 'none found'}"
-               f" ({len(parts)} partition files; nflasha2 and nflasha3 not opened)")
+               f" ({len(parts)} partition files; no other partition opened)")
     return Source(usr, root, "dump")
+
+
+def sdm_partitions(path: Path) -> dict[int, tuple[int, int]]:
+    """Partition number -> (start, size) from the SDM table at the start of a full-flash image
+    (fwtool's sony/flash.py layout: 32-byte header, then 16-byte little-endian entries)."""
+    b = head(path, 32 + 64 * 16)
+    if b[:8] != SDM_MAGIC:
+        return {}
+    n = int.from_bytes(b[8:12], "little")
+    out = {}
+    for i in range(min(n, 64)):
+        e = b[32 + 16 * i:48 + 16 * i]
+        start, size, _type, flag = (int.from_bytes(e[k:k + 4], "little") for k in (0, 4, 8, 12))
+        if flag & 1 and size:
+            out[i + 1] = (start, size)
+    return out
+
+
+def full_flash(path: Path, work: Path, steps: list) -> Source:
+    """A full-flash image: copy out partitions 15 and 7 only, then read them as a dump set."""
+    table = sdm_partitions(path)
+    if USR_NUMBER not in table:
+        raise Unsupported("its SDM partition table has no partition 15 (/usr)")
+    start, size = table[USR_NUMBER]
+    kind = fs_kind(path, start)
+    if kind != "ext2":
+        raise Unsupported(f"its partition 15 (/usr) is {kind}, not ext2: not the Linux /usr of the bodies "
+                          "these mods target")
+    dest = work / "sdm"
+    dest.mkdir(parents=True, exist_ok=True)
+    with open(path, "rb") as src:
+        for number in (USR_NUMBER, ROOT_NUMBER):
+            if number not in table:
+                continue
+            start, size = table[number]
+            src.seek(start)
+            with open(dest / f"nflasha{number}.bin", "wb") as dst:
+                left = size
+                while left:
+                    chunk = src.read(min(left, 1 << 22))
+                    if not chunk:
+                        break
+                    dst.write(chunk)
+                    left -= len(chunk)
+    log(steps, f"full-flash image {path.name}: SDM table of {len(table)} partitions; copied out 15 and 7 only")
+    return dump_set(dest, steps)
+
+
+def find_dump_dir(folder: Path, depth: int = 3) -> Path | None:
+    """The first folder (this one or below) that holds an nflasha15 file."""
+    if USR_NUMBER in dump_parts(folder):
+        return folder
+    if depth == 0:
+        return None
+    for sub in sorted(p for p in folder.iterdir() if p.is_dir() and not p.name.startswith(".")):
+        found = find_dump_dir(sub, depth - 1)
+        if found:
+            return found
+    return None
 
 
 def updater_tree(folder: Path, steps: list) -> Source:
@@ -271,8 +357,11 @@ def classify(path: Path, work: Path, steps: list, depth: int = 0) -> tuple[Sourc
                         "devices": model_names(m.group(1) if m else None)}
             return updater_tree(path, steps), info
         names = {p.name for p in path.iterdir()}
-        if any(re.fullmatch(r"nflasha[0-9A-Fa-f]+\.bin", n) for n in names):
-            return dump_set(path, steps), {}
+        dump_dir = find_dump_dir(path)
+        if dump_dir is not None:
+            if dump_dir != path:
+                log(steps, f"dump found in {dump_dir.relative_to(path)}")
+            return dump_set(dump_dir, steps), {"found_in": str(dump_dir.relative_to(path))}
         if {"im.elf", "libObj.so"} & names or (path / "lib" / "libObj.so").is_file():
             usr = path
             if not (path / "lib").is_dir():
@@ -287,7 +376,19 @@ def classify(path: Path, work: Path, steps: list, depth: int = 0) -> tuple[Sourc
         inner = [p for p in sorted(path.iterdir()) if not p.name.startswith(".")]
         if len(inner) == 1:
             return classify(inner[0], work, steps, depth + 1)
-        raise Unsupported(f"folder with {len(inner)} entries and no known layout")
+        # A body folder: a full-flash image or an updater among its files (zips are left
+        # alone: in a body folder they are SD card copies or archives of other data).
+        files = [p for p in inner if p.is_file()]
+        for p in files:
+            if head(p, 8) == SDM_MAGIC and p.stat().st_size > (64 << 20):
+                return full_flash(p, work, steps), {"found_in": p.name}
+        for p in files:
+            if p.suffix.lower() in (".exe", ".dat", ".fdat"):
+                return fwtool_unpack(p, work, steps)
+        if any(p.name.lower() == "av-cam.bin" for p in files):
+            raise Unsupported("only an av-cam.bin (the real-time image, not Linux) and other files: "
+                              "no Linux /usr partition to read")
+        raise Unsupported(f"folder with {len(inner)} entries and no dump, full-flash image or updater")
     if not path.is_file():
         raise Unsupported("not a file or folder")
     b = head(path)
@@ -296,7 +397,8 @@ def classify(path: Path, work: Path, steps: list, depth: int = 0) -> tuple[Sourc
         dest = work / f"zip{depth}"
         with zipfile.ZipFile(path) as z:
             names = [n for n in z.namelist() if not n.endswith("/")]
-            pick = [n for n in names if Path(n).name in (f"{USR_PARTITION}.bin", f"{ROOT_PARTITION}.bin")]
+            pick = [n for n in names if (m := DUMP_NAME.fullmatch(Path(n).name))
+                    and int(m.group(1)) in (USR_NUMBER, ROOT_NUMBER)]
             if not pick:
                 pick = [n for n in names if Path(n).suffix.lower() in (".exe", ".dat", ".fdat", ".tar")]
             if not pick and any(Path(n).name in ("im.elf", "libObj.so") for n in names):
@@ -310,8 +412,10 @@ def classify(path: Path, work: Path, steps: list, depth: int = 0) -> tuple[Sourc
                     shutil.copyfileobj(src, dst)
         log(steps, f"zip: extracted only {', '.join(Path(n).name for n in pick)}")
         inner = sorted(dest.iterdir())
-        return classify(inner[0] if len(inner) == 1 and not inner[0].name.startswith("nflasha") else dest,
+        return classify(inner[0] if len(inner) == 1 and not DUMP_NAME.fullmatch(inner[0].name) else dest,
                         work, steps, depth + 1)
+    if b[:8] == SDM_MAGIC:
+        return full_flash(path, work, steps), {}
     if is_dmg(path) or low.endswith(".dmg"):
         raise Unsupported("macOS .dmg updater: its contents are compressed in an Apple disk image this "
                           "pipeline does not open; download the Windows .exe of the same update instead "
@@ -324,8 +428,6 @@ def classify(path: Path, work: Path, steps: list, depth: int = 0) -> tuple[Sourc
         if ext2_has(path, "/lib/libObj.so"):
             log(steps, f"single /usr ext2 image: {path.name}")
             return Source(path, None, "dump"), {}
-        if path.parent.is_dir() and re.fullmatch(r"nflasha[0-9A-Fa-f]+\.bin", path.name):
-            return dump_set(path.parent, steps), {}
     raise Unsupported("unrecognised file (not an updater, a dump, a zip or an ext2 /usr image)")
 
 

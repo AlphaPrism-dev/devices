@@ -1,7 +1,7 @@
 """Camera profiles for any Sony body: python -m tools.fw_profiles COMMAND
 
     setup   --fwtool DIR            build the isolated image (fwtool.py + its two packages)
-    ingest  INPUT... [--label B:FW] extract the files the mods need into the private cache
+    ingest  INPUT... [--label [NAME=]B:FW]  extract the files the mods need into the private cache
     learn                           learn names, signatures and anchors from the known bodies
     resolve [ID...]                 write each cached body's profile (all bodies by default)
     report  [--out FILE]            write the coverage report (French summary first)
@@ -44,16 +44,31 @@ def cached_bodies(cache: Path, ids: list[str] | None = None) -> list[L.Body]:
 
 
 def is_single_input(d: Path) -> bool:
-    """A folder that is one firmware (an unpacked updater, a dump set, extracted files)."""
-    return (d / "firmware.tar_unpacked").is_dir() or any(d.glob("nflasha*.bin")) or \
-        (d / "lib" / "libObj.so").is_file() or (d / "im.elf").is_file() or (d / "libObj.so").is_file()
+    """A folder that is one firmware: named after a body (ILCE-7C, ZV-E10...), an unpacked
+    updater, a dump set, or extracted files."""
+    return bool(ig.BODY_NAME.match(d.name)) or (d / "firmware.tar_unpacked").is_dir() or \
+        any(d.glob("nflasha*")) or (d / "lib" / "libObj.so").is_file() or \
+        (d / "im.elf").is_file() or (d / "libObj.so").is_file()
 
 
-def expand(path: Path) -> list[Path]:
-    """One input, or each entry of a collection folder (ref/fw-collection)."""
-    if path.is_dir() and not is_single_input(path):
-        return [c for c in sorted(path.iterdir()) if not c.name.startswith((".", "_"))]
-    return [path]
+def expand(path: Path, depth: int = 2) -> list[Path]:
+    """One input, or each entry of a collection folder (ref/fw-collection, and its sub-folders
+    that are collections too)."""
+    if not path.is_dir() or is_single_input(path) or depth == 0:
+        return [path]
+    return [x for c in sorted(path.iterdir()) if not c.name.startswith((".", "_")) for x in expand(c, depth - 1)]
+
+
+def label_for(path: Path, labels: list[str]) -> str | None:
+    """The --label that applies to one input: 'NAME=BODY:FW' for the input named NAME, or a
+    bare 'BODY:FW' for every input."""
+    for lab in labels:
+        name, sep, value = lab.partition("=")
+        if not sep:
+            return lab
+        if name == path.name:
+            return value
+    return None
 
 
 def do_learn(cat, cache: Path, only: list[str] | None = None, write: bool = True) -> dict:
@@ -102,7 +117,9 @@ def main(argv=None) -> int:
         p = sub.add_parser(name)
         p.add_argument("inputs", nargs="+", type=Path,
                        help="updater (.exe/.dat), dump folder, zip, or a folder of them (each entry is one input)")
-        p.add_argument("--label", help="BODY:FIRMWARE for a dump whose files do not name the body")
+        p.add_argument("--label", action="append", default=[],
+                       help="[NAME=]BODY:FIRMWARE for a dump whose files do not name the body (repeatable; "
+                            "otherwise a folder named after the body, e.g. ILCE-7C, gives it)")
         p.add_argument("--image", help="docker image (default fw-profiles:24.04, else wifisync-build:24.04)")
         if name == "run":
             p.add_argument("--report", type=Path)
@@ -146,14 +163,19 @@ def main(argv=None) -> int:
         if not inputs:
             print(f"nothing to ingest: {', '.join(str(i) for i in a.inputs)} is empty")
         failed = 0
+        skipped_file = cache / "_skipped.json"
+        skipped = json.loads(skipped_file.read_text(encoding="utf-8")) if skipped_file.is_file() else {}
         for i in inputs:
             try:
-                ident = ig.ingest(i, cache, a.image, a.label, cat)
+                ident = ig.ingest(i, cache, a.image, label_for(i, a.label), cat)
+                skipped.pop(i.name, None)
                 doubts = f" (doubts: {'; '.join(ident['doubts'])})" if ident["doubts"] else ""
                 print(f"{i.name}: {ident['id']} <- {ident['body']} {ident['firmware']} build {ident['build']}{doubts}")
             except ig.IngestError as exc:
                 failed += 1
+                skipped[i.name] = str(exc).removeprefix(f"{i.name}: ")
                 print(f"{i.name}: NOT INGESTED: {exc}")
+        skipped_file.write_text(json.dumps(skipped, indent=1, sort_keys=True) + "\n", encoding="utf-8")
         if a.cmd == "ingest":
             return 1 if failed else 0
     learned = None
@@ -173,7 +195,9 @@ def main(argv=None) -> int:
         profiles = [json.loads((b.dir / "profile.json").read_text(encoding="utf-8"))
                     for b in cached_bodies(cache) if (b.dir / "profile.json").is_file()]
         study = rep.study_replay(cat, cache) if set(cat.known) <= {p["id"] for p in profiles} else None
-        out.write_text(rep.markdown(cat, profiles, study, cache), encoding="utf-8")
+        skipped_file = cache / "_skipped.json"
+        skipped = json.loads(skipped_file.read_text(encoding="utf-8")) if skipped_file.is_file() else {}
+        out.write_text(rep.markdown(cat, profiles, study, cache, skipped=skipped), encoding="utf-8")
         print(f"report written: {out}")
     return 0
 

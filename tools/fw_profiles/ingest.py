@@ -11,7 +11,6 @@ land in a private cache outside git, ``photo/ref/fw-cache/<body>-fw<fw>-<build>/
 """
 from __future__ import annotations
 
-import contextlib
 import json
 import os
 import re
@@ -125,6 +124,42 @@ def known_versions(cache: Path, cat: catmod.Catalog) -> dict[str, dict]:
     return out
 
 
+BODY_NAME = re.compile(r"^(ILCE|ILCA|ZV|DSC|NEX|SLT|PXW|FDR|HDR|ILME)-[A-Z0-9]+$")
+FW_IN_NAME = re.compile(r"(?<![\d.])(\d\.\d\d)(?![\d.])")
+CE_LINUX = re.compile(rb"Sony CE Linux (\d+\.\d+\.\d+\.\d+)")
+MACHINES = {40: "ARM", 183: "AArch64", 3: "x86", 62: "x86-64"}
+SOC_NAME = re.compile(r"cxd\d{5}", re.I)
+
+
+def soc_hints(src: Path, depth: int = 4) -> list[str]:
+    """Sony chip names (CXD90045...) that appear in the input's file names (names only)."""
+    found = set(m.group(0).upper() for m in SOC_NAME.finditer(src.name))
+    if src.is_dir():
+        for top, dirs, files in os.walk(src):
+            if len(Path(top).relative_to(src).parts) >= depth:
+                dirs[:] = []
+            found.update(m.group(0).upper() for n in dirs + files for m in SOC_NAME.finditer(n))
+    return sorted(found)
+
+
+def elf_platform(path: Path) -> str | None:
+    """'ARM 32-bit', 'AArch64 64-bit', ... from the ELF header of an extracted file."""
+    head = path.read_bytes()[:20] if path.is_file() else b""
+    if len(head) < 20 or head[:4] != b"\x7fELF":
+        return None
+    machine = int.from_bytes(head[18:20], "little" if head[5] == 1 else "big")
+    return f"{MACHINES.get(machine, f'machine {machine}')} {32 if head[4] == 1 else 64}-bit"
+
+
+def folder_hints(manifest: dict) -> tuple[str | None, str | None]:
+    """Body and firmware version from the names of the input folder and the sub-folder the
+    dump was found in (for example 'ILCE-7C' and 'Sony A7C 2.00 dump')."""
+    parts = [manifest.get("input") or "", *Path(manifest.get("found_in") or "").parts]
+    body = next((x for x in parts if BODY_NAME.match(x)), None)
+    fw = next((m.group(1) for x in parts for m in [FW_IN_NAME.search(x)] if m), None)
+    return body, fw
+
+
 def identify(staging: Path, manifest: dict, cache: Path, cat: catmod.Catalog,
              hint: str | None = None) -> dict:
     """Body, firmware and build of the extracted files, each with where it came from."""
@@ -134,15 +169,16 @@ def identify(staging: Path, manifest: dict, cache: Path, cat: catmod.Catalog,
         if p.is_file():
             try:
                 builds.update(Lib(p).build_ids())
-            except (ValueError, OSError):
-                pass
+            except (ValueError, OSError):            # not an ARM ELF32: read the version text
+                builds.update(m.decode() for m in CE_LINUX.findall(p.read_bytes()))
     build = max(builds, key=version_key, default=None)
     sv_file = staging / "root" / "version.txt"
     sv_words = sv_file.read_text(encoding="ascii", errors="replace").split() if sv_file.is_file() else []
     sysver = sv_words[0] if sv_words else None
     ident = {"build": build, "build_how": "newest 'Sony CE Linux' version in the .comment of im.elf and the libraries",
              "system_version": sysver, "body": None, "firmware": None, "body_how": None, "firmware_how": None,
-             "doubts": []}
+             "platform": elf_platform(staging / "usr" / "bin" / "im.elf") or
+             elf_platform(staging / "usr" / "lib" / "libObj.so"), "doubts": []}
     fdat = manifest.get("fdat") or {}
     devices = manifest.get("devices") or []
     if fdat.get("version"):
@@ -160,12 +196,19 @@ def identify(staging: Path, manifest: dict, cache: Path, cat: catmod.Catalog,
             ident["doubts"].append(f"system version {sysver} was seen on {kv['body']}")
         if ident["firmware"] is None:
             ident["firmware"], ident["firmware_how"] = kv["firmware"], f"system version {sysver} known from {kv['source']}"
+    hints = []
     if hint:
         body, _, fw = hint.partition(":")
+        hints.append((body, fw, "given on the command line (not found in the files)"))
+    hints.append((*folder_hints(manifest), "from the folder name (not found in the files)"))
+    for body, fw, how in hints:
         if ident["body"] is None and body:
-            ident["body"], ident["body_how"] = body, "given on the command line (not found in the files)"
+            ident["body"], ident["body_how"] = body, how
         if ident["firmware"] is None and fw:
-            ident["firmware"], ident["firmware_how"] = fw, "given on the command line (not found in the files)"
+            ident["firmware"], ident["firmware_how"] = fw, how
+    if ident["platform"] and ident["platform"] != "ARM 32-bit":
+        ident["doubts"].append(f"its programs are {ident['platform']}, not ARM 32-bit like the bodies these "
+                               "mods target: another platform")
     if ident["body"] is None:
         ident["doubts"].append("body not named by the files: a dump carries its model only in Backup.bin, "
                                "which is never read; pass --label BODY:FIRMWARE")
@@ -206,7 +249,7 @@ def ingest(src: Path, cache: Path | None = None, image: str | None = None, hint:
         raise IngestError(f"{src}: not found")
     if image is None:
         image = IMAGE if have_image(IMAGE) else BASE_IMAGE
-    staging_root = cache / "_staging" / uuid.uuid4().hex[:12]
+    staging_root = cache / f"_staging-{uuid.uuid4().hex[:12]}"
     out, work = staging_root / "out", staging_root / "work"
     out.mkdir(parents=True)
     work.mkdir()
@@ -220,6 +263,7 @@ def ingest(src: Path, cache: Path | None = None, image: str | None = None, hint:
             raise IngestError(f"{src.name}: neither im.elf nor libObj.so could be extracted")
         ident = identify(out, manifest, cache, cat, hint)
         ident["source"] = str(src)
+        ident["soc_hint"] = soc_hints(src)
         dest = cache / ident["id"]
         if dest.exists():
             old_manifest = dest / "manifest.json"
@@ -237,5 +281,3 @@ def ingest(src: Path, cache: Path | None = None, image: str | None = None, hint:
         return ident
     finally:
         shutil.rmtree(staging_root, ignore_errors=True)
-        with contextlib.suppress(OSError):
-            staging_root.parent.rmdir()                # only when no other ingest is running
