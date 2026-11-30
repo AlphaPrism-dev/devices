@@ -5,7 +5,7 @@ existing hook profiles, the pinned identity bytes of wifisync_mod.c, the hook by
 build_wsl.sh and the Wi-Fi file list of wifisync_ap.sh. Each item has a status:
 
     ok       the value is known (from the files, or from an existing target)
-    manual   work on the Mac before a target can be built (code or a decision)
+    manual   host-side work before a target can be built (code or a decision)
     camera   one reading on the body itself is needed (never copied from another body)
     info     nothing to do
 """
