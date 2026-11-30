@@ -1,7 +1,7 @@
 """Sony ILCE-7M3 (a7 III) offline-sourced target profile with a host-observed USB identity."""
 from __future__ import annotations
 
-from src.a6400.targets.bodies._common import E0482, E0789, ILCE_6XXX_BOUNDARIES, ref
+from src.a6400.targets.bodies._common import E0482, E0789, E0809, ILCE_6XXX_BOUNDARIES, ref
 from src.a6400.targets.profile import (
     EvidenceRef,
     PID_TIER_OBSERVED,
@@ -43,6 +43,7 @@ ILCE_7M3 = TargetProfile(
             "stock_0c01": UsbPid(0x0C01, PID_TIER_STOCK),
             "stock_0c02": UsbPid(0x0C02, PID_TIER_STOCK),
             "mass_storage": UsbPid(0x0C02, PID_TIER_OBSERVED),
+            "usb_auto": UsbPid(0x0C01, PID_TIER_OBSERVED),
         },
         bcd_device=0x0100,
     ),
@@ -65,6 +66,9 @@ ILCE_7M3 = TargetProfile(
             EvidenceRef(E0482, "normalUsbDescriptors in this body's config.yaml; 10 pairs, vid 0x54C"),
             EvidenceRef(E0789, "host-observed on macOS, owner-reported 4.04: Mass Storage 054C:0C02, "
                                "bcdDevice 0x0100, bcdUSB 0x0310, class 08/06/50, three LUNs"),
+            EvidenceRef(E0809, "host-observed on macOS, menu-read 4.04: USB Connection Auto enumerates as "
+                               "054C:0C01 and Mass Storage as 054C:0C02, each with and without SD cards; same "
+                               "bcdDevice and three LUNs"),
         ),
     },
     boundaries=ILCE_6XXX_BOUNDARIES + (
@@ -79,6 +83,10 @@ ILCE_7M3 = TargetProfile(
         "that it is backed by /dev/nflasha23 is an inference, not an attestation (E0789, E0674).",
         "libusbcmd.so matches the ZV-E10 value, but the metadata-normalized usb_extcmd.ko does not match "
         "any verified debugger target (E0789), so the existing native-debugger installer does not apply.",
+        "The host-visible PID follows Setup > USB Connection: Auto gives 0x0C01 and Mass Storage 0x0C02, "
+        "both with three mass-storage LUNs, with or without SD cards (E0809). Observed on one macOS host; the "
+        "Auto identity on other hosts, the internal device-id mapping and the other eight stock pairs are "
+        "not established.",
     ),
     notes=(
         "Offline-sourced from its own packaged updater. This is the model the owner's issue #7 "
