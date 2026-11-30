@@ -2,7 +2,8 @@
 
 The raw input (updater, dump, zip) is only ever opened inside
 ``docker run --rm --network none`` with the input mounted read-only. The files the mods need
-land in a private cache outside git, ``photo/ref/fw-cache/<body>-fw<fw>-<build>/``:
+land in a private cache that git never sees (``--cache``, ``FW_PROFILES_CACHE``, else the
+repository's ignored ``.cache/fw-cache``), one folder per body, ``<body>-fw<fw>-<build>/``:
 
     usr/bin/im.elf, usr/lib/*.so, usr/<Wi-Fi files>   the extracted files (private, never committed)
     root/version.txt                                   the system build line
@@ -39,13 +40,10 @@ class IngestError(Exception):
 
 
 def default_cache() -> Path:
-    """FW_PROFILES_CACHE, else ``ref/fw-cache`` next to the first parent folder holding ``ref``."""
+    """FW_PROFILES_CACHE, else ``.cache/fw-cache`` in the repository (ignored by git)."""
     env = os.environ.get("FW_PROFILES_CACHE")
     if env:
         return Path(env)
-    for p in Path(__file__).resolve().parents:
-        if (p / "ref").is_dir() and (p / "bionz-x-research").exists():
-            return p / "ref" / "fw-cache"
     return catmod.ROOT / ".cache" / "fw-cache"
 
 

@@ -4,7 +4,7 @@
   "The hook sites camera mods need, per known body, and where each pinned value comes from.",
   "Offsets are relative to the library file (its first PT_LOAD at 0); a value with bit 0 set is a Thumb entry, as the mod uses it.",
   "Holds names, offsets, lengths and hashes only: never firmware bytes. Signatures are learned at run time into the private cache.",
-  "The 39 sites marked study39 are the ones of photo/docs/PORTABILITE-6400A.md (Menu Touch, Mod Loader v2, Mods tab icon, WiFiSync)."
+  "The 39 sites marked study39 are the ones of the ILCE-6400A port study summarised in docs/plans/wifisync-multi-body-profiles.md (Menu Touch, Mod Loader v2, Mods tab icon, WiFiSync)."
  ],
  "known_bodies": {
   "ilce6400-fw200-8257": {
@@ -25,7 +25,7 @@
    "fdat_model": null,
    "layout": "tools/native_camera/mlv2/reference_layout_ilce6400a.txt",
    "hook_profile": "mods/wifisync/hook_profiles/ilce6400a-fw101-8276.json",
-   "origin": "owner flash dump; the body name and firmware version are not in /usr or the root file system, they come from the owner"
+   "origin": "flash dump; the body name and firmware version are not in /usr or the root file system, they come from the label given at ingest"
   },
   "ilce6400-fw200-8260": {
    "body": "ILCE-6400",
@@ -36,7 +36,7 @@
    "layout": "tools/native_camera/mlv2/reference_layout_ilce6400.txt",
    "hook_profile": "mods/wifisync/hook_profiles/ilce6400-fw200-8257.json",
    "learn": false,
-   "origin": "owner flash dump of a live camera; checked against the mods' default ILCE-6400 targets, never learned from"
+   "origin": "flash dump of a camera; checked against the mods' default ILCE-6400 targets, never learned from"
   }
  },
  "files": {
@@ -1559,7 +1559,7 @@
      ]
     },
     "ilce6400a-fw101-8276": {
-     "study": "study: photo/docs/PORTABILITE-6400A.md (6400A WiFiSync target values)"
+     "study": "study: the ILCE-6400A port study, docs/plans/wifisync-multi-body-profiles.md (6400A WiFiSync values)"
     },
     "ilce6400-fw200-8260": {
      "file": "mods/wifisync/wifisync_mod.c",
@@ -1591,7 +1591,7 @@
      ]
     },
     "ilce6400a-fw101-8276": {
-     "study": "study: photo/docs/PORTABILITE-6400A.md (6400A WiFiSync target values)"
+     "study": "study: the ILCE-6400A port study, docs/plans/wifisync-multi-body-profiles.md (6400A WiFiSync values)"
     },
     "ilce6400-fw200-8260": {
      "file": "mods/wifisync/wifisync_mod.c",
@@ -1623,7 +1623,7 @@
      ]
     },
     "ilce6400a-fw101-8276": {
-     "study": "study: photo/docs/PORTABILITE-6400A.md (6400A WiFiSync target values)"
+     "study": "study: the ILCE-6400A port study, docs/plans/wifisync-multi-body-profiles.md (6400A WiFiSync values)"
     },
     "ilce6400-fw200-8260": {
      "file": "mods/wifisync/wifisync_mod.c",
@@ -1655,7 +1655,7 @@
      ]
     },
     "ilce6400a-fw101-8276": {
-     "study": "study: photo/docs/PORTABILITE-6400A.md (6400A WiFiSync target values)"
+     "study": "study: the ILCE-6400A port study, docs/plans/wifisync-multi-body-profiles.md (6400A WiFiSync values)"
     },
     "ilce6400-fw200-8260": {
      "file": "mods/wifisync/wifisync_mod.c",
@@ -1687,7 +1687,7 @@
      ]
     },
     "ilce6400a-fw101-8276": {
-     "study": "study: photo/docs/PORTABILITE-6400A.md (6400A WiFiSync target values)"
+     "study": "study: the ILCE-6400A port study, docs/plans/wifisync-multi-body-profiles.md (6400A WiFiSync values)"
     },
     "ilce6400-fw200-8260": {
      "file": "mods/wifisync/wifisync_mod.c",
@@ -1719,7 +1719,7 @@
      ]
     },
     "ilce6400a-fw101-8276": {
-     "study": "study: photo/docs/PORTABILITE-6400A.md (6400A WiFiSync target values)"
+     "study": "study: the ILCE-6400A port study, docs/plans/wifisync-multi-body-profiles.md (6400A WiFiSync values)"
     },
     "ilce6400-fw200-8260": {
      "file": "mods/wifisync/wifisync_mod.c",
@@ -1751,7 +1751,7 @@
      ]
     },
     "ilce6400a-fw101-8276": {
-     "study": "study: photo/docs/PORTABILITE-6400A.md (6400A WiFiSync target values)"
+     "study": "study: the ILCE-6400A port study, docs/plans/wifisync-multi-body-profiles.md (6400A WiFiSync values)"
     },
     "ilce6400-fw200-8260": {
      "file": "mods/wifisync/wifisync_mod.c",

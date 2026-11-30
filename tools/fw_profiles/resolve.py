@@ -1,7 +1,8 @@
 """Resolve every catalogue site on one body and write its camera profile.
 
-Order of the methods, as photo/docs/PORTABILITE-6400A.md recommends: exported name, then the
-masked byte signature learned from the known bodies, then string anchors (RTTI class name of a
+Order of the methods, as the ILCE-6400A port study recommends
+(docs/plans/wifisync-multi-body-profiles.md): exported name, then the masked byte signature
+learned from the known bodies, then string anchors (RTTI class name of a
 vtable, unique strings the function reads). Each site gets a confidence:
 
     high      two or more methods agree on one address
