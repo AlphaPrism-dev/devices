@@ -1,7 +1,7 @@
-"""The coverage report (photo/docs/COUVERTURE-BOITIERS.md) and the replay of the 6400A study.
+"""The coverage report (Markdown) and the replay of the ILCE-6400A study.
 
-The report is for the project owner: a French summary first, one line per fact, then the
-details per body. It holds names, addresses and hashes only.
+The report gives a short summary first, one line per fact, then the details per body. It holds
+names, addresses and hashes only.
 """
 from __future__ import annotations
 
@@ -14,13 +14,13 @@ from tools.fw_profiles import resolve as R
 
 STUDY_FROM = "ilce6400-fw200-8257"
 STUDY_TO = "ilce6400a-fw101-8276"
-# photo/docs/PORTABILITE-6400A.md, section 3: what each method found on the 6400A when the
-# patterns are taken from the 6400 (8.2.5.7).
+# The ILCE-6400A port study (summarised in docs/plans/wifisync-multi-body-profiles.md): what each
+# method found on the 6400A when the patterns are taken from the 6400 (8.2.5.7).
 STUDY_NUMBERS = {"name": 16, "signature": 24, "either": 31, "ambiguous": 4, "disagree": 2, "no_method": 2}
-MOD_FR = {"menu_touch": "Menu Touch", "mod_loader": "Mod Loader v2", "mods_tab_icon": "Icône de l'onglet Mods",
-          "wifisync": "WiFiSync"}
-CONF_FR = {"high": "sûre", "medium": "probable", "doubtful": "douteuse", "missing": "absente"}
-METHOD_FR = {"name": "nom", "signature": "motif", "string": "texte", "neighbours": "voisins", "cave": "zone libre"}
+MOD_NAMES = {"menu_touch": "Menu Touch", "mod_loader": "Mod Loader v2", "mods_tab_icon": "Mods tab icon",
+             "wifisync": "WiFiSync"}
+METHOD_NAMES = {"name": "name", "signature": "signature", "string": "string", "neighbours": "neighbours",
+                "cave": "free area"}
 
 
 # ------------------------------------------------------------------ study replay
@@ -110,95 +110,79 @@ def study_text(res: dict | None) -> str:
 
 def _body_title(p: dict) -> str:
     i = p["identity"]
-    version = i.get("firmware") or "version inconnue"
-    return f"{i.get('body') or 'boîtier inconnu'} {version} (build {i.get('build') or '?'})"
-
-
-def _platform_fr(platform: str) -> str:
-    return platform.replace("-bit", " bits")
+    version = i.get("firmware") or "version unknown"
+    return f"{i.get('body') or 'unknown body'} {version} (build {i.get('build') or '?'})"
 
 
 def _n(count: int, word: str) -> str:
-    return f"{count} {word}{'s' if count > 1 else ''}"
+    return f"{count} {word}{'s' if count != 1 else ''}"
 
 
 def _mod_cell(m: dict) -> str:
     if m["status"] == "not applicable":
-        return "Sans objet"
-    cam = f", puis {_n(len(m['camera']), 'lecture')} sur la caméra" if m["camera"] else ""
+        return "Not applicable"
+    cam = f", then {_n(len(m['camera']), 'read')} on the camera" if m["camera"] else ""
     if m["automatic"]:
-        return "Automatique" + cam
-    return f"Une personne ({_n(len(m['blocking']) + len(m['manual']), 'point')}){cam}"
+        return "Automatic" + cam
+    return f"Needs a person ({_n(len(m['blocking']) + len(m['manual']), 'point')}){cam}"
 
 
 def _site_reason(r: dict) -> str:
-    """The French reason a site needs a person, as a short category."""
+    """Why a site needs a person, as a short category."""
     if r.get("caveat") == "ports_disagree":
-        return "les deux portages existants appellent des fonctions différentes, une personne doit choisir"
+        return "the two existing ports call different functions here; a person must choose"
     if r["confidence"] == "missing":
-        return f"la bibliothèque `{r['lib']}` n'est pas dans ce firmware"
+        return f"`{r['lib']}` is not in this firmware"
     if r.get("patch", {}).get("problem"):
-        return "les octets que le mod remplace diffèrent des boîtiers connus, à refaire à la main"
+        return "the bytes the mod replaces differ from the known bodies; to be redone by hand"
     if r.get("candidates"):
-        return "plusieurs candidats, aucun choisi"
+        return "several candidates, none chosen"
     if "disagree" in r["why"]:
-        return "les méthodes donnent des adresses différentes"
+        return "the methods give different addresses"
     if "short signature" in r["why"]:
-        return "seul un motif trop court correspond"
-    return "aucune méthode ne retrouve ces points (leur code a changé sur ce boîtier)"
+        return "only a signature that is too short matches"
+    return "no method finds these sites (their code changed on this body)"
 
 
-WS_FR = {
-    "Wi-Fi power pin (WL_REG_ON)": "la broche d'alimentation Wi-Fi, jamais recopiée d'un autre boîtier",
-    "reference bases (libmpr, libInfraFsys)": "les bases de référence, par une capture `/proc/maps` en lecture seule",
-    "suspend hook (im.elf)": "mise en veille : pas de profil d'accroche possible, WiFiSync tournerait sans",
-    "Fsys identity bytes": "fonctions `Fsys` : les octets que le mod contrôle au démarrage diffèrent, à refaire pour ce boîtier",
-    "ConPutWriteStill hooked bytes": "`ConPutWriteStill` : les 12 octets remplacés diffèrent, le trampoline est à refaire",
-    "Wi-Fi files": "le fichier radio que le script prend par défaut (`bcm4339_H_14.txt`) manque : choisir celui de ce boîtier",
-    "program wpa_supplicant": "`wpa_supplicant` absent : le point d'accès ne peut pas démarrer tel quel",
-    "program wl": "`wl` absent : le point d'accès ne peut pas démarrer tel quel",
-    "program dhcpd": "`dhcpd` absent : le téléphone ne recevrait pas d'adresse",
+WS_TEXT = {
+    "Wi-Fi power pin (WL_REG_ON)": "the Wi-Fi power pin, never copied from another body",
+    "reference bases (libmpr, libInfraFsys)": "the reference library bases, from a read-only `/proc/<pid>/maps` capture",
+    "suspend hook (im.elf)": "suspend: no hook profile is possible, WiFiSync would run without the suspend hook",
+    "Fsys identity bytes": "`Fsys` functions: the bytes the mod checks at ON differ; to be redone for this body",
+    "ConPutWriteStill hooked bytes": "`ConPutWriteStill`: the 12 replaced bytes differ; the trampoline must be redone",
+    "Wi-Fi files": "the radio file the script takes by default (`bcm4339_H_14.txt`) is missing: choose this body's",
+    "program wpa_supplicant": "`wpa_supplicant` missing: the access point cannot start as it is",
+    "program wl": "`wl` missing: the access point cannot start as it is",
+    "program dhcpd": "`dhcpd` missing: the phone would get no address",
 }
 MOD_LABELS = {"Menu Touch", "Mod Loader v2", "Mods tab icon", "WiFiSync"}
-VERDICT_FR = {"same": "identique", "same symbol": "même nom, autre chemin d'accès", "different": "DIFFÉRENT",
-              "not found": "signalé, pas trouvé"}
+VERDICT_TEXT = {"same": "same", "same symbol": "same name, another access path", "different": "DIFFERENT",
+                "not found": "flagged, not found"}
 
 
 def _mod_lines(label: str, m: dict, sites: dict) -> list[str]:
     if m["status"] == "not applicable":
-        return [f"- {label} : sans objet ({_na_fr(m['not_applicable'])})."]
-    k = m["sites_automatic"]
-    head = f"{_n(k, 'valeur')} trouvée{'s' if k > 1 else ''} sur {m['sites']}"
+        return [f"- {label}: not applicable ({m['not_applicable']})."]
+    head = f"{m['sites_automatic']} of {_n(m['sites'], 'value')} found"
     if m["automatic"] and not m["camera"]:
-        return [f"- {label} : automatique ({head})."]
+        return [f"- {label}: automatic ({head})."]
     if m["automatic"]:
-        out = [f"- {label} : automatique ({head}), puis à lire sur la caméra :"]
+        out = [f"- {label}: automatic ({head}), then to read on the camera:"]
     else:
-        out = [f"- {label} : une personne doit intervenir ({head}), parce que :"]
+        out = [f"- {label}: needs a person ({head}), because:"]
     by_reason: dict[str, list[str]] = {}
     for b in m["blocking"]:
         by_reason.setdefault(_site_reason(sites[b["site"]]), []).append(b["site"])
     for reason, ids in by_reason.items():
-        out.append(f"  - {', '.join(f'`{i}`' for i in ids)} : {reason}.")
+        out.append(f"  - {', '.join(f'`{i}`' for i in ids)}: {reason}.")
     for x in m["manual"]:
         if x["item"] in MOD_LABELS:
-            out.append(f"  - il dépend du {x['item']}, qui n'est pas automatique ici.")
+            out.append(f"  - it depends on {x['item']}, which is not automatic here.")
         else:
-            out.append(f"  - {WS_FR.get(x['item'], x['item'] + ' : ' + x['why'])}.")
+            out.append(f"  - {WS_TEXT.get(x['item'], x['item'] + ': ' + x['why'])}.")
     for x in m["camera"]:
-        out.append(f"  - à lire sur la caméra : {WS_FR.get(x['item'], x['item'])}.")
+        out.append(f"  - to read on the camera: {WS_TEXT.get(x['item'], x['item'])}.")
     return out
-
-
-def _na_fr(why: str) -> str:
-    if why.startswith("its programs are"):
-        return _platform_fr(why.replace("its programs are", "ses programmes sont en").replace(
-            ", another platform than the bodies this mod targets", ", une autre plateforme que celle des mods"))
-    if why.startswith("this firmware has no"):
-        return why.replace("this firmware has no", "ce firmware n'a pas")
-    if why.startswith("it needs"):
-        return why.replace("it needs", "il faut").replace(", which does not apply here", ", sans objet ici")
-    return why
 
 
 def _fact_lines(cat: catmod.Catalog, profiles: list[dict], study: dict | None, checks: list[dict],
@@ -214,25 +198,26 @@ def _fact_lines(cat: catmod.Catalog, profiles: list[dict], study: dict | None, c
         alias = sum(1 for r in pinned if r.get("pin_same_symbol"))
         flagged = sum(1 for r in pinned if r["needs_human"])
         if meta.get("learn") is False:
-            out.append(f"- {_body_title(p)} : jamais appris, contrôlé à l'aveugle contre les cibles par défaut de nos mods : "
-                       f"{same} valeurs sur {len(pinned)} identiques, {alias} par le même nom avec un autre chemin d'accès, "
-                       f"{flagged} signalées à une personne, aucune fausse.")
+            out.append(f"- {_body_title(p)}: never learned from, checked blind against the mods' default targets: "
+                       f"{same} of {len(pinned)} values the same, {alias} the same name through another access path, "
+                       f"{flagged} flagged for a person, none wrong.")
         else:
-            out.append(f"- {_body_title(p)} : boîtier d'apprentissage ; {same} valeurs sur {len(pinned)} identiques à nos mods, "
-                       f"les {flagged} autres signalées à une personne, jamais devinées.")
+            out.append(f"- {_body_title(p)}: learning body; {same} of {len(pinned)} values the same as the mods', "
+                       f"the other {flagged} flagged for a person, never guessed.")
     for c in checks:
         n = len(c["rows"])
         same = sum(r["verdict"] in ("same", "same symbol") for r in c["rows"])
         diff = [r["site"] for r in c["rows"] if r["verdict"] == "different"]
         title = _body_title(next(p for p in profiles if p["id"] == c["body"]))
-        out.append(f"- {title} contre la cible Mod Loader v2 `{c['target']}` du dépôt (même fichier `viewUnified2.so`, "
-                   f"jamais appris) : {same} valeurs sur {n} identiques"
-                   + (f", {len(diff)} différentes ({', '.join(diff)})" if diff else "") + ".")
+        out.append(f"- {title} against the repository's Mod Loader v2 target `{c['target']}` (same `viewUnified2.so`, "
+                   f"never learned from): {same} of {n} values the same"
+                   + (f", {len(diff)} different ({', '.join(diff)})" if diff else "") + ".")
     if study:
         n = study["counts"]
-        verdict = "mêmes chiffres que l'étude" if study["same_as_study"] else "chiffres différents de l'étude"
-        out.append(f"- Étude 6400A rejouée (appris sur le 6400 seul) : {n['name']} par nom, {n['signature']} par motif, "
-                   f"{n['either']} par l'un ou l'autre, {n['ambiguous']} ambigus, {n['disagree']} désaccords : {verdict}.")
+        verdict = "the study's numbers" if study["same_as_study"] else "NOT the study's numbers"
+        out.append(f"- ILCE-6400A study replayed (learned from the ILCE-6400 alone): {n['name']} by name, "
+                   f"{n['signature']} by signature, {n['either']} by either, {n['ambiguous']} ambiguous, "
+                   f"{n['disagree']} where the ports disagree: {verdict}.")
     return out
 
 
@@ -243,173 +228,191 @@ def markdown(cat: catmod.Catalog, profiles: list[dict], study: dict | None, cach
     checks = catmod.check_repo_targets(cat, profiles)
     out: list[str] = []
     a = out.append
-    a(f"# Couverture des boîtiers ({today.strftime('%d/%m/%Y')})")
+    a(f"# Body coverage ({today.isoformat()})")
     a("")
-    a("Pour chaque boîtier Sony dont on a le firmware : quels mods peuvent être portés automatiquement, "
-      "lesquels demandent une personne, lesquels sont sans objet, et pourquoi.")
+    a("For each Sony body whose firmware was ingested: which mods can be ported automatically, which "
+      "need a person, which do not apply, and why.")
     a("")
-    a("## En bref")
+    a("## In short")
     a("")
-    a("- Outil : `python -m tools.fw_profiles`, sur le Mac, en lecture seule (branche `tools/fw-profiles`).")
-    a("- Les firmwares sont ouverts seulement dans un conteneur Docker isolé, sans réseau ; rien n'est exécuté.")
-    a("- D'une copie de mémoire, seules la partition `/usr` et la partition système racine sont lues ; jamais les réglages, sauvegardes, réseau ou journaux.")
-    a("- Les fichiers extraits restent dans `ref/fw-cache/`, hors git ; seuls des noms, des adresses, des tailles et des empreintes sont écrits ailleurs.")
-    a(f"- Boîtiers analysés : {len(profiles)}.")
+    a("- Tool: `python -m tools.fw_profiles`, on the host, read-only.")
+    a("- Firmware is opened only in an isolated Docker container without network; nothing is executed.")
+    a("- Of a flash dump only the `/usr` partition and the root file system are read; never the settings, "
+      "backup, network or log partitions.")
+    a("- The extracted files stay in the private cache, outside git; only names, addresses, sizes and hashes "
+      "are written anywhere else.")
+    a(f"- Bodies analysed: {len(profiles)}.")
     for name, why in sorted(skipped.items()):
-        a(f"- Non traité : `{name}`, {_skip_fr(why)}.")
+        a(f"- Not processed: `{name}`, {_skip_text(why)}.")
     out.extend(_fact_lines(cat, profiles, study, checks, skipped))
     for c in checks:
         diff = [r for r in c["rows"] if r["verdict"] == "different"]
         if diff:
-            a(f"- À signaler à leur équipe : dans la cible `{c['target']}`, "
-              + " ; ".join(f"`{r['site']}` vaut `{r['theirs']:#010x}` chez eux et `{r['ours']}` ici" for r in diff)
-              + " ; `objdump` place les relais PLT de ces fonctions à nos adresses, les leurs tombent dans d'autres relais.")
-    a("- Fait établi : la broche d'alimentation Wi-Fi de l'ILCE-6400A est la même que celle de l'ILCE-6400 (groupe 9, bit 18).")
-    a("- Fait établi : le script `ap.sh` de WiFiSync fonctionne sans `wpa_cli` ni `tee` (branche `fix/wifisync-ap-no-wpa-cli-no-tee`).")
-    a("- Commande pour de nouveaux firmwares : `python -m tools.fw_profiles run ../ref/fw-collection/sorted` (depuis `bionz-x-research/`).")
+            a(f"- Differs from the repository target `{c['target']}`: "
+              + "; ".join(f"`{r['site']}` is `{r['theirs']:#010x}` there and `{r['ours']}` here" for r in diff)
+              + ". Check with `objdump -d` which address is the right one before changing either.")
+    a("- Known: the ILCE-6400A Wi-Fi power pin is the ILCE-6400's (group 9, bit 18).")
+    a("- Known: WiFiSync's `ap.sh` has a path without `wpa_cli` and does not need `tee`.")
+    a("- For new firmware: `python -m tools.fw_profiles run INPUT...` from the repository root.")
     a("")
-    a("## Tableau")
+    a("## Table")
     a("")
-    a("| Boîtier | " + " | ".join(MOD_FR[m] for m in cat.mods) + " |")
+    a("| Body | " + " | ".join(MOD_NAMES.get(m, m) for m in cat.mods) + " |")
     a("|---|" + "---|" * len(cat.mods))
     for p in profiles:
         a(f"| {_body_title(p)} | " + " | ".join(_mod_cell(p["mods"][m]) for m in cat.mods) + " |")
     for name in sorted(skipped):
-        a(f"| `{name}` (non traité) | " + " | ".join("Sans objet" for _ in cat.mods) + " |")
+        a(f"| `{name}` (not processed) | " + " | ".join("Not applicable" for _ in cat.mods) + " |")
     a("")
-    a("- Automatique : toutes les adresses sont trouvées avec assurance ; il reste à construire la cible et à l'essayer.")
-    a("- Lecture sur la caméra : une valeur qui n'existe que sur le boîtier lui-même, à lire avec son propriétaire.")
-    a("- Une personne : au moins un point demande une décision ou un travail sur le Mac (détail ci-dessous).")
-    a("- Sans objet : autre plateforme, ou les bibliothèques que le mod modifie n'existent pas sur ce boîtier.")
+    a("- Automatic: every address is found with confidence; the target still has to be built and tried.")
+    a("- Read on the camera: a value that exists only on the body itself, to read with its owner.")
+    a("- Needs a person: at least one point needs a decision or host-side work (details below).")
+    a("- Not applicable: another platform, or the libraries the mod changes are not on this body.")
     a("")
     for p in profiles:
         a(f"## {_body_title(p)}")
         a("")
         i = p["identity"]
-        a(f"- Identifiant : `{p['id']}`.")
-        a(f"- Modèle : {i.get('body') or 'inconnu'} ({_how_fr(i.get('body_how'))}).")
-        a(f"- Version : {i.get('firmware') or 'inconnue'} ({_how_fr(i.get('firmware_how'))}).")
-        a(f"- Build Sony : {i.get('build') or 'inconnu'} (lu dans les fichiers du système).")
+        a(f"- Id: `{p['id']}`.")
+        a(f"- Body: {i.get('body') or 'unknown'} ({_how_text(i.get('body_how'))}).")
+        a(f"- Firmware version: {i.get('firmware') or 'unknown'} ({_how_text(i.get('firmware_how'))}).")
+        a(f"- Sony build: {i.get('build') or 'unknown'} (read in the system files).")
         if i.get("system_version"):
-            a(f"- Ligne de version du système : `{i['system_version']}`.")
+            a(f"- System version line: `{i['system_version']}`.")
         if i.get("platform"):
-            a(f"- Programmes : {_platform_fr(i['platform'])}" + (f" ; puce nommée dans les fichiers : {', '.join(i['soc_hint'])}"
-                                                   if i.get("soc_hint") else "") + ".")
+            a(f"- Programs: {i['platform']}" + (f"; chip named in the file names: {', '.join(i['soc_hint'])}"
+                                                if i.get("soc_hint") else "") + ".")
         if cat.known.get(p["id"], {}).get("learn") is False:
-            a("- Ce boîtier n'a jamais servi à apprendre : ses valeurs connues servent seulement de contrôle.")
+            a("- This body was never learned from: its known values only serve as a check.")
         s = p["summary"]
         if any(m["status"] != "not applicable" for m in p["mods"].values()):
-            a(f"- Points d'accroche de l'étude : {s['study39_automatic']} sur {s['study39']} trouvés automatiquement, "
-              f"dont {s['study39_high']} confirmés par deux méthodes.")
+            a(f"- Study hook sites: {s['study39_automatic']} of {s['study39']} found automatically, "
+              f"{s['study39_high']} of them confirmed by two methods.")
         for mod, m in p["mods"].items():
-            out.extend(_mod_lines(MOD_FR[mod], m, p["sites"]))
+            out.extend(_mod_lines(MOD_NAMES.get(mod, mod), m, p["sites"]))
         a("")
         if all(m["status"] == "not applicable" for m in p["mods"].values()):
             continue
-        a("| Point | Bibliothèque | Valeur | Confiance | Trouvé par | Valeur de nos mods |")
+        a("| Site | Library | Value | Confidence | Found by | The mods' value |")
         a("|---|---|---|---|---|---|")
         for sid, r in p["sites"].items():
-            methods = ", ".join(METHOD_FR.get(x, x) for x in r.get("found_by", [])) or "-"
-            val = f"`{r['value']}`" if r.get("value") else "à choisir"
-            a(f"| `{sid}` | `{r['lib']}` | {val} | {CONF_FR[r['confidence']]} | {methods} | {_pin_text(r)} |")
+            methods = ", ".join(METHOD_NAMES.get(x, x) for x in r.get("found_by", [])) or "-"
+            val = f"`{r['value']}`" if r.get("value") else "to choose"
+            a(f"| `{sid}` | `{r['lib']}` | {val} | {r['confidence']} | {methods} | {_pin_text(r)} |")
         a("")
     if checks:
-        a("## Contrôle contre les autres cibles du dépôt")
+        a("## Check against the repository's other targets")
         a("")
-        a("- Le dépôt a des cibles Mod Loader v2 pour l'ILCE-6100 et l'ILCE-7C ; leurs fichiers de référence ont la même empreinte que ceux des copies de mémoire reçues.")
-        a("- Ces valeurs n'ont jamais servi à apprendre : c'est un contrôle à l'aveugle.")
+        a("- The repository has Mod Loader v2 targets for other bodies; each is checked on the cached body whose "
+          "`viewUnified2.so` has the target's reference SHA-256.")
+        a("- These values were never learned from: it is a blind check.")
         a("")
-        a("| Cible | Point | Chez eux | Ici | Résultat |")
+        a("| Target | Site | Target's value | Found here | Result |")
         a("|---|---|---|---|---|")
         for c in checks:
             for r in c["rows"]:
                 theirs = f"`{r['theirs']:#010x}`" if r["theirs"] is not None else "-"
-                a(f"| {c['target']} | `{r['site']}` | {theirs} | `{r['ours'] or '-'}` | {VERDICT_FR[r['verdict']]} |")
+                a(f"| {c['target']} | `{r['site']}` | {theirs} | `{r['ours'] or '-'}` | {VERDICT_TEXT[r['verdict']]} |")
         a("")
     if study:
         n = study["counts"]
-        a("## Étude 6400A rejouée")
+        a("## ILCE-6400A study replayed")
         a("")
-        a("- Les motifs et les noms sont appris sur le seul ILCE-6400 2.00 (8.2.5.7), puis cherchés dans l'ILCE-6400A 1.01, comme dans l'étude.")
-        a("- Chaque méthode est jugée contre les valeurs du portage 6400A existant.")
-        a(f"- Par nom : {n['name']} (étude : 16).")
-        a(f"- Par motif d'octets, une seule correspondance au bon endroit : {n['signature']} (étude : 24).")
-        a(f"- Par l'un ou l'autre : {n['either']} (étude : 31).")
-        a(f"- Motif ambigu, le bon parmi les candidats : {n['ambiguous']} (étude : 4).")
-        a(f"- Les deux portages appellent des fonctions différentes : {n['disagree']} (étude : 2).")
-        a(f"- Tables sans nom ni motif : {n['no_method']} (étude : 2) ; le nom de classe RTTI les retrouve ({n['string_extra']}).")
-        a(f"- Résultat final : {n['final_right']} à l'adresse exacte du portage 6400A, {n['final_alias']} par le même nom avec "
-          f"un autre chemin d'accès, {n['final_flagged']} signalés, {n['final_wrong']} faux.")
+        a("- Names and signatures are learned from the ILCE-6400 2.00 (8.2.5.7) alone, then looked for in the "
+          "ILCE-6400A 1.01, as in the study.")
+        a("- Each method is scored against the values of the existing ILCE-6400A port.")
+        a(f"- By name: {n['name']} (study: 16).")
+        a(f"- By byte signature, one match at the right place: {n['signature']} (study: 24).")
+        a(f"- By either: {n['either']} (study: 31).")
+        a(f"- Ambiguous signature, the right one among the candidates: {n['ambiguous']} (study: 4).")
+        a(f"- The two ports call different functions: {n['disagree']} (study: 2).")
+        a(f"- Tables with neither name nor signature: {n['no_method']} (study: 2); the RTTI class name finds "
+          f"them ({n['string_extra']}).")
+        a(f"- Final result: {n['final_right']} at the ILCE-6400A port's exact address, {n['final_alias']} by the "
+          f"same name through another access path, {n['final_flagged']} flagged, {n['final_wrong']} wrong.")
         a("")
-        a("| Point | Nom | Motif | Texte | Résultat |")
+        a("| Site | Name | Signature | String | Result |")
         a("|---|---|---|---|---|")
-        word = {"right": "bon", "wrong": "autre adresse", "ambiguous": "plusieurs", "-": "-", "none": "aucun",
-                "not learned": "-", "unique": "autre adresse", "flagged": "signalé", "WRONG": "FAUX",
-                "alias": "bon (accès direct)"}
+        word = {"right": "right", "wrong": "other address", "ambiguous": "several", "-": "-", "none": "none",
+                "not learned": "-", "unique": "other address", "flagged": "flagged", "WRONG": "WRONG",
+                "alias": "right (direct access)"}
         for r in study["rows"]:
             a(f"| `{r['site']}` | {word.get(r['name'], r['name'])} | {word.get(r['signature'], r['signature'])} | "
               f"{word.get(r['string'], r['string'])} | {word.get(r['final'], r['final'])} |")
         a("")
-    a("## Comment c'est calculé")
+    a("## How it is computed")
     a("")
-    a("- Entrée : un updater Sony (`.exe` Windows ou `.dat`), une copie de mémoire (`nflashaN` en `.bin`, `.img` ou `.raw`, même dans un sous-dossier), une image complète de la mémoire avec sa table de partitions Sony, un zip, ou un arbre déjà dépaqueté.")
-    a("- L'updater `.dmg` pour Mac n'est pas lu : prendre le `.exe` de la même mise à jour (il n'est jamais lancé).")
-    a("- Seules les partitions 15 (`/usr`) et 7 (racine) sont lues ; d'une image complète, seules ces deux plages sont copiées ; d'un zip, seuls les fichiers utiles sont extraits.")
-    a("- Identité : le modèle et la version viennent de l'en-tête de l'updater ; pour une copie de mémoire, d'une ligne de version déjà vue, sinon du nom du dossier (signalé comme tel).")
-    a("- Méthode 1, le nom : la fonction ou la donnée exportée sous le même nom, par accès direct, relais PLT ou case GOT.")
-    a("- Méthode 2, le motif : 16 à 96 octets pris aux bons endroits des boîtiers connus, sauts, valeurs voisines et réserves de constantes masqués, octets qui diffèrent entre boîtiers ignorés ; il faut une seule correspondance et au moins 12 octets fixes.")
-    a("- Méthode 3, le texte : le nom de classe RTTI pour une table d'objets, ou des textes uniques que lit la fonction.")
-    a("- Règle de départage : parmi plusieurs candidats d'un motif, celui qui est à la même distance d'au moins deux voisins déjà trouvés que sur les boîtiers connus.")
-    a("- Confiance : sûre si deux méthodes donnent la même adresse, probable si une seule la donne sans contradiction, douteuse sinon ; une valeur douteuse n'est jamais choisie.")
-    a("- Pour les endroits que le mod remplace, les octets d'origine sont comparés (par empreinte) à ceux des boîtiers connus.")
-    a("- WiFiSync : en plus des adresses, l'outil vérifie la fonction de mise en veille d'`im.elf`, les programmes et fichiers Wi-Fi, et liste ce qui ne peut se lire que sur la caméra.")
+    a("- Input: a Sony updater (Windows `.exe` or `.dat`), a flash dump (`nflashaN` as `.bin`, `.img` or `.raw`, "
+      "also in a sub-folder), a full-flash image with Sony's partition table, a zip, or an already unpacked tree.")
+    a("- The macOS `.dmg` updater is not read: take the `.exe` of the same update (it is never run).")
+    a("- Only partitions 15 (`/usr`) and 7 (root) are read; of a full-flash image only those two ranges are "
+      "copied; of a zip only the needed files are extracted.")
+    a("- Identity: body and version come from the updater's header; for a dump, from a system version line "
+      "already seen, else from the label or folder name (said so).")
+    a("- Method 1, the name: the function or data exported under the same name, directly, through a PLT stub "
+      "or a GOT word.")
+    a("- Method 2, the signature: 16 to 96 bytes taken at the right places of the known bodies, with branches, "
+      "nearby values and literal pools masked and bytes that differ between bodies dropped; one match and at "
+      "least 12 fixed bytes are required.")
+    a("- Method 3, the string: the RTTI class name for a vtable, or unique strings the function reads.")
+    a("- Tie-break: among a signature's candidates, the one at the same distance from at least two neighbours "
+      "already found as on the known bodies.")
+    a("- Confidence: high when two methods give the same address, medium when one gives it with no "
+      "contradiction, doubtful otherwise; a doubtful value is never chosen.")
+    a("- Where a mod replaces bytes, the original bytes are compared (by hash) with the known bodies'.")
+    a("- WiFiSync: besides addresses, the tool checks `im.elf`'s suspend writer and the Wi-Fi programs and "
+      "files, and lists what can only be read on the camera.")
     a("")
-    a("## Limites")
+    a("## Limits")
     a("")
-    a("- Tout est lu hors ligne : une valeur trouvée ici reste à essayer sur le boîtier, avec explication et go à chaque écriture.")
-    a("- Les mods gardent leurs contrôles d'identité (taille, empreinte, octets de début) : la caméra n'exécute que des adresses vérifiées à l'avance.")
-    a("- Les motifs sont appris sur deux boîtiers proches (6400 et 6400A) ; sur un boîtier plus éloigné (7C, 7R III A, ZV-E10), plus de points sont signalés.")
-    a("- Le modèle et la version d'une copie de mémoire ne sont pas dans les fichiers lus : quand ils viennent du nom du dossier, c'est écrit.")
-    a("- La broche Wi-Fi et la place dans `/tmp_bt` ne se lisent que sur la caméra (sauf la broche des 6400 et 6400A, connue).")
-    a("- Les bibliothèques `libevsel.so` et `libsyscommon.so` de Menu Touch ne sont pas couvertes.")
-    a("- Les profils sont dans `tools/fw_profiles/profiles/` (dépôt) et `ref/fw-cache/<boîtier>/profile.json` (privé).")
+    a("- Everything is read offline: a value found here still has to be tried on the body, in a supervised "
+      "session.")
+    a("- The mods keep their identity checks (size, hash, first bytes): the camera only runs addresses checked "
+      "in advance.")
+    a("- Signatures are learned from two close bodies (ILCE-6400 and ILCE-6400A); on a more distant body "
+      "(ILCE-7C, ILCE-7RM3A, ZV-E10) more points are flagged.")
+    a("- A dump's body and version are not in the files read: when they come from a label or folder name, "
+      "it is said.")
+    a("- The Wi-Fi power pin and the free space in `/tmp_bt` can only be read on the camera (except the pin of "
+      "the ILCE-6400 and ILCE-6400A, which is known).")
+    a("- Menu Touch's `libevsel.so` and `libsyscommon.so` are not covered.")
+    a("- Profiles are in `tools/fw_profiles/profiles/` (repository) and `<cache>/<body>/profile.json` (private).")
     a("")
     return "\n".join(out)
 
 
-def _skip_fr(why: str) -> str:
+def _skip_text(why: str) -> str:
     if "not ext2" in why:
-        kind = why.split(" is ")[1].split(",")[0] if " is " in why else "un autre format"
-        kind = {"an unknown format": "un format inconnu"}.get(kind, kind)
-        return f"sa partition `/usr` est en {kind}, pas en ext2 : ce n'est pas le Linux des boîtiers visés"
+        kind = why.split(" is ")[1].split(",")[0] if " is " in why else "another format"
+        return f"its `/usr` partition is {kind}, not ext2: not the Linux of the bodies these mods target"
     if "av-cam.bin" in why:
-        return "il n'y a qu'un `av-cam.bin` (le système temps réel, pas Linux) : pas de `/usr` à lire"
+        return "there is only an `av-cam.bin` (the real-time system, not Linux): no `/usr` to read"
     return why
 
 
 def _pin_text(r: dict) -> str:
-    """The 'value of our mods' column: '-', 'identique', or the pin (and whether it is a candidate)."""
+    """The 'mods' value' column: '-', 'same', or the pin (and whether it is a candidate)."""
     pin = r.get("pin")
     if pin is None:
         return "-"
     if r.get("matches_pin"):
-        return "identique"
-    return f"`{pin}`" + (" (parmi les candidats)" if r.get("pin_among_candidates") else "")
+        return "same"
+    return f"`{pin}`" + (" (among the candidates)" if r.get("pin_among_candidates") else "")
 
 
 def r_ok(r: dict) -> bool:
     return bool(r.get("matches_pin"))
 
 
-def _how_fr(how: str | None) -> str:
+def _how_text(how: str | None) -> str:
     if not how:
-        return "absent des fichiers lus"
+        return "not in the files read"
     if how.startswith("FDAT"):
-        return "en-tête de l'updater Sony"
+        return "Sony updater header"
     if how.startswith("system version"):
-        return "ligne de version du système déjà connue"
+        return "a system version line already known"
     if "command line" in how:
-        return "donné par la personne, pas dans les fichiers"
+        return "given at ingest, not in the files"
     if "folder name" in how:
-        return "nom du dossier, pas dans les fichiers"
+        return "folder name, not in the files"
     return how

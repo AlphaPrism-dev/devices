@@ -4,15 +4,15 @@
     ingest  INPUT... [--label [NAME=]B:FW]  extract the files the mods need into the private cache
     learn                           learn names, signatures and anchors from the known bodies
     resolve [ID...]                 write each cached body's profile (all bodies by default)
-    report  [--out FILE]            write the coverage report (French summary first)
+    report  [--out FILE]            write the coverage report (Markdown)
     run     INPUT...                ingest, learn, resolve and report in one go
     pins                            check the catalogue's pins against the mods' sources
     study                           replay the 6400A study: learn from ILCE-6400 2.00 only
 
 Inputs are untrusted: raw images are only opened in ``docker run --network none`` with the
-input mounted read-only; nothing from them is executed. The cache (default
-photo/ref/fw-cache, or FW_PROFILES_CACHE) stays outside git. Profiles hold names, offsets,
-lengths and hashes only.
+input mounted read-only; nothing from them is executed. The private cache (--cache, else
+FW_PROFILES_CACHE, else .cache/fw-cache in the repository, which git ignores) never goes into
+git. Profiles hold names, offsets, lengths and hashes only.
 """
 from __future__ import annotations
 
@@ -32,8 +32,8 @@ PROFILE_DIR = Path(__file__).with_name("profiles")
 
 
 def default_report(cache: Path) -> Path:
-    """photo/docs/COUVERTURE-BOITIERS.md, next to the photo/ref folder that holds the cache."""
-    return cache.parent.parent / "docs" / "COUVERTURE-BOITIERS.md"
+    """coverage.md in the private cache, unless --out (report) or --report (run) says otherwise."""
+    return cache / "coverage.md"
 
 
 def cached_bodies(cache: Path, ids: list[str] | None = None) -> list[L.Body]:
@@ -52,8 +52,8 @@ def is_single_input(d: Path) -> bool:
 
 
 def expand(path: Path, depth: int = 2) -> list[Path]:
-    """One input, or each entry of a collection folder (ref/fw-collection, and its sub-folders
-    that are collections too)."""
+    """One input, or each entry of a collection folder (and of its sub-folders that are
+    collections too)."""
     if not path.is_dir() or is_single_input(path) or depth == 0:
         return [path]
     return [x for c in sorted(path.iterdir()) if not c.name.startswith((".", "_")) for x in expand(c, depth - 1)]
@@ -109,7 +109,7 @@ def do_resolve(cat, cache: Path, learned: dict, ids=None, publish: bool = True) 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="python -m tools.fw_profiles", description=__doc__.split("\n\n")[0],
                                  formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__)
-    ap.add_argument("--cache", type=Path, default=None, help="private cache (default photo/ref/fw-cache)")
+    ap.add_argument("--cache", type=Path, default=None, help="private cache (default: FW_PROFILES_CACHE, else .cache/fw-cache in the repository)")
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("setup")
     p.add_argument("--fwtool", type=Path, required=True, help="a clone of ma1co/fwtool.py at commit cdba742")
