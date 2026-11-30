@@ -12,6 +12,7 @@ build_wsl.sh and the Wi-Fi file list of wifisync_ap.sh. Each item has a status:
 from __future__ import annotations
 
 import re
+import struct
 
 from tools import wifisync_hook_profile as hp
 from tools.fw_profiles import catalog as catmod
@@ -21,7 +22,11 @@ FSYS_SITES = {"open": "WiFiSync.FSYS_OPEN", "read": "WiFiSync.FSYS_READ", "close
               "stat": "WiFiSync.FSYS_STAT", "find_first": "WiFiSync.FSYS_FINDFIRST",
               "find_next": "WiFiSync.FSYS_FINDNEXT"}
 WL_REG_ON_IDS = "0x00F905ED/0x00F905EE"
-WL_PIN_IN_TARGET = {"ilce6400-fw200-8257"}      # bodies whose existing WiFiSync target carries the pin
+# Bodies whose Wi-Fi power pin is known (read on a real camera): the 6400A one was read on a
+# 6400A and is the same as the 6400's.
+WL_PIN_KNOWN = {"ILCE-6400": "group 9, bit 18 (the existing ILCE-6400 target)",
+                "ILCE-6400A": "group 9, bit 18, read on a real ILCE-6400A: the same as the ILCE-6400"}
+AP_FIX_BRANCH = "fix/wifisync-ap-no-wpa-cli-no-tee"
 
 
 def _item(name, status, why, **values):
@@ -84,9 +89,9 @@ def check(body: L.Body, cat: catmod.Catalog, sites: dict) -> dict:
     if im is None:
         items.append(_item("suspend hook (im.elf)", "manual", "im.elf is not in this firmware"))
     else:
-        img = hp.Image.from_file(im)
-        existing = [r["id"] for r in hp.check_existing(img) if r["match"]]
         try:
+            img = hp.Image.from_file(im)
+            existing = [r["id"] for r in hp.check_existing(img) if r["match"]]
             prof = hp.analyze(img, body.id[:48], body.id, []).profile
             ranges = {r["name"]: {"addr": r["addr"], "len": r["len"], "fnv1a32": r["fnv1a32"]} for r in prof["ranges"]}
             items.append(_item("suspend hook (im.elf)", "ok",
@@ -95,9 +100,10 @@ def check(body: L.Body, cat: catmod.Catalog, sites: dict) -> dict:
                                 "; a new hook profile is needed (wifisync_hook_profile.py analyze)"),
                                existing_profile=existing[0] if existing else None, ranges=ranges,
                                got=prof["got"], log_id=prof["log_id"]))
-        except hp.AnalysisError as exc:
+        except (hp.AnalysisError, ValueError, struct.error, IndexError) as exc:
+            reason = str(exc).replace(str(im), "im.elf")       # no local path in a profile
             items.append(_item("suspend hook (im.elf)", "manual",
-                               f"no hook profile possible ({exc}); WiFiSync can still run without its "
+                               f"no hook profile possible ({reason}); WiFiSync can still run without its "
                                "suspend hook (docs/WIFISYNC_PORTING.md)"))
 
     # 5. the programs and files the AP script uses
@@ -112,10 +118,10 @@ def check(body: L.Body, cat: catmod.Catalog, sites: dict) -> dict:
         items.append(_item(f"program {tool}", "ok" if found else "manual",
                            f"found at {found[0]}" if found else f"{tool} is missing: the AP cannot start as written"))
     found = where("wpa_cli")
-    items.append(_item("program wpa_cli", "ok" if found else "manual",
+    items.append(_item("program wpa_cli", "ok" if found else "info",
                        f"found at {found[0]}" if found else
-                       "wpa_cli is missing: wifisync_ap.sh's ap_completed() would wait 5 s and log a false "
-                       "alarm; give that check another tool (for example wl)"))
+                       f"wpa_cli is missing; the AP script of branch {AP_FIX_BRANCH} checks the access point "
+                       "without it"))
     usr = body.dir / "usr"
     files = hp.wifi_files(usr)
     missing = [k for k, v in files.items() if v is None]
@@ -123,16 +129,15 @@ def check(body: L.Body, cat: catmod.Catalog, sites: dict) -> dict:
                        f"{len(files) - len(missing)} of {len(files)} files of wifisync_ap.sh present" +
                        (f"; missing {', '.join(missing)}" if missing else "")))
     if not where("tee") and pres:
-        items.append(_item("program tee", "info", "tee is absent, as on the known bodies: the AP script's "
-                           "network tuning lines have no effect"))
+        items.append(_item("program tee", "info", f"tee is absent, as on the known bodies; the AP script of "
+                           f"branch {AP_FIX_BRANCH} tunes the network buffers without it"))
 
     # 6. what only the body itself can tell
     known = cat.known.get(body.id)
-    pinned = body.id in WL_PIN_IN_TARGET
-    items.append(_item("Wi-Fi power pin (WL_REG_ON)", "ok" if pinned else "camera",
-                       "in the existing ILCE-6400 target" if pinned else
-                       f"read on this body (Backup IDs {WL_REG_ON_IDS}, unit configuration); never copied "
-                       "from another body"))
+    pin = WL_PIN_KNOWN.get(body.identity.get("body") or "")
+    items.append(_item("Wi-Fi power pin (WL_REG_ON)", "ok" if pin else "camera",
+                       pin or f"read on this body (Backup IDs {WL_REG_ON_IDS}, unit configuration); never "
+                       "copied from another body"))
     items.append(_item("reference bases (libmpr, libInfraFsys)", "ok" if known else "camera",
                        f"from {known['layout']}" if known else
                        "one read-only /proc/<im.elf>/maps capture of this body"))

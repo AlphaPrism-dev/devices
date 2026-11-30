@@ -40,6 +40,7 @@ class Catalog:
     files: dict[str, list[str]]
     mods: dict[str, dict]
     sites: list[Site]
+    repo_targets: list[dict] = field(default_factory=list)
 
     def site(self, sid: str) -> Site:
         return next(s for s in self.sites if s.id == sid)
@@ -58,7 +59,7 @@ def load(path: Path = CATALOG) -> Catalog:
                           cave_len=s.get("cave_len", 0), caveat=s.get("caveat"), note=s.get("note"),
                           pin_sources=s.get("pin_sources", {}),
                           pin_sources_extra=s.get("pin_sources_extra", [])))
-    return Catalog(raw["known_bodies"], raw["files"], raw["mods"], sites)
+    return Catalog(raw["known_bodies"], raw["files"], raw["mods"], sites, raw.get("repo_targets", []))
 
 
 # ------------------------------------------------------------- source pins
@@ -204,4 +205,42 @@ def check_pins(cat: Catalog, root: Path = ROOT) -> list[dict]:
             want = s.pins[body] | (1 if thumb_entry else 0)
             out.append({"site": s.id, "body": body, "source": f"{spec['file']}:{spec.get('macro') or spec.get('shell_var')}",
                         "ok": got == want, "got": got, "want": want})
+    return out
+
+
+def target_identity(target: dict, root: Path = ROOT) -> str | None:
+    """The SHA-256 a repository target names for its reference library (a constant in its
+    layout file), so a body is compared with a target only when it has that very file."""
+    ident = target["identity"]
+    m = re.search(rf"^{ident['constant']}\s*=\s*'([0-9a-f]{{64}})'", (root / ident["file"]).read_text(encoding="utf-8"), re.M)
+    return m.group(1) if m else None
+
+
+def check_repo_targets(cat: Catalog, profiles: list[dict], root: Path = ROOT) -> list[dict]:
+    """Our values against the repository's other build targets, for each body that holds the
+    target's reference library. 'same', 'same symbol' (another access path of the name),
+    'different', or 'not found' (the profile flags the site for a person)."""
+    out = []
+    for t in cat.repo_targets:
+        sha = target_identity(t, root)
+        for prof in profiles:
+            if not sha or prof["files"].get(t["lib"], {}).get("sha256") != sha:
+                continue
+            rows = []
+            for spec in t["pins"]:
+                theirs = source_value(spec, "", None, root)
+                r = prof["sites"][spec["site"]]
+                ours = int(r["value"], 16) if r.get("value") else None
+                paths = {int(v, 16) for v in (r["methods"].get("name") or {}).get("paths", {}).values()}
+                if ours is None:
+                    verdict = "not found"
+                elif ours == theirs:
+                    verdict = "same"
+                elif theirs is not None and (theirs & ~1) in paths:
+                    verdict = "same symbol"
+                else:
+                    verdict = "different"
+                rows.append({"site": spec["site"], "theirs": theirs, "ours": r.get("value"), "verdict": verdict,
+                             "source": f"{spec['file']}:{spec['macro']}"})
+            out.append({"target": t["name"], "body": prof["id"], "rows": rows})
     return out

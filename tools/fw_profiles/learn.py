@@ -314,9 +314,9 @@ def learn(cat: catmod.Catalog, bodies: dict[str, Body]) -> dict:
 
 def known_bodies(cat: catmod.Catalog, cache: Path, only: list[str] | None = None) -> dict[str, Body]:
     out = {}
-    for kid in cat.known:
-        if only is not None and kid not in only:
-            continue
+    for kid, meta in cat.known.items():
+        if (only is not None and kid not in only) or meta.get("learn") is False:
+            continue                                   # a check-only body is never learned from
         d = Path(cache) / kid
         if (d / "usr").is_dir():
             out[kid] = Body(d)

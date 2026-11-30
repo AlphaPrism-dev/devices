@@ -26,6 +26,17 @@
    "layout": "tools/native_camera/mlv2/reference_layout_ilce6400a.txt",
    "hook_profile": "mods/wifisync/hook_profiles/ilce6400a-fw101-8276.json",
    "origin": "owner flash dump; the body name and firmware version are not in /usr or the root file system, they come from the owner"
+  },
+  "ilce6400-fw200-8260": {
+   "body": "ILCE-6400",
+   "firmware": "2.00",
+   "build": "8.2.6.0",
+   "system_version": "38111_06.2021081003",
+   "fdat_model": null,
+   "layout": "tools/native_camera/mlv2/reference_layout_ilce6400.txt",
+   "hook_profile": "mods/wifisync/hook_profiles/ilce6400-fw200-8257.json",
+   "learn": false,
+   "origin": "owner flash dump of a live camera; checked against the mods' default ILCE-6400 targets, never learned from"
   }
  },
  "files": {
@@ -86,7 +97,8 @@
    "kind": "code",
    "pins": {
     "ilce6400-fw200-8257": "0x005f1dc0",
-    "ilce6400a-fw101-8276": "0x005d8e98"
+    "ilce6400a-fw101-8276": "0x005d8e98",
+    "ilce6400-fw200-8260": "0x005f1d48"
    },
    "patch_len": 12,
    "used_by": [
@@ -103,6 +115,12 @@
      "file": "mods/menu_touch_full/build_mtf_v2_wsl.sh",
      "shell_var": "HOOK_REL",
      "target": "ilce_6400a",
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/build_mtf_v2_wsl.sh",
+     "shell_var": "HOOK_REL",
+     "target": "ilce_6400",
      "minus_layout_base": true
     }
    }
@@ -115,7 +133,8 @@
    "kind": "code",
    "pins": {
     "ilce6400-fw200-8257": "0x005f1ecc",
-    "ilce6400a-fw101-8276": "0x005d8fa4"
+    "ilce6400a-fw101-8276": "0x005d8fa4",
+    "ilce6400-fw200-8260": "0x005f1e54"
    },
    "patch_len": 12,
    "used_by": [
@@ -133,6 +152,12 @@
      "shell_var": "HOOK_PRS",
      "target": "ilce_6400a",
      "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/build_mtf_v2_wsl.sh",
+     "shell_var": "HOOK_PRS",
+     "target": "ilce_6400",
+     "minus_layout_base": true
     }
    }
   },
@@ -144,7 +169,8 @@
    "kind": "code",
    "pins": {
     "ilce6400-fw200-8257": "0x005f0da9",
-    "ilce6400a-fw101-8276": "0x005d7e7d"
+    "ilce6400a-fw101-8276": "0x005d7e7d",
+    "ilce6400-fw200-8260": "0x005f0d31"
    },
    "used_by": [
     "menu_touch"
@@ -164,6 +190,12 @@
      "defines": [
       "TARGET_ILCE6400A"
      ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_SYS_GET_INST",
+     "defines": [],
      "minus_layout_base": true
     }
    }
@@ -176,7 +208,8 @@
    "kind": "code",
    "pins": {
     "ilce6400-fw200-8257": "0x005f1091",
-    "ilce6400a-fw101-8276": "0x005d8165"
+    "ilce6400a-fw101-8276": "0x005d8165",
+    "ilce6400-fw200-8260": "0x005f1019"
    },
    "used_by": [
     "menu_touch"
@@ -196,6 +229,12 @@
      "defines": [
       "TARGET_ILCE6400A"
      ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_GET_POS",
+     "defines": [],
      "minus_layout_base": true
     }
    }
@@ -208,7 +247,8 @@
    "kind": "code",
    "pins": {
     "ilce6400-fw200-8257": "0x005ca857",
-    "ilce6400a-fw101-8276": "0x005b2e1b"
+    "ilce6400a-fw101-8276": "0x005b2e1b",
+    "ilce6400-fw200-8260": "0x005ca7df"
    },
    "used_by": [
     "menu_touch"
@@ -228,6 +268,12 @@
      "defines": [
       "TARGET_ILCE6400A"
      ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_WGT_LOOKUP",
+     "defines": [],
      "minus_layout_base": true
     }
    }
@@ -240,7 +286,8 @@
    "kind": "code",
    "pins": {
     "ilce6400-fw200-8257": "0x005ed0f9",
-    "ilce6400a-fw101-8276": "0x005d41cd"
+    "ilce6400a-fw101-8276": "0x005d41cd",
+    "ilce6400-fw200-8260": "0x005ed081"
    },
    "used_by": [
     "menu_touch"
@@ -260,6 +307,12 @@
      "defines": [
       "TARGET_ILCE6400A"
      ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_WGT_IS_HIT",
+     "defines": [],
      "minus_layout_base": true
     }
    }
@@ -272,7 +325,8 @@
    "kind": "code",
    "pins": {
     "ilce6400-fw200-8257": "0x0060688d",
-    "ilce6400a-fw101-8276": "0x005d4a69"
+    "ilce6400a-fw101-8276": "0x005d4a69",
+    "ilce6400-fw200-8260": "0x00606815"
    },
    "used_by": [
     "menu_touch"
@@ -292,6 +346,12 @@
      "defines": [
       "TARGET_ILCE6400A"
      ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_WGT_INH_MODE",
+     "defines": [],
      "minus_layout_base": true
     }
    },
@@ -305,7 +365,8 @@
    "kind": "data",
    "pins": {
     "ilce6400-fw200-8257": "0x01424eac",
-    "ilce6400a-fw101-8276": "0x01405a98"
+    "ilce6400a-fw101-8276": "0x01405a98",
+    "ilce6400-fw200-8260": "0x014257ec"
    },
    "used_by": [
     "menu_touch"
@@ -325,6 +386,12 @@
      "defines": [
       "TARGET_ILCE6400A"
      ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_VIEW_MGR_SLOT",
+     "defines": [],
      "minus_layout_base": true
     }
    }
@@ -337,7 +404,8 @@
    "kind": "data",
    "pins": {
     "ilce6400-fw200-8257": "0x01424d70",
-    "ilce6400a-fw101-8276": "0x01357874"
+    "ilce6400a-fw101-8276": "0x01357874",
+    "ilce6400-fw200-8260": "0x01371984"
    },
    "used_by": [
     "menu_touch",
@@ -358,6 +426,12 @@
      "defines": [
       "TARGET_ILCE6400A"
      ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_EVMGR_SLOT",
+     "defines": [],
      "minus_layout_base": true
     }
    }
@@ -370,7 +444,8 @@
    "kind": "import",
    "pins": {
     "ilce6400-fw200-8257": "0x000fd974",
-    "ilce6400a-fw101-8276": "0x000fb48c"
+    "ilce6400a-fw101-8276": "0x000fb48c",
+    "ilce6400-fw200-8260": "0x000fd974"
    },
    "used_by": [
     "menu_touch",
@@ -391,6 +466,12 @@
      "defines": [
       "TARGET_ILCE6400A"
      ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_OP_NEW",
+     "defines": [],
      "minus_layout_base": true
     }
    }
@@ -403,7 +484,8 @@
    "kind": "code",
    "pins": {
     "ilce6400-fw200-8257": "0x00840fed",
-    "ilce6400a-fw101-8276": "0x000fa938"
+    "ilce6400a-fw101-8276": "0x000fa938",
+    "ilce6400-fw200-8260": "0x000fce20"
    },
    "used_by": [
     "menu_touch",
@@ -424,6 +506,12 @@
      "defines": [
       "TARGET_ILCE6400A"
      ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_EV_CTOR",
+     "defines": [],
      "minus_layout_base": true
     }
    }
@@ -436,7 +524,8 @@
    "kind": "code",
    "pins": {
     "ilce6400-fw200-8257": "0x00842599",
-    "ilce6400a-fw101-8276": "0x00836c49"
+    "ilce6400a-fw101-8276": "0x00836c49",
+    "ilce6400-fw200-8260": "0x00100d5d"
    },
    "used_by": [
     "menu_touch",
@@ -458,6 +547,12 @@
       "TARGET_ILCE6400A"
      ],
      "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_EVMGR_PUSH",
+     "defines": [],
+     "minus_layout_base": true
     }
    }
   },
@@ -469,7 +564,8 @@
    "kind": "vtable",
    "pins": {
     "ilce6400-fw200-8257": "0x009391d0",
-    "ilce6400a-fw101-8276": "0x0093a5b8"
+    "ilce6400a-fw101-8276": "0x0093a5b8",
+    "ilce6400-fw200-8260": "0x009391d0"
    },
    "used_by": [
     "menu_touch"
@@ -489,6 +585,12 @@
      "defines": [
       "TARGET_ILCE6400A"
      ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_VT_MENU_TAB",
+     "defines": [],
      "minus_layout_base": true
     }
    }
@@ -501,7 +603,8 @@
    "kind": "vtable",
    "pins": {
     "ilce6400-fw200-8257": "0x008e2270",
-    "ilce6400a-fw101-8276": "0x008e3860"
+    "ilce6400a-fw101-8276": "0x008e3860",
+    "ilce6400-fw200-8260": "0x008e2270"
    },
    "used_by": [
     "menu_touch"
@@ -521,6 +624,12 @@
      "defines": [
       "TARGET_ILCE6400A"
      ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_VT_VIEW_SETTING",
+     "defines": [],
      "minus_layout_base": true
     }
    }
@@ -533,7 +642,8 @@
    "kind": "code",
    "pins": {
     "ilce6400-fw200-8257": "0x005ab431",
-    "ilce6400a-fw101-8276": "0x005af681"
+    "ilce6400a-fw101-8276": "0x005af681",
+    "ilce6400-fw200-8260": "0x005ab431"
    },
    "used_by": [
     "menu_touch"
@@ -553,6 +663,12 @@
      "defines": [
       "TARGET_ILCE6400A"
      ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_MENU_BINDING",
+     "defines": [],
      "minus_layout_base": true
     }
    }
@@ -565,7 +681,8 @@
    "kind": "code",
    "pins": {
     "ilce6400-fw200-8257": "0x005aa535",
-    "ilce6400a-fw101-8276": "0x005ae785"
+    "ilce6400a-fw101-8276": "0x005ae785",
+    "ilce6400-fw200-8260": "0x005aa535"
    },
    "used_by": [
     "menu_touch"
@@ -585,6 +702,12 @@
      "defines": [
       "TARGET_ILCE6400A"
      ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_MENU_MAIN_STATE",
+     "defines": [],
      "minus_layout_base": true
     }
    }
@@ -597,7 +720,8 @@
    "kind": "code",
    "pins": {
     "ilce6400-fw200-8257": "0x005ac045",
-    "ilce6400a-fw101-8276": "0x005b0295"
+    "ilce6400a-fw101-8276": "0x005b0295",
+    "ilce6400-fw200-8260": "0x005ac045"
    },
    "used_by": [
     "menu_touch"
@@ -617,6 +741,12 @@
      "defines": [
       "TARGET_ILCE6400A"
      ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_MENU_ENTER_SEL",
+     "defines": [],
      "minus_layout_base": true
     }
    }
@@ -629,7 +759,8 @@
    "kind": "code",
    "pins": {
     "ilce6400-fw200-8257": "0x005afb61",
-    "ilce6400a-fw101-8276": "0x005b3db1"
+    "ilce6400a-fw101-8276": "0x005b3db1",
+    "ilce6400-fw200-8260": "0x005afb61"
    },
    "used_by": [
     "menu_touch"
@@ -649,6 +780,12 @@
      "defines": [
       "TARGET_ILCE6400A"
      ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_POPUP_OPEN",
+     "defines": [],
      "minus_layout_base": true
     }
    }
@@ -661,7 +798,8 @@
    "kind": "code",
    "pins": {
     "ilce6400-fw200-8257": "0x005ab84d",
-    "ilce6400a-fw101-8276": "0x005afa9d"
+    "ilce6400a-fw101-8276": "0x005afa9d",
+    "ilce6400-fw200-8260": "0x005ab84d"
    },
    "used_by": [
     "menu_touch"
@@ -681,6 +819,12 @@
      "defines": [
       "TARGET_ILCE6400A"
      ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_POPUP_CANCEL",
+     "defines": [],
      "minus_layout_base": true
     }
    }
@@ -693,7 +837,8 @@
    "kind": "code",
    "pins": {
     "ilce6400-fw200-8257": "0x005ab34d",
-    "ilce6400a-fw101-8276": "0x005af59d"
+    "ilce6400a-fw101-8276": "0x005af59d",
+    "ilce6400-fw200-8260": "0x005ab34d"
    },
    "used_by": [
     "menu_touch"
@@ -713,6 +858,12 @@
      "defines": [
       "TARGET_ILCE6400A"
      ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_POPUP_UP",
+     "defines": [],
      "minus_layout_base": true
     }
    }
@@ -725,7 +876,8 @@
    "kind": "code",
    "pins": {
     "ilce6400-fw200-8257": "0x005ab377",
-    "ilce6400a-fw101-8276": "0x005af5c7"
+    "ilce6400a-fw101-8276": "0x005af5c7",
+    "ilce6400-fw200-8260": "0x005ab377"
    },
    "used_by": [
     "menu_touch"
@@ -745,6 +897,12 @@
      "defines": [
       "TARGET_ILCE6400A"
      ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_POPUP_DOWN",
+     "defines": [],
      "minus_layout_base": true
     }
    }
@@ -757,7 +915,8 @@
    "kind": "code",
    "pins": {
     "ilce6400-fw200-8257": "0x005b0f11",
-    "ilce6400a-fw101-8276": "0x005b5161"
+    "ilce6400a-fw101-8276": "0x005b5161",
+    "ilce6400-fw200-8260": "0x005b0f11"
    },
    "used_by": [
     "menu_touch"
@@ -777,6 +936,12 @@
      "defines": [
       "TARGET_ILCE6400A"
      ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_POPUP_SET_ROW",
+     "defines": [],
      "minus_layout_base": true
     }
    }
@@ -789,7 +954,8 @@
    "kind": "code",
    "pins": {
     "ilce6400-fw200-8257": "0x005b038b",
-    "ilce6400a-fw101-8276": "0x005b45db"
+    "ilce6400a-fw101-8276": "0x005b45db",
+    "ilce6400-fw200-8260": "0x005b038b"
    },
    "used_by": [
     "menu_touch"
@@ -809,6 +975,12 @@
      "defines": [
       "TARGET_ILCE6400A"
      ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_POPUP_CONFIRM",
+     "defines": [],
      "minus_layout_base": true
     }
    }
@@ -821,7 +993,8 @@
    "kind": "code",
    "pins": {
     "ilce6400-fw200-8257": "0x00212ca5",
-    "ilce6400a-fw101-8276": "0x002156ad"
+    "ilce6400a-fw101-8276": "0x002156ad",
+    "ilce6400-fw200-8260": "0x00212ca5"
    },
    "used_by": [
     "menu_touch"
@@ -841,6 +1014,12 @@
      "defines": [
       "TARGET_ILCE6400A"
      ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_POPUP_APPLY",
+     "defines": [],
      "minus_layout_base": true
     }
    }
@@ -853,7 +1032,8 @@
    "kind": "vtable",
    "pins": {
     "ilce6400-fw200-8257": "0x00ab9400",
-    "ilce6400a-fw101-8276": "0x00ab9428"
+    "ilce6400a-fw101-8276": "0x00ab9428",
+    "ilce6400-fw200-8260": "0x00ab93e8"
    },
    "used_by": [
     "menu_touch"
@@ -873,6 +1053,12 @@
      "defines": [
       "TARGET_ILCE6400A"
      ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_VT_SETTING_NODE",
+     "defines": [],
      "minus_layout_base": true
     }
    }
@@ -885,7 +1071,8 @@
    "kind": "code",
    "pins": {
     "ilce6400-fw200-8257": "0x007c6c17",
-    "ilce6400a-fw101-8276": "0x007c6c03"
+    "ilce6400a-fw101-8276": "0x007c6c03",
+    "ilce6400-fw200-8260": "0x007c6c17"
    },
    "used_by": [
     "menu_touch"
@@ -905,6 +1092,12 @@
      "defines": [
       "TARGET_ILCE6400A"
      ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_NODE_SEL_INDEX",
+     "defines": [],
      "minus_layout_base": true
     }
    }
@@ -917,7 +1110,8 @@
    "kind": "code",
    "pins": {
     "ilce6400-fw200-8257": "0x007c6bc7",
-    "ilce6400a-fw101-8276": "0x007c6ba7"
+    "ilce6400a-fw101-8276": "0x007c6ba7",
+    "ilce6400-fw200-8260": "0x007c6bc7"
    },
    "used_by": [
     "menu_touch"
@@ -937,6 +1131,12 @@
      "defines": [
       "TARGET_ILCE6400A"
      ],
+     "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_NODE_IDX_CHILD",
+     "defines": [],
      "minus_layout_base": true
     }
    },
@@ -950,7 +1150,8 @@
    "kind": "code",
    "pins": {
     "ilce6400-fw200-8257": "0x007c70db",
-    "ilce6400a-fw101-8276": "0x007c70c7"
+    "ilce6400a-fw101-8276": "0x007c70c7",
+    "ilce6400-fw200-8260": "0x007c70db"
    },
    "used_by": [
     "menu_touch"
@@ -971,6 +1172,12 @@
       "TARGET_ILCE6400A"
      ],
      "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/menu_touch_full/menu_touch_full.c",
+     "macro": "MT_NODE_SET_SEL_IDX",
+     "defines": [],
+     "minus_layout_base": true
     }
    }
   },
@@ -982,7 +1189,8 @@
    "kind": "code",
    "pins": {
     "ilce6400-fw200-8257": "0x005ab654",
-    "ilce6400a-fw101-8276": "0x005af8a4"
+    "ilce6400a-fw101-8276": "0x005af8a4",
+    "ilce6400-fw200-8260": "0x005ab654"
    },
    "patch_len": 16,
    "used_by": [
@@ -1001,6 +1209,12 @@
      "defines": [
       "MLV2_TARGET_ILCE6400A"
      ],
+     "minus_macro": "REF_VIEW_BASE"
+    },
+    "ilce6400-fw200-8260": {
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "HOOK_SET_ROOT",
+     "defines": [],
      "minus_macro": "REF_VIEW_BASE"
     }
    }
@@ -1013,7 +1227,8 @@
    "kind": "code",
    "pins": {
     "ilce6400-fw200-8257": "0x005aba80",
-    "ilce6400a-fw101-8276": "0x005afcd0"
+    "ilce6400a-fw101-8276": "0x005afcd0",
+    "ilce6400-fw200-8260": "0x005aba80"
    },
    "patch_len": 16,
    "used_by": [
@@ -1033,6 +1248,12 @@
       "MLV2_TARGET_ILCE6400A"
      ],
      "minus_macro": "REF_VIEW_BASE"
+    },
+    "ilce6400-fw200-8260": {
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "HOOK_REFRESH",
+     "defines": [],
+     "minus_macro": "REF_VIEW_BASE"
     }
    }
   },
@@ -1044,7 +1265,8 @@
    "kind": "code",
    "pins": {
     "ilce6400-fw200-8257": "0x005ac044",
-    "ilce6400a-fw101-8276": "0x005b0294"
+    "ilce6400a-fw101-8276": "0x005b0294",
+    "ilce6400-fw200-8260": "0x005ac044"
    },
    "patch_len": 12,
    "used_by": [
@@ -1064,6 +1286,12 @@
       "MLV2_TARGET_ILCE6400A"
      ],
      "minus_macro": "REF_VIEW_BASE"
+    },
+    "ilce6400-fw200-8260": {
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "HOOK_OPEN_ITEM",
+     "defines": [],
+     "minus_macro": "REF_VIEW_BASE"
     }
    }
   },
@@ -1075,7 +1303,8 @@
    "kind": "import",
    "pins": {
     "ilce6400-fw200-8257": "0x0014f6d0",
-    "ilce6400a-fw101-8276": "0x0014f8dc"
+    "ilce6400a-fw101-8276": "0x0014f8dc",
+    "ilce6400-fw200-8260": "0x0014f6d0"
    },
    "used_by": [
     "mod_loader"
@@ -1092,6 +1321,11 @@
      "defines": [
       "MLV2_TARGET_ILCE6400A"
      ]
+    },
+    "ilce6400-fw200-8260": {
+     "file": "tools/native_camera/mlv2/mlv2.h",
+     "macro": "MLV2_SET_TEXT_OFF",
+     "defines": []
     }
    }
   },
@@ -1103,7 +1337,8 @@
    "kind": "import",
    "pins": {
     "ilce6400-fw200-8257": "0x00155a68",
-    "ilce6400a-fw101-8276": "0x00155c9c"
+    "ilce6400a-fw101-8276": "0x00155c9c",
+    "ilce6400-fw200-8260": "0x00155a68"
    },
    "used_by": [
     "mod_loader"
@@ -1120,6 +1355,11 @@
      "defines": [
       "MLV2_TARGET_ILCE6400A"
      ]
+    },
+    "ilce6400-fw200-8260": {
+     "file": "tools/native_camera/mlv2/mlv2.h",
+     "macro": "MLV2_SET_MODE_OFF",
+     "defines": []
     }
    }
   },
@@ -1131,7 +1371,8 @@
    "kind": "code",
    "pins": {
     "ilce6400-fw200-8257": "0x005ac110",
-    "ilce6400a-fw101-8276": "0x005b0360"
+    "ilce6400a-fw101-8276": "0x005b0360",
+    "ilce6400-fw200-8260": "0x005ac110"
    },
    "used_by": [
     "menu_touch",
@@ -1149,6 +1390,11 @@
      "defines": [
       "MLV2_TARGET_ILCE6400A"
      ]
+    },
+    "ilce6400-fw200-8260": {
+     "file": "tools/native_camera/mlv2/mlv2.h",
+     "macro": "MLV2_MENU_REFRESH_OFF",
+     "defines": []
     }
    },
    "pin_sources_extra": [
@@ -1183,7 +1429,8 @@
    "kind": "table",
    "pins": {
     "ilce6400-fw200-8257": "0x00802a64",
-    "ilce6400a-fw101-8276": "0x0080340c"
+    "ilce6400a-fw101-8276": "0x0080340c",
+    "ilce6400-fw200-8260": "0x00802a04"
    },
    "patch_len": 8,
    "used_by": [
@@ -1203,6 +1450,12 @@
       "MLV2_TARGET_ILCE6400A"
      ],
      "minus_macro": "REF_VIEW_BASE"
+    },
+    "ilce6400-fw200-8260": {
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "RECT_TBL1_SLOT6",
+     "defines": [],
+     "minus_macro": "REF_VIEW_BASE"
     }
    }
   },
@@ -1214,7 +1467,8 @@
    "kind": "table",
    "pins": {
     "ilce6400-fw200-8257": "0x00802ae4",
-    "ilce6400a-fw101-8276": "0x0080348c"
+    "ilce6400a-fw101-8276": "0x0080348c",
+    "ilce6400-fw200-8260": "0x00802a84"
    },
    "patch_len": 8,
    "used_by": [
@@ -1234,6 +1488,12 @@
       "MLV2_TARGET_ILCE6400A"
      ],
      "minus_macro": "REF_VIEW_BASE"
+    },
+    "ilce6400-fw200-8260": {
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "RECT_TBL2_SLOT6",
+     "defines": [],
+     "minus_macro": "REF_VIEW_BASE"
     }
    }
   },
@@ -1245,7 +1505,8 @@
    "kind": "code",
    "pins": {
     "ilce6400-fw200-8257": "0x0079d526",
-    "ilce6400a-fw101-8276": "0x007e662e"
+    "ilce6400a-fw101-8276": "0x007e662e",
+    "ilce6400-fw200-8260": "0x0079d4b6"
    },
    "patch_len": 12,
    "used_by": [
@@ -1265,6 +1526,12 @@
       "TARGET_ILCE6400A"
      ],
      "minus_layout_base": true
+    },
+    "ilce6400-fw200-8260": {
+     "file": "tools/native_camera/mods_tab_look_layout.h",
+     "macro": "MTL_HOOK_ADDR",
+     "defines": [],
+     "minus_layout_base": true
     }
    }
   },
@@ -1276,7 +1543,8 @@
    "kind": "code",
    "pins": {
     "ilce6400-fw200-8257": "0x008791a4",
-    "ilce6400a-fw101-8276": "0x00869f18"
+    "ilce6400a-fw101-8276": "0x00869f18",
+    "ilce6400-fw200-8260": "0x00869d24"
    },
    "patch_len": 12,
    "used_by": [
@@ -1292,6 +1560,11 @@
     },
     "ilce6400a-fw101-8276": {
      "study": "study: photo/docs/PORTABILITE-6400A.md (6400A WiFiSync target values)"
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/wifisync/wifisync_mod.c",
+     "macro": "MPR_CON_PUT_WS_OFF",
+     "defines": []
     }
    }
   },
@@ -1303,7 +1576,8 @@
    "kind": "code",
    "pins": {
     "ilce6400-fw200-8257": "0x0001bf84",
-    "ilce6400a-fw101-8276": "0x0001bfe4"
+    "ilce6400a-fw101-8276": "0x0001bfe4",
+    "ilce6400-fw200-8260": "0x0001bf84"
    },
    "used_by": [
     "wifisync"
@@ -1318,6 +1592,11 @@
     },
     "ilce6400a-fw101-8276": {
      "study": "study: photo/docs/PORTABILITE-6400A.md (6400A WiFiSync target values)"
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/wifisync/wifisync_mod.c",
+     "macro": "FSY_OPEN_OFF",
+     "defines": []
     }
    }
   },
@@ -1329,7 +1608,8 @@
    "kind": "code",
    "pins": {
     "ilce6400-fw200-8257": "0x00018588",
-    "ilce6400a-fw101-8276": "0x000185e8"
+    "ilce6400a-fw101-8276": "0x000185e8",
+    "ilce6400-fw200-8260": "0x00018588"
    },
    "used_by": [
     "wifisync"
@@ -1344,6 +1624,11 @@
     },
     "ilce6400a-fw101-8276": {
      "study": "study: photo/docs/PORTABILITE-6400A.md (6400A WiFiSync target values)"
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/wifisync/wifisync_mod.c",
+     "macro": "FSY_READ_OFF",
+     "defines": []
     }
    }
   },
@@ -1355,7 +1640,8 @@
    "kind": "code",
    "pins": {
     "ilce6400-fw200-8257": "0x00018388",
-    "ilce6400a-fw101-8276": "0x000183e8"
+    "ilce6400a-fw101-8276": "0x000183e8",
+    "ilce6400-fw200-8260": "0x00018388"
    },
    "used_by": [
     "wifisync"
@@ -1370,6 +1656,11 @@
     },
     "ilce6400a-fw101-8276": {
      "study": "study: photo/docs/PORTABILITE-6400A.md (6400A WiFiSync target values)"
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/wifisync/wifisync_mod.c",
+     "macro": "FSY_CLOSE_OFF",
+     "defines": []
     }
    }
   },
@@ -1381,7 +1672,8 @@
    "kind": "code",
    "pins": {
     "ilce6400-fw200-8257": "0x0001a544",
-    "ilce6400a-fw101-8276": "0x0001a5a4"
+    "ilce6400a-fw101-8276": "0x0001a5a4",
+    "ilce6400-fw200-8260": "0x0001a544"
    },
    "used_by": [
     "wifisync"
@@ -1396,6 +1688,11 @@
     },
     "ilce6400a-fw101-8276": {
      "study": "study: photo/docs/PORTABILITE-6400A.md (6400A WiFiSync target values)"
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/wifisync/wifisync_mod.c",
+     "macro": "FSY_STAT_OFF",
+     "defines": []
     }
    }
   },
@@ -1407,7 +1704,8 @@
    "kind": "code",
    "pins": {
     "ilce6400-fw200-8257": "0x00019478",
-    "ilce6400a-fw101-8276": "0x000194d8"
+    "ilce6400a-fw101-8276": "0x000194d8",
+    "ilce6400-fw200-8260": "0x00019478"
    },
    "used_by": [
     "wifisync"
@@ -1422,6 +1720,11 @@
     },
     "ilce6400a-fw101-8276": {
      "study": "study: photo/docs/PORTABILITE-6400A.md (6400A WiFiSync target values)"
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/wifisync/wifisync_mod.c",
+     "macro": "FSY_FINDFIRST_OFF",
+     "defines": []
     }
    }
   },
@@ -1433,7 +1736,8 @@
    "kind": "code",
    "pins": {
     "ilce6400-fw200-8257": "0x00019634",
-    "ilce6400a-fw101-8276": "0x00019694"
+    "ilce6400a-fw101-8276": "0x00019694",
+    "ilce6400-fw200-8260": "0x00019634"
    },
    "used_by": [
     "wifisync"
@@ -1448,6 +1752,11 @@
     },
     "ilce6400a-fw101-8276": {
      "study": "study: photo/docs/PORTABILITE-6400A.md (6400A WiFiSync target values)"
+    },
+    "ilce6400-fw200-8260": {
+     "file": "mods/wifisync/wifisync_mod.c",
+     "macro": "FSY_FINDNEXT_OFF",
+     "defines": []
     }
    }
   },
@@ -1460,7 +1769,8 @@
    "cave_len": 2048,
    "pins": {
     "ilce6400-fw200-8257": "0x00002800",
-    "ilce6400a-fw101-8276": "0x00002800"
+    "ilce6400a-fw101-8276": "0x00002800",
+    "ilce6400-fw200-8260": "0x00002800"
    },
    "used_by": [
     "mod_loader"
@@ -1479,8 +1789,250 @@
       "MLV2_TARGET_ILCE6400A"
      ],
      "minus_macro": "REF_TESTCMD_BASE"
+    },
+    "ilce6400-fw200-8260": {
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "SHIM_ADDR",
+     "defines": [],
+     "minus_macro": "REF_TESTCMD_BASE"
     }
    }
+  }
+ ],
+ "repo_targets": [
+  {
+   "name": "MLV2_TARGET_A6100",
+   "body": "ILCE-6100",
+   "lib": "viewUnified2.so",
+   "identity": {
+    "file": "tools/native_camera/mlv2/a6100_layout.py",
+    "constant": "VIEWUNIFIED2_SHA256"
+   },
+   "pins": [
+    {
+     "site": "MLV2.HOOK_SET_ROOT",
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "HOOK_SET_ROOT",
+     "defines": [
+      "MLV2_TARGET_A6100"
+     ],
+     "minus_macro": "REF_VIEW_BASE"
+    },
+    {
+     "site": "MLV2.HOOK_REFRESH",
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "HOOK_REFRESH",
+     "defines": [
+      "MLV2_TARGET_A6100"
+     ],
+     "minus_macro": "REF_VIEW_BASE"
+    },
+    {
+     "site": "MLV2.HOOK_OPEN_ITEM",
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "HOOK_OPEN_ITEM",
+     "defines": [
+      "MLV2_TARGET_A6100"
+     ],
+     "minus_macro": "REF_VIEW_BASE"
+    },
+    {
+     "site": "MLV2.RECT_TBL1_SLOT6",
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "RECT_TBL1_SLOT6",
+     "defines": [
+      "MLV2_TARGET_A6100"
+     ],
+     "minus_macro": "REF_VIEW_BASE"
+    },
+    {
+     "site": "MLV2.RECT_TBL2_SLOT6",
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "RECT_TBL2_SLOT6",
+     "defines": [
+      "MLV2_TARGET_A6100"
+     ],
+     "minus_macro": "REF_VIEW_BASE"
+    },
+    {
+     "site": "MLV2.SHIM_CAVE",
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "SHIM_ADDR",
+     "defines": [
+      "MLV2_TARGET_A6100"
+     ],
+     "minus_macro": "REF_TESTCMD_BASE"
+    },
+    {
+     "site": "MLV2.SET_TEXT",
+     "file": "tools/native_camera/mlv2/mlv2.h",
+     "macro": "MLV2_SET_TEXT_OFF",
+     "defines": [
+      "MLV2_TARGET_A6100"
+     ]
+    },
+    {
+     "site": "MLV2.SET_MODE",
+     "file": "tools/native_camera/mlv2/mlv2.h",
+     "macro": "MLV2_SET_MODE_OFF",
+     "defines": [
+      "MLV2_TARGET_A6100"
+     ]
+    },
+    {
+     "site": "MTF.OP_NEW",
+     "file": "tools/native_camera/mlv2/core.c",
+     "macro": "REF_OP_NEW",
+     "defines": [
+      "MLV2_TARGET_A6100"
+     ],
+     "minus_macro": "REF_LIBOBJ_BASE"
+    },
+    {
+     "site": "MTF.EV_CTOR",
+     "file": "tools/native_camera/mlv2/core.c",
+     "macro": "REF_EV_CTOR",
+     "defines": [
+      "MLV2_TARGET_A6100"
+     ],
+     "minus_macro": "REF_LIBOBJ_BASE"
+    },
+    {
+     "site": "MTF.EVMGR_PUSH",
+     "file": "tools/native_camera/mlv2/core.c",
+     "macro": "REF_EVMGR_PUSH",
+     "defines": [
+      "MLV2_TARGET_A6100"
+     ],
+     "minus_macro": "REF_LIBOBJ_BASE"
+    },
+    {
+     "site": "MTF.EVMGR_SLOT",
+     "file": "tools/native_camera/mlv2/core.c",
+     "macro": "REF_EVMGR_DIRECT",
+     "defines": [
+      "MLV2_TARGET_A6100"
+     ],
+     "minus_macro": "REF_LIBOBJ_BASE"
+    }
+   ]
+  },
+  {
+   "name": "MLV2_TARGET_A7C",
+   "body": "ILCE-7C",
+   "lib": "viewUnified2.so",
+   "identity": {
+    "file": "tools/native_camera/mlv2/a7c_layout.py",
+    "constant": "VIEWUNIFIED2_SHA256"
+   },
+   "pins": [
+    {
+     "site": "MLV2.HOOK_SET_ROOT",
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "HOOK_SET_ROOT",
+     "defines": [
+      "MLV2_TARGET_A7C"
+     ],
+     "minus_macro": "REF_VIEW_BASE"
+    },
+    {
+     "site": "MLV2.HOOK_REFRESH",
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "HOOK_REFRESH",
+     "defines": [
+      "MLV2_TARGET_A7C"
+     ],
+     "minus_macro": "REF_VIEW_BASE"
+    },
+    {
+     "site": "MLV2.HOOK_OPEN_ITEM",
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "HOOK_OPEN_ITEM",
+     "defines": [
+      "MLV2_TARGET_A7C"
+     ],
+     "minus_macro": "REF_VIEW_BASE"
+    },
+    {
+     "site": "MLV2.RECT_TBL1_SLOT6",
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "RECT_TBL1_SLOT6",
+     "defines": [
+      "MLV2_TARGET_A7C"
+     ],
+     "minus_macro": "REF_VIEW_BASE"
+    },
+    {
+     "site": "MLV2.RECT_TBL2_SLOT6",
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "RECT_TBL2_SLOT6",
+     "defines": [
+      "MLV2_TARGET_A7C"
+     ],
+     "minus_macro": "REF_VIEW_BASE"
+    },
+    {
+     "site": "MLV2.SHIM_CAVE",
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "SHIM_ADDR",
+     "defines": [
+      "MLV2_TARGET_A7C"
+     ],
+     "minus_macro": "REF_TESTCMD_BASE"
+    },
+    {
+     "site": "MLV2.SET_TEXT",
+     "file": "tools/native_camera/mlv2/mlv2.h",
+     "macro": "MLV2_SET_TEXT_OFF",
+     "defines": [
+      "MLV2_TARGET_A7C"
+     ]
+    },
+    {
+     "site": "MLV2.SET_MODE",
+     "file": "tools/native_camera/mlv2/mlv2.h",
+     "macro": "MLV2_SET_MODE_OFF",
+     "defines": [
+      "MLV2_TARGET_A7C"
+     ]
+    },
+    {
+     "site": "MTF.OP_NEW",
+     "file": "tools/native_camera/mlv2/core.c",
+     "macro": "REF_OP_NEW",
+     "defines": [
+      "MLV2_TARGET_A7C"
+     ],
+     "minus_macro": "REF_LIBOBJ_BASE"
+    },
+    {
+     "site": "MTF.EV_CTOR",
+     "file": "tools/native_camera/mlv2/core.c",
+     "macro": "REF_EV_CTOR",
+     "defines": [
+      "MLV2_TARGET_A7C"
+     ],
+     "minus_macro": "REF_LIBOBJ_BASE"
+    },
+    {
+     "site": "MTF.EVMGR_PUSH",
+     "file": "tools/native_camera/mlv2/core.c",
+     "macro": "REF_EVMGR_PUSH",
+     "defines": [
+      "MLV2_TARGET_A7C"
+     ],
+     "minus_macro": "REF_LIBOBJ_BASE"
+    },
+    {
+     "site": "MTF.EVMGR_SLOT",
+     "file": "tools/native_camera/mlv2/core.c",
+     "macro": "REF_EVMGR_DIRECT",
+     "defines": [
+      "MLV2_TARGET_A7C"
+     ],
+     "minus_macro": "REF_LIBOBJ_BASE"
+    }
+   ]
   }
  ]
 }

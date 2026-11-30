@@ -209,7 +209,12 @@ def resolve_body(body: L.Body, cat: catmod.Catalog, learned: dict, wifisync=None
             r["pin"] = hp.hx(s.pins[body.id])
             r["matches_pin"] = r.get("value") == r["pin"]
             if not r["matches_pin"]:
-                r["pin_among_candidates"] = (s.pins[body.id] & ~1) in r.get("candidates", [])
+                pin = s.pins[body.id] & ~1
+                r["pin_among_candidates"] = pin in r.get("candidates", [])
+                # The pin may be another access path of the same exported name (its PLT stub or
+                # GOT word where we give the direct address): the same object.
+                paths = (r["methods"].get("name") or {}).get("paths", {})
+                r["pin_same_symbol"] = r.get("value") is not None and pin in {int(v, 16) for v in paths.values()}
         r["candidates"] = [hp.hx(c) for c in r.get("candidates", [])]
         r["methods"] = {k: _clean(v) for k, v in r["methods"].items()}
     files = {}
@@ -260,23 +265,41 @@ def summary(cat: catmod.Catalog, sites: dict) -> dict:
 
 def mods_summary(cat: catmod.Catalog, profile: dict) -> dict:
     """Per mod: can its values be filled in automatically, and if not, why.
-    'automatic': every site found with confidence and nothing to write by hand;
-    'camera': readings still needed on the body itself; 'blocking'/'manual': work for a person."""
+    status 'automatic': every site found with confidence and nothing to write by hand ('camera'
+    may still list readings needed on the body); 'human': sites or items need a person ('blocking',
+    'manual'); 'not applicable': another platform, or a library the mod hooks is absent."""
     sites = profile["sites"]
+    platform = profile["identity"].get("platform")
     out = {}
     for mod, meta in cat.mods.items():
         need = [s for s in cat.sites if mod in s.used_by]
+        missing = sorted({s.lib for s in need if sites[s.id]["confidence"] == "missing"})
         blocking = [{"site": s.id, "why": sites[s.id]["why"]} for s in need if sites[s.id]["needs_human"]]
         items = profile["wifisync"]["items"] if mod == "wifisync" and "wifisync" in profile else []
         manual = [{"item": i["name"], "why": i["why"]} for i in items if i["status"] == "manual"]
         camera = [{"item": i["name"], "why": i["why"]} for i in items if i["status"] == "camera"]
+        if platform and platform != "ARM 32-bit":
+            not_applicable = f"its programs are {platform}, another platform than the bodies this mod targets"
+        elif missing:
+            not_applicable = "this firmware has no " + ", ".join(missing)
+        else:
+            not_applicable = None
         out[mod] = {"label": meta["label"], "sites": len(need), "sites_automatic": len(need) - len(blocking),
                     "blocking": blocking, "manual": manual, "camera": camera,
-                    "requires": meta.get("requires", []), "automatic": not blocking and not manual}
+                    "requires": meta.get("requires", []), "not_applicable": not_applicable,
+                    "automatic": not not_applicable and not blocking and not manual}
     for r in out.values():
         for req in r["requires"]:
-            if not out[req]["automatic"]:
-                label = out[req]["label"]
+            label = out[req]["label"]
+            if out[req]["not_applicable"] and not r["not_applicable"]:
+                r["not_applicable"] = f"it needs {label}, which does not apply here"
+                r["automatic"] = False
+            elif not out[req]["automatic"]:
                 r["automatic"] = False
                 r["manual"].append({"item": label, "why": f"needs {label}, which is not automatic here"})
+    for r in out.values():
+        if r["not_applicable"]:
+            r["status"] = "not applicable"
+        else:
+            r["status"] = "automatic" if r["automatic"] else "human"
     return out
