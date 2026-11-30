@@ -9,6 +9,7 @@
   "firmware": "2.00",
   "body_how": "FDAT model 0x81030011 in fwtool's devices.yml",
   "firmware_how": "FDAT header of the Sony updater",
+  "platform": "ARM 32-bit",
   "doubts": [],
   "id": "ilce6400-fw200-8257"
  },
@@ -284,7 +285,8 @@
    },
    "pin": "0x0060688d",
    "matches_pin": false,
-   "pin_among_candidates": true
+   "pin_among_candidates": true,
+   "pin_same_symbol": false
   },
   "MTF.VIEW_MGR_SLOT": {
    "found_by": [
@@ -855,7 +857,8 @@
    },
    "pin": "0x007c6bc7",
    "matches_pin": false,
-   "pin_among_candidates": true
+   "pin_among_candidates": true,
+   "pin_same_symbol": false
   },
   "MTF.NODE_SET_SEL_IDX": {
    "found_by": [
@@ -1567,12 +1570,12 @@
    {
     "name": "program tee",
     "status": "info",
-    "why": "tee is absent, as on the known bodies: the AP script's network tuning lines have no effect"
+    "why": "tee is absent, as on the known bodies; the AP script of branch fix/wifisync-ap-no-wpa-cli-no-tee tunes the network buffers without it"
    },
    {
     "name": "Wi-Fi power pin (WL_REG_ON)",
     "status": "ok",
-    "why": "in the existing ILCE-6400 target"
+    "why": "group 9, bit 18 (the existing ILCE-6400 target)"
    },
    {
     "name": "reference bases (libmpr, libInfraFsys)",
@@ -1599,7 +1602,9 @@
    "manual": [],
    "camera": [],
    "requires": [],
-   "automatic": false
+   "not_applicable": null,
+   "automatic": false,
+   "status": "human"
   },
   "mod_loader": {
    "label": "Mod Loader v2",
@@ -1609,7 +1614,9 @@
    "manual": [],
    "camera": [],
    "requires": [],
-   "automatic": true
+   "not_applicable": null,
+   "automatic": true,
+   "status": "automatic"
   },
   "mods_tab_icon": {
    "label": "Mods tab icon",
@@ -1621,7 +1628,9 @@
    "requires": [
     "mod_loader"
    ],
-   "automatic": true
+   "not_applicable": null,
+   "automatic": true,
+   "status": "automatic"
   },
   "wifisync": {
    "label": "WiFiSync",
@@ -1631,7 +1640,9 @@
    "manual": [],
    "camera": [],
    "requires": [],
-   "automatic": true
+   "not_applicable": null,
+   "automatic": true,
+   "status": "automatic"
   }
  },
  "summary": {

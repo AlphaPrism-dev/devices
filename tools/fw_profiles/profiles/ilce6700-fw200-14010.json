@@ -1,0 +1,805 @@
+{
+ "schema": "fw-camera-profile/1",
+ "id": "ilce6700-fw200-14010",
+ "identity": {
+  "build": "14.0.1.0",
+  "build_how": "newest 'Sony CE Linux' version in the .comment of im.elf and the libraries",
+  "system_version": "32001_06.2025052401",
+  "body": "ILCE-6700",
+  "firmware": "2.00",
+  "body_how": "given on the command line (not found in the files)",
+  "firmware_how": "given on the command line (not found in the files)",
+  "platform": "AArch64 64-bit",
+  "doubts": [
+   "its programs are AArch64 64-bit, not ARM 32-bit like the bodies these mods target: another platform"
+  ],
+  "id": "ilce6700-fw200-14010",
+  "soc_hint": [
+   "CXD90057"
+  ]
+ },
+ "files": {},
+ "learned_from": [
+  "ilce6400-fw200-8257",
+  "ilce6400a-fw101-8276"
+ ],
+ "sites": {
+  "MTF.HOOK_REL": {
+   "lib": "libObj.so",
+   "value": null,
+   "confidence": "missing",
+   "needs_human": true,
+   "why": "libObj.so is not in this firmware",
+   "methods": {},
+   "candidates": []
+  },
+  "MTF.HOOK_PRS": {
+   "lib": "libObj.so",
+   "value": null,
+   "confidence": "missing",
+   "needs_human": true,
+   "why": "libObj.so is not in this firmware",
+   "methods": {},
+   "candidates": []
+  },
+  "MTF.SYS_GET_INST": {
+   "lib": "libObj.so",
+   "value": null,
+   "confidence": "missing",
+   "needs_human": true,
+   "why": "libObj.so is not in this firmware",
+   "methods": {},
+   "candidates": []
+  },
+  "MTF.GET_POS": {
+   "lib": "libObj.so",
+   "value": null,
+   "confidence": "missing",
+   "needs_human": true,
+   "why": "libObj.so is not in this firmware",
+   "methods": {},
+   "candidates": []
+  },
+  "MTF.WGT_LOOKUP": {
+   "lib": "libObj.so",
+   "value": null,
+   "confidence": "missing",
+   "needs_human": true,
+   "why": "libObj.so is not in this firmware",
+   "methods": {},
+   "candidates": []
+  },
+  "MTF.WGT_IS_HIT": {
+   "lib": "libObj.so",
+   "value": null,
+   "confidence": "missing",
+   "needs_human": true,
+   "why": "libObj.so is not in this firmware",
+   "methods": {},
+   "candidates": []
+  },
+  "MTF.WGT_INH_MODE": {
+   "lib": "libObj.so",
+   "value": null,
+   "confidence": "missing",
+   "needs_human": true,
+   "why": "libObj.so is not in this firmware",
+   "methods": {},
+   "candidates": []
+  },
+  "MTF.VIEW_MGR_SLOT": {
+   "lib": "libObj.so",
+   "value": null,
+   "confidence": "missing",
+   "needs_human": true,
+   "why": "libObj.so is not in this firmware",
+   "methods": {},
+   "candidates": []
+  },
+  "MTF.EVMGR_SLOT": {
+   "lib": "libObj.so",
+   "value": null,
+   "confidence": "missing",
+   "needs_human": true,
+   "why": "libObj.so is not in this firmware",
+   "methods": {},
+   "candidates": []
+  },
+  "MTF.OP_NEW": {
+   "lib": "libObj.so",
+   "value": null,
+   "confidence": "missing",
+   "needs_human": true,
+   "why": "libObj.so is not in this firmware",
+   "methods": {},
+   "candidates": []
+  },
+  "MTF.EV_CTOR": {
+   "lib": "libObj.so",
+   "value": null,
+   "confidence": "missing",
+   "needs_human": true,
+   "why": "libObj.so is not in this firmware",
+   "methods": {},
+   "candidates": []
+  },
+  "MTF.EVMGR_PUSH": {
+   "lib": "libObj.so",
+   "value": null,
+   "confidence": "missing",
+   "needs_human": true,
+   "why": "libObj.so is not in this firmware",
+   "methods": {},
+   "candidates": []
+  },
+  "MTF.VT_MENU_TAB": {
+   "lib": "viewUnified2.so",
+   "value": null,
+   "confidence": "missing",
+   "needs_human": true,
+   "why": "viewUnified2.so is not in this firmware",
+   "methods": {},
+   "candidates": []
+  },
+  "MTF.VT_VIEW_SETTING": {
+   "lib": "viewUnified2.so",
+   "value": null,
+   "confidence": "missing",
+   "needs_human": true,
+   "why": "viewUnified2.so is not in this firmware",
+   "methods": {},
+   "candidates": []
+  },
+  "MTF.MENU_BINDING": {
+   "lib": "viewUnified2.so",
+   "value": null,
+   "confidence": "missing",
+   "needs_human": true,
+   "why": "viewUnified2.so is not in this firmware",
+   "methods": {},
+   "candidates": []
+  },
+  "MTF.MENU_MAIN_STATE": {
+   "lib": "viewUnified2.so",
+   "value": null,
+   "confidence": "missing",
+   "needs_human": true,
+   "why": "viewUnified2.so is not in this firmware",
+   "methods": {},
+   "candidates": []
+  },
+  "MTF.MENU_ENTER_SEL": {
+   "lib": "viewUnified2.so",
+   "value": null,
+   "confidence": "missing",
+   "needs_human": true,
+   "why": "viewUnified2.so is not in this firmware",
+   "methods": {},
+   "candidates": []
+  },
+  "MTF.POPUP_OPEN": {
+   "lib": "viewUnified2.so",
+   "value": null,
+   "confidence": "missing",
+   "needs_human": true,
+   "why": "viewUnified2.so is not in this firmware",
+   "methods": {},
+   "candidates": []
+  },
+  "MTF.POPUP_CANCEL": {
+   "lib": "viewUnified2.so",
+   "value": null,
+   "confidence": "missing",
+   "needs_human": true,
+   "why": "viewUnified2.so is not in this firmware",
+   "methods": {},
+   "candidates": []
+  },
+  "MTF.POPUP_UP": {
+   "lib": "viewUnified2.so",
+   "value": null,
+   "confidence": "missing",
+   "needs_human": true,
+   "why": "viewUnified2.so is not in this firmware",
+   "methods": {},
+   "candidates": []
+  },
+  "MTF.POPUP_DOWN": {
+   "lib": "viewUnified2.so",
+   "value": null,
+   "confidence": "missing",
+   "needs_human": true,
+   "why": "viewUnified2.so is not in this firmware",
+   "methods": {},
+   "candidates": []
+  },
+  "MTF.POPUP_SET_ROW": {
+   "lib": "viewUnified2.so",
+   "value": null,
+   "confidence": "missing",
+   "needs_human": true,
+   "why": "viewUnified2.so is not in this firmware",
+   "methods": {},
+   "candidates": []
+  },
+  "MTF.POPUP_CONFIRM": {
+   "lib": "viewUnified2.so",
+   "value": null,
+   "confidence": "missing",
+   "needs_human": true,
+   "why": "viewUnified2.so is not in this firmware",
+   "methods": {},
+   "candidates": []
+  },
+  "MTF.POPUP_APPLY": {
+   "lib": "viewUnified2.so",
+   "value": null,
+   "confidence": "missing",
+   "needs_human": true,
+   "why": "viewUnified2.so is not in this firmware",
+   "methods": {},
+   "candidates": []
+  },
+  "MTF.VT_SETTING_NODE": {
+   "lib": "CautionConfig.so",
+   "value": null,
+   "confidence": "missing",
+   "needs_human": true,
+   "why": "CautionConfig.so is not in this firmware",
+   "methods": {},
+   "candidates": []
+  },
+  "MTF.NODE_SEL_INDEX": {
+   "lib": "CautionConfig.so",
+   "value": null,
+   "confidence": "missing",
+   "needs_human": true,
+   "why": "CautionConfig.so is not in this firmware",
+   "methods": {},
+   "candidates": []
+  },
+  "MTF.NODE_IDX_CHILD": {
+   "lib": "CautionConfig.so",
+   "value": null,
+   "confidence": "missing",
+   "needs_human": true,
+   "why": "CautionConfig.so is not in this firmware",
+   "methods": {},
+   "candidates": []
+  },
+  "MTF.NODE_SET_SEL_IDX": {
+   "lib": "CautionConfig.so",
+   "value": null,
+   "confidence": "missing",
+   "needs_human": true,
+   "why": "CautionConfig.so is not in this firmware",
+   "methods": {},
+   "candidates": []
+  },
+  "MLV2.HOOK_SET_ROOT": {
+   "lib": "viewUnified2.so",
+   "value": null,
+   "confidence": "missing",
+   "needs_human": true,
+   "why": "viewUnified2.so is not in this firmware",
+   "methods": {},
+   "candidates": []
+  },
+  "MLV2.HOOK_REFRESH": {
+   "lib": "viewUnified2.so",
+   "value": null,
+   "confidence": "missing",
+   "needs_human": true,
+   "why": "viewUnified2.so is not in this firmware",
+   "methods": {},
+   "candidates": []
+  },
+  "MLV2.HOOK_OPEN_ITEM": {
+   "lib": "viewUnified2.so",
+   "value": null,
+   "confidence": "missing",
+   "needs_human": true,
+   "why": "viewUnified2.so is not in this firmware",
+   "methods": {},
+   "candidates": []
+  },
+  "MLV2.SET_TEXT": {
+   "lib": "viewUnified2.so",
+   "value": null,
+   "confidence": "missing",
+   "needs_human": true,
+   "why": "viewUnified2.so is not in this firmware",
+   "methods": {},
+   "candidates": []
+  },
+  "MLV2.SET_MODE": {
+   "lib": "viewUnified2.so",
+   "value": null,
+   "confidence": "missing",
+   "needs_human": true,
+   "why": "viewUnified2.so is not in this firmware",
+   "methods": {},
+   "candidates": []
+  },
+  "MLV2.MENU_REFRESH": {
+   "lib": "viewUnified2.so",
+   "value": null,
+   "confidence": "missing",
+   "needs_human": true,
+   "why": "viewUnified2.so is not in this firmware",
+   "methods": {},
+   "candidates": []
+  },
+  "MLV2.RECT_TBL1_SLOT6": {
+   "lib": "viewUnified2.so",
+   "value": null,
+   "confidence": "missing",
+   "needs_human": true,
+   "why": "viewUnified2.so is not in this firmware",
+   "methods": {},
+   "candidates": []
+  },
+  "MLV2.RECT_TBL2_SLOT6": {
+   "lib": "viewUnified2.so",
+   "value": null,
+   "confidence": "missing",
+   "needs_human": true,
+   "why": "viewUnified2.so is not in this firmware",
+   "methods": {},
+   "candidates": []
+  },
+  "MTL.MTL_HOOK": {
+   "lib": "libObj.so",
+   "value": null,
+   "confidence": "missing",
+   "needs_human": true,
+   "why": "libObj.so is not in this firmware",
+   "methods": {},
+   "candidates": []
+  },
+  "WiFiSync.CON_PUT": {
+   "lib": "libmpr.so",
+   "value": null,
+   "confidence": "missing",
+   "needs_human": true,
+   "why": "libmpr.so is not in this firmware",
+   "methods": {},
+   "candidates": []
+  },
+  "WiFiSync.FSYS_OPEN": {
+   "lib": "libInfraFsys.so",
+   "value": null,
+   "confidence": "missing",
+   "needs_human": true,
+   "why": "libInfraFsys.so is not in this firmware",
+   "methods": {},
+   "candidates": []
+  },
+  "WiFiSync.FSYS_READ": {
+   "lib": "libInfraFsys.so",
+   "value": null,
+   "confidence": "missing",
+   "needs_human": true,
+   "why": "libInfraFsys.so is not in this firmware",
+   "methods": {},
+   "candidates": []
+  },
+  "WiFiSync.FSYS_CLOSE": {
+   "lib": "libInfraFsys.so",
+   "value": null,
+   "confidence": "missing",
+   "needs_human": true,
+   "why": "libInfraFsys.so is not in this firmware",
+   "methods": {},
+   "candidates": []
+  },
+  "WiFiSync.FSYS_STAT": {
+   "lib": "libInfraFsys.so",
+   "value": null,
+   "confidence": "missing",
+   "needs_human": true,
+   "why": "libInfraFsys.so is not in this firmware",
+   "methods": {},
+   "candidates": []
+  },
+  "WiFiSync.FSYS_FINDFIRST": {
+   "lib": "libInfraFsys.so",
+   "value": null,
+   "confidence": "missing",
+   "needs_human": true,
+   "why": "libInfraFsys.so is not in this firmware",
+   "methods": {},
+   "candidates": []
+  },
+  "WiFiSync.FSYS_FINDNEXT": {
+   "lib": "libInfraFsys.so",
+   "value": null,
+   "confidence": "missing",
+   "needs_human": true,
+   "why": "libInfraFsys.so is not in this firmware",
+   "methods": {},
+   "candidates": []
+  },
+  "MLV2.SHIM_CAVE": {
+   "lib": "libtestcmd.so",
+   "value": null,
+   "confidence": "missing",
+   "needs_human": true,
+   "why": "libtestcmd.so is not in this firmware",
+   "methods": {},
+   "candidates": []
+  }
+ },
+ "wifisync": {
+  "items": [
+   {
+    "name": "libmpr.so identity",
+    "status": "manual",
+    "why": "libmpr.so is not in this firmware"
+   },
+   {
+    "name": "libInfraFsys.so identity",
+    "status": "manual",
+    "why": "libInfraFsys.so is not in this firmware"
+   },
+   {
+    "name": "ConPutWriteStill",
+    "status": "manual",
+    "why": "ConPutWriteStill was not found with confidence"
+   },
+   {
+    "name": "Fsys identity bytes",
+    "status": "manual",
+    "why": "not as wifisync_mod.c expects at: open, read, close, stat, find_first, find_next"
+   },
+   {
+    "name": "suspend hook (im.elf)",
+    "status": "manual",
+    "why": "no hook profile possible (im.elf: expected 32-bit little-endian ELF); WiFiSync can still run without its suspend hook (docs/WIFISYNC_PORTING.md)"
+   },
+   {
+    "name": "program wpa_supplicant",
+    "status": "ok",
+    "why": "found at /usr/bin/wpa_supplicant"
+   },
+   {
+    "name": "program wl",
+    "status": "ok",
+    "why": "found at /usr/bin/wl"
+   },
+   {
+    "name": "program dhcpd",
+    "status": "ok",
+    "why": "found at /usr/sbin/dhcpd"
+   },
+   {
+    "name": "program wpa_cli",
+    "status": "ok",
+    "why": "found at /usr/bin/wpa_cli"
+   },
+   {
+    "name": "Wi-Fi files",
+    "status": "manual",
+    "why": "6 of 9 files of wifisync_ap.sh present; missing /usr/kmod/cfg80211.ko, /usr/kmod/compat.ko, /usr/share/network/nvram/high/bcm4339_H_14.txt"
+   },
+   {
+    "name": "program tee",
+    "status": "info",
+    "why": "tee is absent, as on the known bodies; the AP script of branch fix/wifisync-ap-no-wpa-cli-no-tee tunes the network buffers without it"
+   },
+   {
+    "name": "Wi-Fi power pin (WL_REG_ON)",
+    "status": "camera",
+    "why": "read on this body (Backup IDs 0x00F905ED/0x00F905EE, unit configuration); never copied from another body"
+   },
+   {
+    "name": "reference bases (libmpr, libInfraFsys)",
+    "status": "camera",
+    "why": "one read-only /proc/<im.elf>/maps capture of this body"
+   }
+  ]
+ },
+ "mods": {
+  "menu_touch": {
+   "label": "Menu Touch",
+   "sites": 29,
+   "sites_automatic": 0,
+   "blocking": [
+    {
+     "site": "MTF.HOOK_REL",
+     "why": "libObj.so is not in this firmware"
+    },
+    {
+     "site": "MTF.HOOK_PRS",
+     "why": "libObj.so is not in this firmware"
+    },
+    {
+     "site": "MTF.SYS_GET_INST",
+     "why": "libObj.so is not in this firmware"
+    },
+    {
+     "site": "MTF.GET_POS",
+     "why": "libObj.so is not in this firmware"
+    },
+    {
+     "site": "MTF.WGT_LOOKUP",
+     "why": "libObj.so is not in this firmware"
+    },
+    {
+     "site": "MTF.WGT_IS_HIT",
+     "why": "libObj.so is not in this firmware"
+    },
+    {
+     "site": "MTF.WGT_INH_MODE",
+     "why": "libObj.so is not in this firmware"
+    },
+    {
+     "site": "MTF.VIEW_MGR_SLOT",
+     "why": "libObj.so is not in this firmware"
+    },
+    {
+     "site": "MTF.EVMGR_SLOT",
+     "why": "libObj.so is not in this firmware"
+    },
+    {
+     "site": "MTF.OP_NEW",
+     "why": "libObj.so is not in this firmware"
+    },
+    {
+     "site": "MTF.EV_CTOR",
+     "why": "libObj.so is not in this firmware"
+    },
+    {
+     "site": "MTF.EVMGR_PUSH",
+     "why": "libObj.so is not in this firmware"
+    },
+    {
+     "site": "MTF.VT_MENU_TAB",
+     "why": "viewUnified2.so is not in this firmware"
+    },
+    {
+     "site": "MTF.VT_VIEW_SETTING",
+     "why": "viewUnified2.so is not in this firmware"
+    },
+    {
+     "site": "MTF.MENU_BINDING",
+     "why": "viewUnified2.so is not in this firmware"
+    },
+    {
+     "site": "MTF.MENU_MAIN_STATE",
+     "why": "viewUnified2.so is not in this firmware"
+    },
+    {
+     "site": "MTF.MENU_ENTER_SEL",
+     "why": "viewUnified2.so is not in this firmware"
+    },
+    {
+     "site": "MTF.POPUP_OPEN",
+     "why": "viewUnified2.so is not in this firmware"
+    },
+    {
+     "site": "MTF.POPUP_CANCEL",
+     "why": "viewUnified2.so is not in this firmware"
+    },
+    {
+     "site": "MTF.POPUP_UP",
+     "why": "viewUnified2.so is not in this firmware"
+    },
+    {
+     "site": "MTF.POPUP_DOWN",
+     "why": "viewUnified2.so is not in this firmware"
+    },
+    {
+     "site": "MTF.POPUP_SET_ROW",
+     "why": "viewUnified2.so is not in this firmware"
+    },
+    {
+     "site": "MTF.POPUP_CONFIRM",
+     "why": "viewUnified2.so is not in this firmware"
+    },
+    {
+     "site": "MTF.POPUP_APPLY",
+     "why": "viewUnified2.so is not in this firmware"
+    },
+    {
+     "site": "MTF.VT_SETTING_NODE",
+     "why": "CautionConfig.so is not in this firmware"
+    },
+    {
+     "site": "MTF.NODE_SEL_INDEX",
+     "why": "CautionConfig.so is not in this firmware"
+    },
+    {
+     "site": "MTF.NODE_IDX_CHILD",
+     "why": "CautionConfig.so is not in this firmware"
+    },
+    {
+     "site": "MTF.NODE_SET_SEL_IDX",
+     "why": "CautionConfig.so is not in this firmware"
+    },
+    {
+     "site": "MLV2.MENU_REFRESH",
+     "why": "viewUnified2.so is not in this firmware"
+    }
+   ],
+   "manual": [],
+   "camera": [],
+   "requires": [],
+   "not_applicable": "its programs are AArch64 64-bit, another platform than the bodies this mod targets",
+   "automatic": false,
+   "status": "not applicable"
+  },
+  "mod_loader": {
+   "label": "Mod Loader v2",
+   "sites": 13,
+   "sites_automatic": 0,
+   "blocking": [
+    {
+     "site": "MTF.EVMGR_SLOT",
+     "why": "libObj.so is not in this firmware"
+    },
+    {
+     "site": "MTF.OP_NEW",
+     "why": "libObj.so is not in this firmware"
+    },
+    {
+     "site": "MTF.EV_CTOR",
+     "why": "libObj.so is not in this firmware"
+    },
+    {
+     "site": "MTF.EVMGR_PUSH",
+     "why": "libObj.so is not in this firmware"
+    },
+    {
+     "site": "MLV2.HOOK_SET_ROOT",
+     "why": "viewUnified2.so is not in this firmware"
+    },
+    {
+     "site": "MLV2.HOOK_REFRESH",
+     "why": "viewUnified2.so is not in this firmware"
+    },
+    {
+     "site": "MLV2.HOOK_OPEN_ITEM",
+     "why": "viewUnified2.so is not in this firmware"
+    },
+    {
+     "site": "MLV2.SET_TEXT",
+     "why": "viewUnified2.so is not in this firmware"
+    },
+    {
+     "site": "MLV2.SET_MODE",
+     "why": "viewUnified2.so is not in this firmware"
+    },
+    {
+     "site": "MLV2.MENU_REFRESH",
+     "why": "viewUnified2.so is not in this firmware"
+    },
+    {
+     "site": "MLV2.RECT_TBL1_SLOT6",
+     "why": "viewUnified2.so is not in this firmware"
+    },
+    {
+     "site": "MLV2.RECT_TBL2_SLOT6",
+     "why": "viewUnified2.so is not in this firmware"
+    },
+    {
+     "site": "MLV2.SHIM_CAVE",
+     "why": "libtestcmd.so is not in this firmware"
+    }
+   ],
+   "manual": [],
+   "camera": [],
+   "requires": [],
+   "not_applicable": "its programs are AArch64 64-bit, another platform than the bodies this mod targets",
+   "automatic": false,
+   "status": "not applicable"
+  },
+  "mods_tab_icon": {
+   "label": "Mods tab icon",
+   "sites": 1,
+   "sites_automatic": 0,
+   "blocking": [
+    {
+     "site": "MTL.MTL_HOOK",
+     "why": "libObj.so is not in this firmware"
+    }
+   ],
+   "manual": [
+    {
+     "item": "Mod Loader v2",
+     "why": "needs Mod Loader v2, which is not automatic here"
+    }
+   ],
+   "camera": [],
+   "requires": [
+    "mod_loader"
+   ],
+   "not_applicable": "its programs are AArch64 64-bit, another platform than the bodies this mod targets",
+   "automatic": false,
+   "status": "not applicable"
+  },
+  "wifisync": {
+   "label": "WiFiSync",
+   "sites": 7,
+   "sites_automatic": 0,
+   "blocking": [
+    {
+     "site": "WiFiSync.CON_PUT",
+     "why": "libmpr.so is not in this firmware"
+    },
+    {
+     "site": "WiFiSync.FSYS_OPEN",
+     "why": "libInfraFsys.so is not in this firmware"
+    },
+    {
+     "site": "WiFiSync.FSYS_READ",
+     "why": "libInfraFsys.so is not in this firmware"
+    },
+    {
+     "site": "WiFiSync.FSYS_CLOSE",
+     "why": "libInfraFsys.so is not in this firmware"
+    },
+    {
+     "site": "WiFiSync.FSYS_STAT",
+     "why": "libInfraFsys.so is not in this firmware"
+    },
+    {
+     "site": "WiFiSync.FSYS_FINDFIRST",
+     "why": "libInfraFsys.so is not in this firmware"
+    },
+    {
+     "site": "WiFiSync.FSYS_FINDNEXT",
+     "why": "libInfraFsys.so is not in this firmware"
+    }
+   ],
+   "manual": [
+    {
+     "item": "libmpr.so identity",
+     "why": "libmpr.so is not in this firmware"
+    },
+    {
+     "item": "libInfraFsys.so identity",
+     "why": "libInfraFsys.so is not in this firmware"
+    },
+    {
+     "item": "ConPutWriteStill",
+     "why": "ConPutWriteStill was not found with confidence"
+    },
+    {
+     "item": "Fsys identity bytes",
+     "why": "not as wifisync_mod.c expects at: open, read, close, stat, find_first, find_next"
+    },
+    {
+     "item": "suspend hook (im.elf)",
+     "why": "no hook profile possible (im.elf: expected 32-bit little-endian ELF); WiFiSync can still run without its suspend hook (docs/WIFISYNC_PORTING.md)"
+    },
+    {
+     "item": "Wi-Fi files",
+     "why": "6 of 9 files of wifisync_ap.sh present; missing /usr/kmod/cfg80211.ko, /usr/kmod/compat.ko, /usr/share/network/nvram/high/bcm4339_H_14.txt"
+    }
+   ],
+   "camera": [
+    {
+     "item": "Wi-Fi power pin (WL_REG_ON)",
+     "why": "read on this body (Backup IDs 0x00F905ED/0x00F905EE, unit configuration); never copied from another body"
+    },
+    {
+     "item": "reference bases (libmpr, libInfraFsys)",
+     "why": "one read-only /proc/<im.elf>/maps capture of this body"
+    }
+   ],
+   "requires": [],
+   "not_applicable": "its programs are AArch64 64-bit, another platform than the bodies this mod targets",
+   "automatic": false,
+   "status": "not applicable"
+  }
+ },
+ "summary": {
+  "study39": 39,
+  "study39_automatic": 0,
+  "study39_high": 0,
+  "study39_doubtful": 39,
+  "all_sites": 45,
+  "all_automatic": 0
+ }
+}

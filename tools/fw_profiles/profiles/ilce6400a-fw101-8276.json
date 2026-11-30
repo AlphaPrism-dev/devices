@@ -9,6 +9,7 @@
   "firmware": "1.01",
   "body_how": "system version 38117_03.2026041003 known from catalog (ilce6400a-fw101-8276)",
   "firmware_how": "system version 38117_03.2026041003 known from catalog (ilce6400a-fw101-8276)",
+  "platform": "ARM 32-bit",
   "doubts": [],
   "id": "ilce6400a-fw101-8276"
  },
@@ -284,7 +285,8 @@
    },
    "pin": "0x005d4a69",
    "matches_pin": false,
-   "pin_among_candidates": true
+   "pin_among_candidates": true,
+   "pin_same_symbol": false
   },
   "MTF.VIEW_MGR_SLOT": {
    "found_by": [
@@ -853,7 +855,8 @@
    },
    "pin": "0x007c6ba7",
    "matches_pin": false,
-   "pin_among_candidates": true
+   "pin_among_candidates": true,
+   "pin_same_symbol": false
   },
   "MTF.NODE_SET_SEL_IDX": {
    "found_by": [
@@ -1554,8 +1557,8 @@
    },
    {
     "name": "program wpa_cli",
-    "status": "manual",
-    "why": "wpa_cli is missing: wifisync_ap.sh's ap_completed() would wait 5 s and log a false alarm; give that check another tool (for example wl)"
+    "status": "info",
+    "why": "wpa_cli is missing; the AP script of branch fix/wifisync-ap-no-wpa-cli-no-tee checks the access point without it"
    },
    {
     "name": "Wi-Fi files",
@@ -1565,12 +1568,12 @@
    {
     "name": "program tee",
     "status": "info",
-    "why": "tee is absent, as on the known bodies: the AP script's network tuning lines have no effect"
+    "why": "tee is absent, as on the known bodies; the AP script of branch fix/wifisync-ap-no-wpa-cli-no-tee tunes the network buffers without it"
    },
    {
     "name": "Wi-Fi power pin (WL_REG_ON)",
-    "status": "camera",
-    "why": "read on this body (Backup IDs 0x00F905ED/0x00F905EE, unit configuration); never copied from another body"
+    "status": "ok",
+    "why": "group 9, bit 18, read on a real ILCE-6400A: the same as the ILCE-6400"
    },
    {
     "name": "reference bases (libmpr, libInfraFsys)",
@@ -1597,7 +1600,9 @@
    "manual": [],
    "camera": [],
    "requires": [],
-   "automatic": false
+   "not_applicable": null,
+   "automatic": false,
+   "status": "human"
   },
   "mod_loader": {
    "label": "Mod Loader v2",
@@ -1607,7 +1612,9 @@
    "manual": [],
    "camera": [],
    "requires": [],
-   "automatic": true
+   "not_applicable": null,
+   "automatic": true,
+   "status": "automatic"
   },
   "mods_tab_icon": {
    "label": "Mods tab icon",
@@ -1619,27 +1626,21 @@
    "requires": [
     "mod_loader"
    ],
-   "automatic": true
+   "not_applicable": null,
+   "automatic": true,
+   "status": "automatic"
   },
   "wifisync": {
    "label": "WiFiSync",
    "sites": 7,
    "sites_automatic": 7,
    "blocking": [],
-   "manual": [
-    {
-     "item": "program wpa_cli",
-     "why": "wpa_cli is missing: wifisync_ap.sh's ap_completed() would wait 5 s and log a false alarm; give that check another tool (for example wl)"
-    }
-   ],
-   "camera": [
-    {
-     "item": "Wi-Fi power pin (WL_REG_ON)",
-     "why": "read on this body (Backup IDs 0x00F905ED/0x00F905EE, unit configuration); never copied from another body"
-    }
-   ],
+   "manual": [],
+   "camera": [],
    "requires": [],
-   "automatic": false
+   "not_applicable": null,
+   "automatic": true,
+   "status": "automatic"
   }
  },
  "summary": {
