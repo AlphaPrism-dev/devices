@@ -2,8 +2,10 @@
 
 A pin is the offset a known body's mod build uses for a site, relative to its library. The
 catalogue copies them so the resolver can be scored; ``check_pins`` re-reads every one from the
-file that defines it (a C ``#define`` under the target's ``#ifdef``, a build script variable, or
-the reference /proc/maps layout for the library base), so the copy cannot drift silently.
+file that defines it (a C ``#define`` under the target's ``#ifdef``, a build script variable, a
+value in a JSON file such as a WiFiSync camera profile, or the reference /proc/maps layout for
+the library base), so the copy cannot drift silently. A source may name an ``or`` source, read
+when the first gives nothing (WiFiSync's per-target #defines became camera profiles).
 """
 from __future__ import annotations
 
@@ -176,6 +178,16 @@ def source_value(spec: dict, lib: str, layout: Path | None, root: Path = ROOT) -
     if "study" in spec:
         return None
     path = root / spec["file"]
+    if "json" in spec:
+        v = None
+        if path.is_file():
+            node = json.loads(path.read_text(encoding="utf-8"))
+            for key in spec["json"]:
+                node = node.get(key) if isinstance(node, dict) else None
+            v = int(node, 16) if isinstance(node, str) else None
+        if v is None and "or" in spec:
+            return source_value(spec["or"], lib, layout, root)
+        return v
     if "shell_var" in spec:
         v = shell_var(path, spec["shell_var"], spec["target"])
     else:
@@ -187,6 +199,8 @@ def source_value(spec: dict, lib: str, layout: Path | None, root: Path = ROOT) -
     if v is not None and spec.get("minus_layout_base"):
         base = layout_bases(root / layout).get(lib) if layout else None
         v = None if base is None else (v - base) & 0xFFFFFFFF
+    if v is None and "or" in spec:
+        return source_value(spec["or"], lib, layout, root)
     return v
 
 

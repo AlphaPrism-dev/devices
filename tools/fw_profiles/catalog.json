@@ -14,7 +14,7 @@
    "system_version": "38111_03.2019052701",
    "fdat_model": "0x81030011",
    "layout": "tools/native_camera/mlv2/reference_layout_ilce6400.txt",
-   "hook_profile": "mods/wifisync/hook_profiles/ilce6400-fw200-8257.json",
+   "hook_profile": "mods/wifisync/camera_profiles/ilce6400-fw200-8257.json",
    "origin": "Sony public updater Update_ILCE6400V200 (FDAT model 0x81030011, version 2.00)"
   },
   "ilce6400a-fw101-8276": {
@@ -24,7 +24,7 @@
    "system_version": "38117_03.2026041003",
    "fdat_model": null,
    "layout": "tools/native_camera/mlv2/reference_layout_ilce6400a.txt",
-   "hook_profile": "mods/wifisync/hook_profiles/ilce6400a-fw101-8276.json",
+   "hook_profile": "mods/wifisync/camera_profiles/ilce6400a-fw101-8276.json",
    "origin": "flash dump; the body name and firmware version are not in /usr or the root file system, they come from the label given at ingest"
   },
   "ilce6400-fw200-8260": {
@@ -34,7 +34,7 @@
    "system_version": "38111_06.2021081003",
    "fdat_model": null,
    "layout": "tools/native_camera/mlv2/reference_layout_ilce6400.txt",
-   "hook_profile": "mods/wifisync/hook_profiles/ilce6400-fw200-8257.json",
+   "hook_profile": "mods/wifisync/camera_profiles/ilce6400-fw200-8260.json",
    "learn": false,
    "origin": "flash dump of a camera; checked against the mods' default ILCE-6400 targets, never learned from"
   }
@@ -1556,7 +1556,15 @@
      "macro": "MPR_CON_PUT_WS_OFF",
      "defines": [
       "TARGET_ILCE6400_8257"
-     ]
+     ],
+     "or": {
+      "file": "mods/wifisync/camera_profiles/ilce6400-fw200-8257.json",
+      "json": [
+       "sites",
+       "WiFiSync.CON_PUT",
+       "value"
+      ]
+     }
     },
     "ilce6400a-fw101-8276": {
      "study": "study: the ILCE-6400A port study, docs/plans/wifisync-multi-body-profiles.md (6400A WiFiSync values)"
@@ -1564,7 +1572,15 @@
     "ilce6400-fw200-8260": {
      "file": "mods/wifisync/wifisync_mod.c",
      "macro": "MPR_CON_PUT_WS_OFF",
-     "defines": []
+     "defines": [],
+     "or": {
+      "file": "mods/wifisync/camera_profiles/ilce6400-fw200-8260.json",
+      "json": [
+       "sites",
+       "WiFiSync.CON_PUT",
+       "value"
+      ]
+     }
     }
    }
   },
@@ -1588,7 +1604,15 @@
      "macro": "FSY_OPEN_OFF",
      "defines": [
       "TARGET_ILCE6400_8257"
-     ]
+     ],
+     "or": {
+      "file": "mods/wifisync/camera_profiles/ilce6400-fw200-8257.json",
+      "json": [
+       "sites",
+       "WiFiSync.FSYS_OPEN",
+       "value"
+      ]
+     }
     },
     "ilce6400a-fw101-8276": {
      "study": "study: the ILCE-6400A port study, docs/plans/wifisync-multi-body-profiles.md (6400A WiFiSync values)"
@@ -1596,7 +1620,15 @@
     "ilce6400-fw200-8260": {
      "file": "mods/wifisync/wifisync_mod.c",
      "macro": "FSY_OPEN_OFF",
-     "defines": []
+     "defines": [],
+     "or": {
+      "file": "mods/wifisync/camera_profiles/ilce6400-fw200-8260.json",
+      "json": [
+       "sites",
+       "WiFiSync.FSYS_OPEN",
+       "value"
+      ]
+     }
     }
    }
   },
@@ -1620,7 +1652,15 @@
      "macro": "FSY_READ_OFF",
      "defines": [
       "TARGET_ILCE6400_8257"
-     ]
+     ],
+     "or": {
+      "file": "mods/wifisync/camera_profiles/ilce6400-fw200-8257.json",
+      "json": [
+       "sites",
+       "WiFiSync.FSYS_READ",
+       "value"
+      ]
+     }
     },
     "ilce6400a-fw101-8276": {
      "study": "study: the ILCE-6400A port study, docs/plans/wifisync-multi-body-profiles.md (6400A WiFiSync values)"
@@ -1628,7 +1668,15 @@
     "ilce6400-fw200-8260": {
      "file": "mods/wifisync/wifisync_mod.c",
      "macro": "FSY_READ_OFF",
-     "defines": []
+     "defines": [],
+     "or": {
+      "file": "mods/wifisync/camera_profiles/ilce6400-fw200-8260.json",
+      "json": [
+       "sites",
+       "WiFiSync.FSYS_READ",
+       "value"
+      ]
+     }
     }
    }
   },
@@ -1652,7 +1700,15 @@
      "macro": "FSY_CLOSE_OFF",
      "defines": [
       "TARGET_ILCE6400_8257"
-     ]
+     ],
+     "or": {
+      "file": "mods/wifisync/camera_profiles/ilce6400-fw200-8257.json",
+      "json": [
+       "sites",
+       "WiFiSync.FSYS_CLOSE",
+       "value"
+      ]
+     }
     },
     "ilce6400a-fw101-8276": {
      "study": "study: the ILCE-6400A port study, docs/plans/wifisync-multi-body-profiles.md (6400A WiFiSync values)"
@@ -1660,7 +1716,15 @@
     "ilce6400-fw200-8260": {
      "file": "mods/wifisync/wifisync_mod.c",
      "macro": "FSY_CLOSE_OFF",
-     "defines": []
+     "defines": [],
+     "or": {
+      "file": "mods/wifisync/camera_profiles/ilce6400-fw200-8260.json",
+      "json": [
+       "sites",
+       "WiFiSync.FSYS_CLOSE",
+       "value"
+      ]
+     }
     }
    }
   },
@@ -1684,7 +1748,15 @@
      "macro": "FSY_STAT_OFF",
      "defines": [
       "TARGET_ILCE6400_8257"
-     ]
+     ],
+     "or": {
+      "file": "mods/wifisync/camera_profiles/ilce6400-fw200-8257.json",
+      "json": [
+       "sites",
+       "WiFiSync.FSYS_STAT",
+       "value"
+      ]
+     }
     },
     "ilce6400a-fw101-8276": {
      "study": "study: the ILCE-6400A port study, docs/plans/wifisync-multi-body-profiles.md (6400A WiFiSync values)"
@@ -1692,7 +1764,15 @@
     "ilce6400-fw200-8260": {
      "file": "mods/wifisync/wifisync_mod.c",
      "macro": "FSY_STAT_OFF",
-     "defines": []
+     "defines": [],
+     "or": {
+      "file": "mods/wifisync/camera_profiles/ilce6400-fw200-8260.json",
+      "json": [
+       "sites",
+       "WiFiSync.FSYS_STAT",
+       "value"
+      ]
+     }
     }
    }
   },
@@ -1716,7 +1796,15 @@
      "macro": "FSY_FINDFIRST_OFF",
      "defines": [
       "TARGET_ILCE6400_8257"
-     ]
+     ],
+     "or": {
+      "file": "mods/wifisync/camera_profiles/ilce6400-fw200-8257.json",
+      "json": [
+       "sites",
+       "WiFiSync.FSYS_FINDFIRST",
+       "value"
+      ]
+     }
     },
     "ilce6400a-fw101-8276": {
      "study": "study: the ILCE-6400A port study, docs/plans/wifisync-multi-body-profiles.md (6400A WiFiSync values)"
@@ -1724,7 +1812,15 @@
     "ilce6400-fw200-8260": {
      "file": "mods/wifisync/wifisync_mod.c",
      "macro": "FSY_FINDFIRST_OFF",
-     "defines": []
+     "defines": [],
+     "or": {
+      "file": "mods/wifisync/camera_profiles/ilce6400-fw200-8260.json",
+      "json": [
+       "sites",
+       "WiFiSync.FSYS_FINDFIRST",
+       "value"
+      ]
+     }
     }
    }
   },
@@ -1748,7 +1844,15 @@
      "macro": "FSY_FINDNEXT_OFF",
      "defines": [
       "TARGET_ILCE6400_8257"
-     ]
+     ],
+     "or": {
+      "file": "mods/wifisync/camera_profiles/ilce6400-fw200-8257.json",
+      "json": [
+       "sites",
+       "WiFiSync.FSYS_FINDNEXT",
+       "value"
+      ]
+     }
     },
     "ilce6400a-fw101-8276": {
      "study": "study: the ILCE-6400A port study, docs/plans/wifisync-multi-body-profiles.md (6400A WiFiSync values)"
@@ -1756,7 +1860,15 @@
     "ilce6400-fw200-8260": {
      "file": "mods/wifisync/wifisync_mod.c",
      "macro": "FSY_FINDNEXT_OFF",
-     "defines": []
+     "defines": [],
+     "or": {
+      "file": "mods/wifisync/camera_profiles/ilce6400-fw200-8260.json",
+      "json": [
+       "sites",
+       "WiFiSync.FSYS_FINDNEXT",
+       "value"
+      ]
+     }
     }
    }
   },

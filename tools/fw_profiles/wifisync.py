@@ -1,8 +1,8 @@
 """WiFiSync's pieces that are not plain addresses, checked on one body.
 
 Reuses tools/wifisync_hook_profile.py as it is: the suspend-hook analysis of im.elf, the
-existing hook profiles, the pinned identity bytes of wifisync_mod.c, the hook bytes of
-build_wsl.sh and the Wi-Fi file list of wifisync_ap.sh. Each item has a status:
+existing hook (or camera) profiles, the identity bytes the mod checks, the 12 bytes the
+capture hook replaces and the Wi-Fi file list of wifisync_ap.sh. Each item has a status:
 
     ok       the value is known (from the files, or from an existing target)
     manual   host-side work before a target can be built (code or a decision)
@@ -33,6 +33,18 @@ def _item(name, status, why, **values):
     return {"name": name, "status": status, "why": why, **values}
 
 
+def hook_bytes() -> bytes:
+    """The 12 bytes at ConPutWriteStill that WiFiSync's capture hook replaces. With camera
+    profiles (feat/wifisync-camera-profiles) the package has no --hook record any more and
+    tools/wifisync_hook_profile.py holds them as CON_PUT_REPLAY; before, build_wsl.sh's
+    --hook record did. Empty when neither is there."""
+    replay = getattr(hp, "CON_PUT_REPLAY", b"")
+    if replay:
+        return replay
+    m = re.search(r'--hook "\$HOOK_TARGET:([0-9a-f]+):', hp.BUILD_SCRIPT.read_text(encoding="utf-8"))
+    return bytes.fromhex(m.group(1)) if m else b""
+
+
 def _site_va(sites: dict, sid: str) -> int | None:
     v = sites.get(sid, {}).get("value")
     return None if v is None else int(v, 16) & ~1
@@ -42,8 +54,7 @@ def check(body: L.Body, cat: catmod.Catalog, sites: dict) -> dict:
     items = []
     src = hp.MOD_SRC.read_text(encoding="utf-8")
     proto = hp.pinned_prologues(src)
-    m = re.search(r'--hook "\$HOOK_TARGET:([0-9a-f]+):', hp.BUILD_SCRIPT.read_text(encoding="utf-8"))
-    hook_bytes = bytes.fromhex(m.group(1)) if m else b""
+    replaced = hook_bytes()
 
     # 1. identity of the two libraries the mod checks at ON
     for lib_name, macro in (("libmpr.so", "LIBMPR"), ("libInfraFsys.so", "LIBFSYS")):
@@ -58,15 +69,18 @@ def check(body: L.Body, cat: catmod.Catalog, sites: dict) -> dict:
     # 2. ConPutWriteStill: the 12 hooked bytes and the literal word the replayed ldr reads
     mpr = body.lib("libmpr.so")
     va = _site_va(sites, "WiFiSync.CON_PUT")
-    if mpr is not None and va is not None:
-        head = mpr.read(va, len(hook_bytes)) or b""
+    if not replaced:
+        items.append(_item("ConPutWriteStill hooked bytes", "manual",
+                           "the 12 bytes the capture hook replaces are not known to this repository"))
+    elif mpr is not None and va is not None:
+        head = mpr.read(va, len(replaced)) or b""
         word = mpr.u32(va + 0x10C)
         lit = None if word is None else hp.hx(word)
-        ok = head == hook_bytes
+        ok = head == replaced
         items.append(_item("ConPutWriteStill hooked bytes", "ok" if ok else "manual",
-                           "the 12 bytes build_wsl.sh replaces are the expected ones" if ok else
-                           "the 12 bytes at ConPutWriteStill differ from build_wsl.sh's --hook bytes: "
-                           "the trampoline must be rebuilt", fnv1a32=L.fnv(head)))
+                           "the 12 bytes the capture hook replaces are the expected ones" if ok else
+                           "the 12 bytes at ConPutWriteStill differ from the ones the capture hook "
+                           "replays: the trampoline must be rebuilt", fnv1a32=L.fnv(head)))
         items.append(_item("ConPutWriteStill literal word (+0x10C)", "ok" if lit else "manual",
                            "the word the replayed 'ldr r1, [pc, #...]' reads", value=lit))
     else:
