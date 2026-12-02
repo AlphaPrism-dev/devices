@@ -2145,6 +2145,256 @@
      "minus_macro": "REF_LIBOBJ_BASE"
     }
    ]
+  },
+  {
+   "name": "MLV2_TARGET_ILCE7RM3A",
+   "body": "ILCE-7RM3A",
+   "lib": "viewUnified2.so",
+   "identity": {
+    "file": "tools/native_camera/mlv2/ilce7rm3a_layout.py",
+    "constant": "VIEWUNIFIED2_SHA256"
+   },
+   "pins": [
+    {
+     "site": "MLV2.HOOK_SET_ROOT",
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "HOOK_SET_ROOT",
+     "defines": [
+      "MLV2_TARGET_ILCE7RM3A"
+     ],
+     "minus_macro": "REF_VIEW_BASE"
+    },
+    {
+     "site": "MLV2.HOOK_REFRESH",
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "HOOK_REFRESH",
+     "defines": [
+      "MLV2_TARGET_ILCE7RM3A"
+     ],
+     "minus_macro": "REF_VIEW_BASE"
+    },
+    {
+     "site": "MLV2.HOOK_OPEN_ITEM",
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "HOOK_OPEN_ITEM",
+     "defines": [
+      "MLV2_TARGET_ILCE7RM3A"
+     ],
+     "minus_macro": "REF_VIEW_BASE"
+    },
+    {
+     "site": "MLV2.RECT_TBL1_SLOT6",
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "RECT_TBL1_SLOT6",
+     "defines": [
+      "MLV2_TARGET_ILCE7RM3A"
+     ],
+     "minus_macro": "REF_VIEW_BASE"
+    },
+    {
+     "site": "MLV2.RECT_TBL2_SLOT6",
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "RECT_TBL2_SLOT6",
+     "defines": [
+      "MLV2_TARGET_ILCE7RM3A"
+     ],
+     "minus_macro": "REF_VIEW_BASE"
+    },
+    {
+     "site": "MLV2.SHIM_CAVE",
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "SHIM_ADDR",
+     "defines": [
+      "MLV2_TARGET_ILCE7RM3A"
+     ],
+     "minus_macro": "REF_TESTCMD_BASE"
+    },
+    {
+     "site": "MLV2.SET_TEXT",
+     "file": "tools/native_camera/mlv2/mlv2.h",
+     "macro": "MLV2_SET_TEXT_OFF",
+     "defines": [
+      "MLV2_TARGET_ILCE7RM3A"
+     ]
+    },
+    {
+     "site": "MLV2.SET_MODE",
+     "file": "tools/native_camera/mlv2/mlv2.h",
+     "macro": "MLV2_SET_MODE_OFF",
+     "defines": [
+      "MLV2_TARGET_ILCE7RM3A"
+     ]
+    },
+    {
+     "site": "MTF.OP_NEW",
+     "file": "tools/native_camera/mlv2/core.c",
+     "macro": "REF_OP_NEW",
+     "defines": [
+      "MLV2_TARGET_ILCE7RM3A"
+     ],
+     "minus_macro": "REF_LIBOBJ_BASE"
+    },
+    {
+     "site": "MTF.EV_CTOR",
+     "file": "tools/native_camera/mlv2/core.c",
+     "macro": "REF_EV_CTOR",
+     "defines": [
+      "MLV2_TARGET_ILCE7RM3A"
+     ],
+     "minus_macro": "REF_LIBOBJ_BASE"
+    },
+    {
+     "site": "MTF.EVMGR_PUSH",
+     "file": "tools/native_camera/mlv2/core.c",
+     "macro": "REF_EVMGR_PUSH",
+     "defines": [
+      "MLV2_TARGET_ILCE7RM3A"
+     ],
+     "minus_macro": "REF_LIBOBJ_BASE"
+    },
+    {
+     "site": "MTF.EVMGR_SLOT",
+     "file": "tools/native_camera/mlv2/core.c",
+     "macro": "REF_EVMGR_DIRECT",
+     "defines": [
+      "MLV2_TARGET_ILCE7RM3A"
+     ],
+     "minus_macro": "REF_LIBOBJ_BASE"
+    },
+    {
+     "site": "MLV2.MENU_REFRESH",
+     "file": "tools/native_camera/mlv2/mlv2.h",
+     "macro": "MLV2_MENU_REFRESH_OFF",
+     "defines": [
+      "MLV2_TARGET_ILCE7RM3A"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "MLV2_TARGET_ZVE10",
+   "body": "ZV-E10",
+   "lib": "viewUnified2.so",
+   "identity": {
+    "file": "tools/native_camera/mlv2/zve10_layout.py",
+    "constant": "VIEWUNIFIED2_SHA256"
+   },
+   "pins": [
+    {
+     "site": "MLV2.HOOK_SET_ROOT",
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "HOOK_SET_ROOT",
+     "defines": [
+      "MLV2_TARGET_ZVE10"
+     ],
+     "minus_macro": "REF_VIEW_BASE"
+    },
+    {
+     "site": "MLV2.HOOK_REFRESH",
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "HOOK_REFRESH",
+     "defines": [
+      "MLV2_TARGET_ZVE10"
+     ],
+     "minus_macro": "REF_VIEW_BASE"
+    },
+    {
+     "site": "MLV2.HOOK_OPEN_ITEM",
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "HOOK_OPEN_ITEM",
+     "defines": [
+      "MLV2_TARGET_ZVE10"
+     ],
+     "minus_macro": "REF_VIEW_BASE"
+    },
+    {
+     "site": "MLV2.RECT_TBL1_SLOT6",
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "RECT_TBL1_SLOT6",
+     "defines": [
+      "MLV2_TARGET_ZVE10"
+     ],
+     "minus_macro": "REF_VIEW_BASE"
+    },
+    {
+     "site": "MLV2.RECT_TBL2_SLOT6",
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "RECT_TBL2_SLOT6",
+     "defines": [
+      "MLV2_TARGET_ZVE10"
+     ],
+     "minus_macro": "REF_VIEW_BASE"
+    },
+    {
+     "site": "MLV2.SHIM_CAVE",
+     "file": "tools/native_camera/mlv2/mlv2_guard.c",
+     "macro": "SHIM_ADDR",
+     "defines": [
+      "MLV2_TARGET_ZVE10"
+     ],
+     "minus_macro": "REF_TESTCMD_BASE"
+    },
+    {
+     "site": "MLV2.SET_TEXT",
+     "file": "tools/native_camera/mlv2/mlv2.h",
+     "macro": "MLV2_SET_TEXT_OFF",
+     "defines": [
+      "MLV2_TARGET_ZVE10"
+     ]
+    },
+    {
+     "site": "MLV2.SET_MODE",
+     "file": "tools/native_camera/mlv2/mlv2.h",
+     "macro": "MLV2_SET_MODE_OFF",
+     "defines": [
+      "MLV2_TARGET_ZVE10"
+     ]
+    },
+    {
+     "site": "MTF.OP_NEW",
+     "file": "tools/native_camera/mlv2/core.c",
+     "macro": "REF_OP_NEW",
+     "defines": [
+      "MLV2_TARGET_ZVE10"
+     ],
+     "minus_macro": "REF_LIBOBJ_BASE"
+    },
+    {
+     "site": "MTF.EV_CTOR",
+     "file": "tools/native_camera/mlv2/core.c",
+     "macro": "REF_EV_CTOR",
+     "defines": [
+      "MLV2_TARGET_ZVE10"
+     ],
+     "minus_macro": "REF_LIBOBJ_BASE"
+    },
+    {
+     "site": "MTF.EVMGR_PUSH",
+     "file": "tools/native_camera/mlv2/core.c",
+     "macro": "REF_EVMGR_PUSH",
+     "defines": [
+      "MLV2_TARGET_ZVE10"
+     ],
+     "minus_macro": "REF_LIBOBJ_BASE"
+    },
+    {
+     "site": "MTF.EVMGR_SLOT",
+     "file": "tools/native_camera/mlv2/core.c",
+     "macro": "REF_EVMGR_DIRECT",
+     "defines": [
+      "MLV2_TARGET_ZVE10"
+     ],
+     "minus_macro": "REF_LIBOBJ_BASE"
+    },
+    {
+     "site": "MLV2.MENU_REFRESH",
+     "file": "tools/native_camera/mlv2/mlv2.h",
+     "macro": "MLV2_MENU_REFRESH_OFF",
+     "defines": [
+      "MLV2_TARGET_ZVE10"
+     ]
+    }
+   ]
   }
  ]
 }
