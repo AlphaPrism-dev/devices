@@ -1,65 +1,56 @@
 """Sony ILCE-6100 (a6100) offline-sourced target profile."""
 from __future__ import annotations
 
-from src.a6400.targets.bodies._common import E0482, ILCE_6XXX_BOUNDARIES, ref
+from src.a6400.targets.bodies._common import E0707, E9106, ref
 from src.a6400.targets.profile import (
-    PID_TIER_STOCK,
     STATUS_REFERENCE,
     TargetProfile,
-    UsbIdentity,
-    UsbPid,
 )
+
+_DUMP = "ILCE-6100 Ver.1.00 dump (E0707 set)"
+_VMLINUX = f"{_DUMP}, nflasha3 vmlinux.bin 3cbbac35..."
 
 ILCE_6100 = TargetProfile(
     target_id="ilce_6100",
     model_name="Sony ILCE-6100 (a6100)",
     status=STATUS_REFERENCE,
-    soc_verified=True,
-    firmware_version="1.01",
+    soc_verified=False,
+    firmware_version="1.00",
     kernel_version="3.0.27_nl-rt106+ SMP preempt mod_unload ARMv7",
     kallsyms={
-        "usb_gadgetcore_ioctl": 0x602BC864,
-        "usb_gadgetcore_register_driver": 0x602BC630,
-        "usb_gadgetcore_unregister_driver": 0x602BC584,
-        "usb_gcw_start": 0x602C1818,
-        "usb_gcw_stop": 0x602C1854,
-        "setup_req": 0x602BD4C4,
-        "make_config_desc": 0x602BFC74,
+        "usb_gadgetcore_ioctl": 0x602B8844,
+        "usb_gadgetcore_register_driver": 0x602B8610,
+        "usb_gadgetcore_unregister_driver": 0x602B8560,
+        "usb_gcw_start": 0x602BD7F8,
+        "usb_gcw_stop": 0x602BD834,
+        "setup_req": 0x602B94A4,
+        "make_config_desc": 0x602BBC54,
     },
     uipc_queues={},
-    usb=UsbIdentity(
-        vid=0x054C,
-        pids={
-            "stock_0448": UsbPid(0x0448, PID_TIER_STOCK),
-            "stock_047d": UsbPid(0x047D, PID_TIER_STOCK),
-            "stock_0bfe": UsbPid(0x0BFE, PID_TIER_STOCK),
-            "stock_0bff": UsbPid(0x0BFF, PID_TIER_STOCK),
-            "stock_0ca7": UsbPid(0x0CA7, PID_TIER_STOCK),
-            "stock_0ca8": UsbPid(0x0CA8, PID_TIER_STOCK),
-            "stock_0d0d": UsbPid(0x0D0D, PID_TIER_STOCK),
-            "stock_0d0e": UsbPid(0x0D0E, PID_TIER_STOCK),
-            "stock_0d11": UsbPid(0x0D11, PID_TIER_STOCK),
-            "stock_0d12": UsbPid(0x0D12, PID_TIER_STOCK),
-            "stock_0f0a": UsbPid(0x0F0A, PID_TIER_STOCK),
-            "stock_0f0b": UsbPid(0x0F0B, PID_TIER_STOCK),
-        },
-    ),
     modules={},
     sources={
-        "firmware_version": ref(E0482, "packaged updater 1.01; config.yaml model 0x81030018"),
-        "kernel_version": ref(E0482, "vermagic in this body's own vmlinux.bin (build 8.2.7.6, 2026-05-02)"),
-        "kallsyms.usb_gadgetcore_ioctl": ref(E0482, "decoded from this body's vmlinux.bin 51c1289c..."),
-        "kallsyms.usb_gadgetcore_register_driver": ref(E0482, "decoded from this body's vmlinux.bin 51c1289c..."),
-        "kallsyms.usb_gadgetcore_unregister_driver": ref(E0482, "decoded from this body's vmlinux.bin 51c1289c..."),
-        "kallsyms.usb_gcw_start": ref(E0482, "decoded from this body's vmlinux.bin 51c1289c..."),
-        "kallsyms.usb_gcw_stop": ref(E0482, "decoded from this body's vmlinux.bin 51c1289c..."),
-        "kallsyms.setup_req": ref(E0482, "decoded from this body's vmlinux.bin 51c1289c..."),
-        "kallsyms.make_config_desc": ref(E0482, "decoded from this body's vmlinux.bin 51c1289c..."),
-        "usb": ref(E0482, "normalUsbDescriptors in this body's config.yaml; 12 pairs, vid 0x54C"),
+        "firmware_version": ref(E0707, f"{_DUMP}: nflasha7 /version.txt 38115_03.2021040601, Ver.1.00"),
+        "kernel_version": ref(E9106, f"{_DUMP}: vermagic in nflasha7 and nflasha15 kmod (Sony CE Linux 8.2.6.0)"),
+        "kallsyms.usb_gadgetcore_ioctl": ref(E9106, f"decoded from {_VMLINUX}"),
+        "kallsyms.usb_gadgetcore_register_driver": ref(E9106, f"decoded from {_VMLINUX}"),
+        "kallsyms.usb_gadgetcore_unregister_driver": ref(E9106, f"decoded from {_VMLINUX}"),
+        "kallsyms.usb_gcw_start": ref(E9106, f"decoded from {_VMLINUX}"),
+        "kallsyms.usb_gcw_stop": ref(E9106, f"decoded from {_VMLINUX}"),
+        "kallsyms.setup_req": ref(E9106, f"decoded from {_VMLINUX}"),
+        "kallsyms.make_config_desc": ref(E9106, f"decoded from {_VMLINUX}"),
     },
-    boundaries=ILCE_6XXX_BOUNDARIES + (
-        "devno.ko (4,308 B, 74096566...) publishes 17 /dev/usb nodes and no video/audio row, so a "
-        "kernel-side UVC node does not exist on this body (E0482 section 3, E0479).",
+    boundaries=(
+        "Offline, from one camera's Ver.1.00 flash dump (E0707): a body in the field may run "
+        "another build. Sony published no updater for the original ILCE-6100 (E9102).",
+        "A resolved kallsyms symbol is presence evidence, not loadability or callability proof.",
+        "uipc_queues is empty: queue handles are per-boot, so no offline value is claimed.",
+        "soc_verified is False: the earlier CXD90045 statement came from the ILCE-6100A 1.01 "
+        "updater's crypterName (E0482), a different model; nothing in the 1.00 dump states it.",
+        "usb is unknown: the 12 stock PID pairs previously listed came from the ILCE-6100A "
+        "config.yaml (E0482); no descriptor list was found in the 1.00 dump (E9106).",
     ),
-    notes="Offline-sourced from its own packaged updater; no live probe has been run on this body.",
+    notes=(
+        "Offline-sourced from the ILCE-6100 Ver.1.00 dump (E0707, E9106). Supersedes the values "
+        "taken from the ILCE-6100A 1.01 updater (E0482), which describe a different model (E9102)."
+    ),
 )
