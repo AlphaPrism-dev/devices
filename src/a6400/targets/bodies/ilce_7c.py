@@ -101,6 +101,7 @@ ILCE_7C = TargetProfile(
     ),
     notes=(
         "Sony ILCE-7C (a7C) CXD90045 profile. Shares code object with ZV-E10 in 2.03 (E0477). "
-        "Live FW 2.00 pull verified Senser serviceshell and usb_extcmd ABI equivalence."
+        "Live FW 2.00 pull verified Senser serviceshell and usb_extcmd ABI equivalence.",
+        "Local FW 2.00 Windows check (docs/evidence/notes/ilce-7c-fw200-usb-and-sd-ground-truth.md) observed MTP as 054C:0D28 (vs 0D2A in Issue #60) and captured SD Format/Still/XAVC-S ground truth.",
     ),
 )
