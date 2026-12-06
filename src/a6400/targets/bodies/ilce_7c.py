@@ -93,11 +93,15 @@ ILCE_7C = TargetProfile(
         "Offline 2.03 package and live 2.00 Senser pull of usb_extcmd.ko/libusbcmd.so only; "
         "full /proc/kallsyms, /proc/osal/uipc, and live daemon execution on ILCE-7C are not yet exercised.",
         "usb_extcmd.ko (FW 2.00) is metadata-only equivalent to ILCE-6400; libusbcmd.so is byte-identical.",
+        "FW 2.03 packaged usb_extcmd.ko (14,796 B, sha256 050ff3913e172f1b98365d88f27c37f0dcd40ed7a6ec014ee8ccc82fba01ad2b) "
+        "and libusbcmd.so (15,996 B, sha256 23b94deb094d31f160cfe1d46330f2425e94d4801dfccb66720c4cf4b81cfb7e) differ from the "
+        "FW 2.00 live pull listed in modules above.",
         "product_code (0032852231) and observed USB PIDs (054C:0D29, 0D2A, 0D2B, 0DE6, bcdDevice 0x0200) "
         "were reported by an external contributor on a stock FW 2.00 body (Issue #60), not FW 2.03.",
     ),
     notes=(
         "Sony ILCE-7C (a7C) CXD90045 profile. Shares code object with ZV-E10 in 2.03 (E0477). "
-        "Live FW 2.00 pull verified Senser serviceshell and usb_extcmd ABI equivalence."
+        "Live FW 2.00 pull verified Senser serviceshell and usb_extcmd ABI equivalence.",
+        "Local FW 2.00 Windows check (docs/evidence/notes/ilce-7c-fw200-usb-and-sd-ground-truth.md) observed MTP as 054C:0D28 (vs 0D2A in Issue #60) and captured SD Format/Still/XAVC-S ground truth.",
     ),
 )
