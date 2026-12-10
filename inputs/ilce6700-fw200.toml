@@ -1,0 +1,106 @@
+# ILCE-6700 firmware 2.00: content identities of the research inputs (group A).
+# Facts only: names, sizes and SHA-256; never firmware bytes. Paths are the locations the
+# prism-research tools expect, relative to its checkout (tools/research/a6700_inputs.toml there
+# reads these identities once this file is merged; see prism-research docs/REPRODUCE_A6700.md).
+
+schema = 1
+body = "ILCE-6700"
+firmware = "2.00"
+profile = "tools/fw_profiles/profiles/ilce6700-fw200-14010.json"
+
+[input.firmware_tar]
+path = "artifacts/firmware/a6700-2.00/firmware.tar"
+size = 1018763264
+sha256 = "f38eaf5f7667261dedeec319e50c9cd22b78569c577f755b9391a879c05dbbdf"
+origin = "ILCE-6700 firmware 2.00 update package, unpacked to its firmware tar"
+
+[input.fdat]
+path = "artifacts/firmware/a6700-2.00/fdat.bin"
+size = 1020017152
+sha256 = "e48b05235ddba0d8098fa4d71dd88d85ffe4e5ab440581003c6c3b4d5a813373"
+origin = "decrypted FDAT of the 2.00 update package"
+
+[input.bodydata]
+path = "artifacts/firmware/a6700-2.00/BODYDATA.DAT"
+size = 1024017848
+sha256 = "d3c7db5b9b40c89b11ecf03addf0f6ff1d9b917acf9f55e46360462e86db847c"
+origin = "BODYDATA.DAT of the 2.00 update package (also listed in artifacts/firmware/a6700-2.00/SHA256SUMS)"
+
+[input.emmc]
+path = "artifacts/a6700-boot/emmc-full.img"
+size = 4294967296
+sha256 = "a35527844e76202507ba40e923e868a18f5e20bc343c027db98ccb14e0cdd36d"
+origin = "full 4 GiB eMMC image of an ILCE-6700 on 2.00 (E9209, E9210); A6700_EMMC overrides"
+
+[input.emmc_live2]
+path = "artifacts/a6700-boot/emmc-full-live2.img"
+size = 4294967296
+sha256 = "155f0afe2646ac35181f2268d7426c4f5a6b94e77afc3b7bdd1a51d07f7abea8"
+origin = "second eMMC capture used from E9213 on"
+
+[input.kernel]
+path = "artifacts/a6700-boot/vmlinux.bin"
+size = 6610952
+sha256 = "bf878384f09ac2fc7ca5cd673e7ededb803a214f3fb410e19102ce575d6b16da"
+origin = "AP kernel image from the dump"
+
+[input.dtb]
+path = "artifacts/a6700-boot/cxd90057.dtb"
+size = 16875
+sha256 = "c5735ad9c6da8c48fb24eeee0bb743d07c486a47d5db19bef13b5eaea24ad280"
+origin = "AP device tree from the dump"
+
+[input.initrd]
+path = "artifacts/a6700-boot/initrd.img"
+size = 5218304
+sha256 = "76e56da1585c60b3addede9e6180f8695a8aca7ab4077d3253300472df9a5a19"
+origin = "AP initrd from the dump"
+
+[input.avcam]
+path = "artifacts/a6700-boot/av-cam.bin"
+size = 13805416
+sha256 = "d31bdf03e736da47a1195170e8a72a00a3559ee594ac99799e070d5fa30080ad"
+origin = "av-cam.bin from the dump"
+
+[input.kemco]
+path = "artifacts/a6700-boot/kemco.txt"
+size = 1731
+sha256 = "1cdf25cf232a86f8a80298245d944e5913ade69dbd11f0bf870dabed57ef8772"
+origin = "kemco.txt from the dump"
+
+[input.backup]
+path = "artifacts/a6700-boot/run/fat/Backup.bin"
+size = 2351065
+sha256 = "63a1f044ff435c8cf8401233ec93828c19fd846676ec833b1a4c3215f8a25823"
+origin = "Backup.bin from the dump; A6700_BACKUP overrides"
+
+[input.cpapp]
+path = "artifacts/a6700-boot/cp-fw/cpapp-b.bin"
+size = 17892024
+sha256 = "61b7fe5c0ce227ea865d799b81fe77ae359b7c5dcd39d13c9c2241d9cad23559"
+origin = "CP application image extracted from the dump (docs/A6700_SESSION_SETUP.md section 2.7)"
+
+[input.appfw]
+path = "artifacts/a6700-boot/analysis/usr_full/lib/appFw.so"
+size = 89027992
+sha256 = "e65fd595052be5d0e98ce8000dfcb94f90a2f8309de70ef140375052009b0ef3"
+origin = "appFw.so from the extracted usr partition"
+
+[input.kallsyms]
+path = "artifacts/a6700-boot/analysis/vmlinux-kallsyms.elf"
+size = 8496097
+sha256 = "384631de6753a6dae5c2324852a4b9b9dd912a679f67c20add765ae406188b24"
+origin = "kallsyms ELF made from vmlinux.bin (docs/A6700_SESSION_SETUP.md section 2.6)"
+
+[input.kmods]
+kind = "tree"
+path = "artifacts/a6700-boot/analysis/usr_full/kmod"
+glob = "*.ko"
+count = 120
+tree_sha256 = "db223188a51c6ef06b42014671146c5201bb84111db043209de55c2d0de0a377"
+origin = "kernel modules of the extracted usr partition"
+
+[input.usr_full]
+kind = "dir"
+path = "artifacts/a6700-boot/analysis/usr_full"
+origin = "the extracted AP usr partition (docs/A6700_SESSION_SETUP.md section 2.10); identity via appfw and kmods"
